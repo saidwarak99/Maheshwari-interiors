@@ -1,0 +1,152 @@
+import type {
+  DesignItem,
+  DesignStyle,
+  LivingStudioScene,
+  MaterialSpec,
+  MediaAsset,
+  Project,
+  RoomCategory,
+  ServiceItem,
+} from "./types";
+
+export interface ContentBundle {
+  media: MediaAsset[];
+  roomCategories: RoomCategory[];
+  designStyles: DesignStyle[];
+  materials: MaterialSpec[];
+  projects: Project[];
+  designs: DesignItem[];
+  services: ServiceItem[];
+  scenes: LivingStudioScene[];
+}
+
+export interface ValidationIssue {
+  scope: string;
+  message: string;
+}
+
+function assertUnique(items: Array<{ id: string; slug: string }>, scope: string, issues: ValidationIssue[]) {
+  const ids = new Set<string>();
+  const slugs = new Set<string>();
+  for (const item of items) {
+    if (!item.id.trim()) {
+      issues.push({ scope, message: `Empty id detected in ${scope}.` });
+    }
+    if (ids.has(item.id)) {
+      issues.push({ scope, message: `Duplicate id "${item.id}" in ${scope}.` });
+    }
+    ids.add(item.id);
+
+    if (!item.slug.trim()) {
+      issues.push({ scope, message: `Empty slug on "${item.id}" in ${scope}.` });
+    }
+    if (slugs.has(item.slug)) {
+      issues.push({ scope, message: `Duplicate slug "${item.slug}" in ${scope}.` });
+    }
+    slugs.add(item.slug);
+  }
+}
+
+/**
+ * Validates content integrity: unique IDs/slugs, valid media & taxonomy references,
+ * and enforces that unverified projects cannot be marked published for public display.
+ */
+export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+
+  const mediaIds = new Set<string>();
+  for (const media of bundle.media) {
+    if (mediaIds.has(media.id)) {
+      issues.push({ scope: "media", message: `Duplicate media id "${media.id}".` });
+    }
+    mediaIds.add(media.id);
+    if (!media.alt.trim()) {
+      issues.push({ scope: "media", message: `Missing alt text on media "${media.id}".` });
+    }
+  }
+
+  assertUnique(bundle.roomCategories, "roomCategories", issues);
+  assertUnique(bundle.designStyles, "designStyles", issues);
+  assertUnique(bundle.materials, "materials", issues);
+  assertUnique(bundle.projects, "projects", issues);
+  assertUnique(bundle.designs, "designs", issues);
+  assertUnique(bundle.services, "services", issues);
+  assertUnique(bundle.scenes, "scenes", issues);
+
+  const roomIds = new Set(bundle.roomCategories.map((r) => r.id));
+  const styleIds = new Set(bundle.designStyles.map((s) => s.id));
+  const materialIds = new Set(bundle.materials.map((m) => m.id));
+
+  for (const project of bundle.projects) {
+    if (project.published && !project.verified) {
+      issues.push({
+        scope: "projects",
+        message: `Project "${project.slug}" is published without verification.`,
+      });
+    }
+    for (const mId of project.mediaIds) {
+      if (!mediaIds.has(mId)) {
+        issues.push({ scope: "projects", message: `Unknown media "${mId}" on project "${project.slug}".` });
+      }
+    }
+    for (const room of project.rooms) {
+      if (!roomIds.has(room.roomCategoryId)) {
+        issues.push({
+          scope: "projects",
+          message: `Unknown roomCategoryId "${room.roomCategoryId}" on room "${room.slug}".`,
+        });
+      }
+      for (const matId of room.materialIds) {
+        if (!materialIds.has(matId)) {
+          issues.push({
+            scope: "projects",
+            message: `Unknown material "${matId}" on room "${room.slug}".`,
+          });
+        }
+      }
+    }
+  }
+
+  for (const design of bundle.designs) {
+    if (!roomIds.has(design.roomCategoryId)) {
+      issues.push({
+        scope: "designs",
+        message: `Unknown roomCategoryId "${design.roomCategoryId}" on design "${design.slug}".`,
+      });
+    }
+    for (const sId of design.styleIds) {
+      if (!styleIds.has(sId)) {
+        issues.push({ scope: "designs", message: `Unknown style "${sId}" on design "${design.slug}".` });
+      }
+    }
+    for (const matId of design.materialIds) {
+      if (!materialIds.has(matId)) {
+        issues.push({ scope: "designs", message: `Unknown material "${matId}" on design "${design.slug}".` });
+      }
+    }
+    for (const mId of design.mediaIds) {
+      if (!mediaIds.has(mId)) {
+        issues.push({ scope: "designs", message: `Unknown media "${mId}" on design "${design.slug}".` });
+      }
+    }
+  }
+
+  for (const scene of bundle.scenes) {
+    if (!mediaIds.has(scene.fallbackMediaId)) {
+      issues.push({
+        scope: "scenes",
+        message: `Unknown fallbackMediaId "${scene.fallbackMediaId}" on scene "${scene.slug}".`,
+      });
+    }
+    for (const stop of scene.cameraStops) {
+      if (!roomIds.has(stop.roomCategoryId)) {
+        issues.push({
+          scope: "scenes",
+          message: `Unknown roomCategoryId "${stop.roomCategoryId}" on cameraStop "${stop.id}".`,
+        });
+      }
+    }
+  }
+
+  return issues;
+}

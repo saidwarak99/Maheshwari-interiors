@@ -1,0 +1,67 @@
+import type {
+  BusinessInfo,
+  DesignItem,
+  DesignStyle,
+  LivingStudioScene,
+  MaterialSpec,
+  MediaAsset,
+  NavigationConfig,
+  Project,
+  ProjectCategory,
+  RoomCategory,
+  ServiceItem,
+} from "../types";
+
+export interface DesignQuery {
+  roomCategoryId?: string;
+  styleId?: string;
+  materialId?: string;
+  search?: string;
+}
+
+/**
+ * Backend-agnostic async repository contracts.
+ * Phase 1 uses local structured files; later phases can swap in CMS/DB adapters
+ * without touching route or UI components.
+ */
+export interface BusinessRepository {
+  getBusinessInfo(): Promise<BusinessInfo>;
+  getNavigation(): Promise<NavigationConfig>;
+}
+
+export interface PortfolioRepository {
+  listPublishedProjects(category?: ProjectCategory): Promise<Project[]>;
+  getPublishedProjectBySlug(slug: string): Promise<Project | null>;
+}
+
+export interface CatalogueRepository {
+  listDesigns(query?: DesignQuery): Promise<DesignItem[]>;
+  getDesignBySlug(slug: string): Promise<DesignItem | null>;
+  listRoomCategories(): Promise<RoomCategory[]>;
+  listDesignStyles(): Promise<DesignStyle[]>;
+  listMaterials(): Promise<MaterialSpec[]>;
+}
+
+export interface ServiceRepository {
+  listServices(): Promise<ServiceItem[]>;
+  getServiceBySlug(slug: string): Promise<ServiceItem | null>;
+}
+
+export interface StudioSceneRepository {
+  listScenes(): Promise<LivingStudioScene[]>;
+  getSceneBySlug(slug: string): Promise<LivingStudioScene | null>;
+}
+
+export interface MediaRepository {
+  getMediaById(id: string): Promise<MediaAsset | null>;
+  listMedia(): Promise<MediaAsset[]>;
+}
+
+export interface ContentRepositories {
+  business: BusinessRepository;
+  portfolio: PortfolioRepository;
+  catalogue: CatalogueRepository;
+  services: ServiceRepository;
+  scenes: StudioSceneRepository;
+  media: MediaRepository;
+}

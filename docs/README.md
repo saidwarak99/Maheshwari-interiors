@@ -1,0 +1,2 @@
+# Maheshwari Interior Works — prebuild handoff
+Read PROJECT.md first, then the other specifications. This is documentation only, not an application. Copy these files into a NEW Antigravity workspace under docs/. Use START_PROMPT.md to begin Phase 1 only. No previous sample code, Figma, database, authentication or admin portal. Stop at each acceptance gate. Unverified client content must not be published. See ASSET_REQUIREMENTS.md for blockers.

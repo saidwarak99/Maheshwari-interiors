@@ -1,0 +1,103 @@
+import { BUSINESS_INFO } from "../data/business";
+import { DESIGNS_DATA } from "../data/designs";
+import { MEDIA_ASSETS } from "../data/media";
+import { NAVIGATION_CONFIG } from "../data/navigation";
+import { PROJECTS_DATA } from "../data/projects";
+import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
+import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
+import type { ProjectCategory } from "../types";
+import type { ContentRepositories, DesignQuery } from "./contracts";
+
+function normalize(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export const localContentRepositories: ContentRepositories = {
+  business: {
+    async getBusinessInfo() {
+      return BUSINESS_INFO;
+    },
+    async getNavigation() {
+      return NAVIGATION_CONFIG;
+    },
+  },
+
+  portfolio: {
+    async listPublishedProjects(category?: ProjectCategory) {
+      return PROJECTS_DATA.filter((project) => {
+        if (!project.verified || !project.published) {
+          return false;
+        }
+        return category ? project.category === category : true;
+      });
+    },
+    async getPublishedProjectBySlug(slug: string) {
+      const match = PROJECTS_DATA.find(
+        (project) => project.slug === slug && project.verified && project.published
+      );
+      return match ?? null;
+    },
+  },
+
+  catalogue: {
+    async listDesigns(query?: DesignQuery) {
+      const needle = query?.search ? normalize(query.search) : "";
+      return DESIGNS_DATA.filter((item) => {
+        if (!item.published) return false;
+        if (query?.roomCategoryId && item.roomCategoryId !== query.roomCategoryId) {
+          return false;
+        }
+        if (query?.styleId && !item.styleIds.includes(query.styleId)) {
+          return false;
+        }
+        if (query?.materialId && !item.materialIds.includes(query.materialId)) {
+          return false;
+        }
+        if (needle) {
+          const haystack = normalize(`${item.title} ${item.summary}`);
+          if (!haystack.includes(needle)) return false;
+        }
+        return true;
+      });
+    },
+    async getDesignBySlug(slug: string) {
+      return DESIGNS_DATA.find((item) => item.slug === slug && item.published) ?? null;
+    },
+    async listRoomCategories() {
+      return ROOM_CATEGORIES;
+    },
+    async listDesignStyles() {
+      return DESIGN_STYLES;
+    },
+    async listMaterials() {
+      return MATERIAL_SPECS;
+    },
+  },
+
+  services: {
+    async listServices() {
+      return SERVICES_DATA;
+    },
+    async getServiceBySlug(slug: string) {
+      return SERVICES_DATA.find((item) => item.slug === slug) ?? null;
+    },
+  },
+
+  scenes: {
+    async listScenes() {
+      return LIVING_STUDIO_SCENES;
+    },
+    async getSceneBySlug(slug: string) {
+      return LIVING_STUDIO_SCENES.find((scene) => scene.slug === slug) ?? null;
+    },
+  },
+
+  media: {
+    async getMediaById(id: string) {
+      return MEDIA_ASSETS.find((asset) => asset.id === id) ?? null;
+    },
+    async listMedia() {
+      return MEDIA_ASSETS;
+    },
+  },
+};
