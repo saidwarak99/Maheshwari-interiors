@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Maheshwari Interior Works",
+  "phase": "1.5",
+  "sourceWebsite": "https://omcreative.in/",
+  "auditDate": "2026-12-22",
+  "extractionStatus": "blocked-anti-bot-challenge",
+  "blockReason": "Host edge serves /aes.js slowAES.decrypt cookie gate (?i=1) on all HTML, sitemap, and wp-json endpoints; bypassed automation prohibited by project guidelines.",
+  "summary": {
+    "imagesDiscovered": 0,
+    "imagesCollected": 0,
+    "duplicatesRemoved": 0,
+    "optimizedAssets": 0,
+    "totalRawBytes": 0,
+    "totalOptimizedBytes": 0
+  },
+  "assets": []
+}

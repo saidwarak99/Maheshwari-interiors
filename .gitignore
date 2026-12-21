@@ -29,3 +29,14 @@ next-env.d.ts
 # OS artifacts
 .DS_Store
 Thumbs.db
+
+# Raw source staging binaries (keep folder structure via .gitkeep; commit optimized runtime assets in public/images)
+/assets-source/**/*.jpg
+/assets-source/**/*.jpeg
+/assets-source/**/*.png
+/assets-source/**/*.webp
+/assets-source/**/*.avif
+/assets-source/**/*.tif
+/assets-source/**/*.tiff
+/assets-source/**/*.psd
+/assets-source/**/*.raw
