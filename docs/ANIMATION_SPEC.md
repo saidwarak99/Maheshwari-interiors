@@ -1,12 +1,18 @@
 # Motion specification
 GSAP + ScrollTrigger; Lenis optional desktop fine pointer only if native scrolling remains reliable. No scroll hijack or artificial loader. CSS for simple states. All animations scoped, cleaned on unmount, refreshed after layout/font/image changes. Never hide essential content before JS loads. Reduced-motion mode uses static content and instant navigation.
-## Homepage choreography (proposed tuning)
-Entrance: dark canvas, split headline and framed photo; on scroll expand frame toward full bleed using transform/clip-path; text separates gently; transition to ivory. Desktop scrub over roughly 1 viewport of scroll, mobile unpinned short reveal. No WebGL hero.
-Philosophy: line-mask reveal, stagger 80ms, subtle image depth; stable reading.
-Gallery: desktop pinned horizontal exhibition with progress indicator; compute travel from actual width, no trapping; mobile native swipe or stacked cards with controls. Keyboard links always reachable; reduced motion static grid.
-Rooms: image-led entrances, 250–450ms reveal, touch equivalent; no hover-only information.
-Atelier: architectural portal teaser; explicit enter button loads 3D only on dedicated route; static fallback.
-Details: subtle parallax and material closeups; avoid layout shifts.
-Studio: restrained editorial reveals. Your Space: calm closing CTA, no animation delaying contact.
+
+## Mobile Motion Parity (Permanent Project Requirement)
+Both mobile and desktop viewports (`360px` through `1920px`) must preserve equivalent creative intent through responsive motion variants rather than disabling animation below desktop breakpoints:
+- Native touch vertical scrolling remains the default on touch devices; desktop pin locks and horizontal scroll-jacking must never block mobile scrolling.
+- Mobile viewports implement dedicated GSAP/ScrollTrigger variants (native sticky hero convergence, Philosophy image depth/masked reveal, Gallery subtle image reveals preserving native horizontal swipe, Room Explorer rectangular wipe transition, and Atelier portal expansion) with shorter distances, `svh`-safe viewport math, `transform`/`opacity`/`clip-path` composition, zero horizontal page overflow, and full `prefers-reduced-motion: reduce` fallbacks.
+
+## Homepage choreography
+- **Entrance (`01 / The Entrance`):** Dark `#151513` canvas with flanked `"Beyond spaces."` (left) and `"Into living."` (right) around the architectural portal (`0–15%`). On scroll (`15–75%`), the portal expands to full-bleed immersion while `"Beyond spaces."` and `"Into living."` converge smoothly inward into a balanced centered editorial composition over the image (`75–88%` composed hold), handing off continuously (`88–100%`) into Philosophy with zero opaque full-screen white veil and zero blank viewport gap. Mobile runs an independent touch-driven sticky expansion & convergence variant (`142svh` container).
+- **Philosophy (`02 / The Philosophy`):** Early masked line reveals (`start: top 94%`), subtle clip-path reveal and responsive depth on both desktop and mobile so typography is visibly entering as the chapter rises into view.
+- **Gallery (`03 / The Gallery`):** Desktop pinned horizontal exhibition (`pin: true`, travel measured dynamically from actual width, Prev/Next + progress bar, zero keyboard trap); mobile/tablet native horizontal swipe track (`scroll-snap-type`) with subtle card depth reveals; reduced-motion static/manually scrollable layout.
+- **Rooms (`04 / The Rooms`):** Calm interactive showroom with WAI-ARIA tablist navigation and synchronized directional mask transition (`550–650ms`) on both desktop and mobile, keeping outgoing frames beneath incoming layers until ready.
+- **Atelier (`05 / The Atelier`):** Oversized editorial headline and Mineral `#DDD8CF` portal expansion with internal image depth across desktop and mobile native scroll, linking to `/living-studio` preview without preloading 3D bundles.
+- **Details / Studio / Your Space (`06–08`):** Restrained boundary (`06 / The Details` ivory handoff) ahead of material closeups, expertise reveals, and calm closing consultation CTA.
+
 ## Navigation
-Adaptive header, fullscreen menu with numbered links and optional image previews on focus/hover. Major route transition 300–500ms proposed, image-to-detail transition only if reliable; fallback simple fade. Restore focus and scroll; direct URLs/back work. Mobile uses short fades, no pointer effects. Test route changes and resize for duplicate triggers. Use transform/opacity where possible. Record desktop/mobile before approval.
+Adaptive header tracks sequential surfaces (`ink` → `ivory` Philosophy → `charcoal` Gallery → `ivory` Rooms → `mineral` Atelier → `ivory` Details), fullscreen menu with keyboard Escape & focus restoration, direct URLs/back/forward cleanly supported, and GSAP/Lenis cleanup verified across navigation and resizes.

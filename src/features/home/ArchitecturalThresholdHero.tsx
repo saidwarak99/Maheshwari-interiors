@@ -17,15 +17,37 @@ export interface ArchitecturalThresholdHeroProps {
   serviceRegion: string;
 }
 
+function measureConvergenceDelta(
+  stageEl: HTMLElement,
+  targetEl: HTMLElement,
+  targetCenterYRatio: number
+) {
+  const prevTransform = targetEl.style.transform;
+  targetEl.style.transform = "none";
+  const stageRect = stageEl.getBoundingClientRect();
+  const elRect = targetEl.getBoundingClientRect();
+  targetEl.style.transform = prevTransform;
+
+  const currentCenterX = elRect.left - stageRect.left + elRect.width / 2;
+  const currentCenterY = elRect.top - stageRect.top + elRect.height / 2;
+
+  return {
+    x: Math.round(stageRect.width * 0.5 - currentCenterX),
+    y: Math.round(stageRect.height * targetCenterYRatio - currentCenterY),
+  };
+}
+
 /**
  * Chapter 01 — The Entrance ("The Architectural Threshold").
  *
- * Phase 2C Refinements:
- * - Scaled editorial headline (+22-28%) without collisions at 1024px/1280px/1440px/1920px.
- * - Lighter natural scrim preserving travertine, plaster, and daylight details.
- * - Redistributed scroll choreography (0-15% / 15-60% / 60-80% / 80-90% / 90-100%)
- *   removing inactive dwell while preserving reverse-scroll and reduced-motion fidelity.
- * - Single semantic <h1> and single art-directed <picture> avoiding duplicate downloads.
+ * Phase 2F Corrections:
+ * - Hero Typography Convergence: As the portal expands toward full-bleed immersion,
+ *   "Beyond spaces." and "Into living." travel smoothly inward from opposing flanks
+ *   into a balanced centered editorial composition over the expanded architecture.
+ * - Zero Blank White Screen: Eliminates the opaque white fullscreen veil so the
+ *   expanded hero and converged headline hand off continuously into Philosophy.
+ * - Mobile Motion Parity: Native touch-driven CSS sticky scroll stage (< 1024px)
+ *   expanding the portrait arch and converging headlines without scroll trapping.
  */
 export function ArchitecturalThresholdHero({
   heroAsset,
@@ -39,18 +61,19 @@ export function ArchitecturalThresholdHero({
   const imgRef = useRef<HTMLImageElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
   const desktopEyebrowRef = useRef<HTMLParagraphElement>(null);
+  const mobileEyebrowRef = useRef<HTMLDivElement>(null);
   const leftLineRef = useRef<HTMLSpanElement>(null);
   const rightLineRef = useRef<HTMLSpanElement>(null);
   const supportBlockRef = useRef<HTMLDivElement>(null);
+  const mobileSupportRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
-  const ivoryVeilRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       ensureGsapRegistered();
       const mm = gsap.matchMedia();
 
-      // Desktop Pinned Architectural Threshold Choreography (>= 1024px)
+      // Desktop Pinned Architectural Threshold + Convergence Choreography (>= 1024px)
       mm.add(MOTION_MEDIA_QUERIES.desktopPin, () => {
         const stage = stageRef.current;
         const aperture = apertureRef.current;
@@ -62,13 +85,11 @@ export function ArchitecturalThresholdHero({
         const rightLine = rightLineRef.current;
         const support = supportBlockRef.current;
         const cue = scrollCueRef.current;
-        const ivoryVeil = ivoryVeilRef.current;
 
-        if (!stage || !aperture || !img || !leftLine || !rightLine || !ivoryVeil) {
+        if (!stage || !aperture || !img || !leftLine || !rightLine) {
           return;
         }
 
-        // Initial entrance choreography (SSR content remains legible without JS)
         const intro = gsap.timeline({ defaults: { ease: MOTION_EASING.editorialOut } });
         intro
           .fromTo(
@@ -84,40 +105,39 @@ export function ArchitecturalThresholdHero({
           )
           .fromTo(
             [eyebrow, leftLine, rightLine].filter(Boolean),
-            { y: 24, opacity: 0.08 },
+            { y: 20, opacity: 0.12 },
             {
               y: 0,
               opacity: 1,
               duration: MOTION_DURATION.entranceHeadline,
               stagger: MOTION_STAGGER.line,
             },
-            0.16
+            0.14
           );
 
         if (support) {
           intro.fromTo(
             support,
-            { y: 14, opacity: 0.08 },
+            { y: 12, opacity: 0.1 },
             { y: 0, opacity: 1, duration: MOTION_DURATION.entranceSupport },
-            0.46
+            0.42
           );
         }
 
         if (cue) {
           intro.fromTo(
             cue,
-            { y: 10, opacity: 0.08 },
+            { y: 10, opacity: 0.1 },
             { y: 0, opacity: 1, duration: MOTION_DURATION.entranceSupport },
-            0.58
+            0.52
           );
         }
 
-        // Redistributed 5-Stage Scroll-Driven Threshold Choreography
         const scrollTl = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: "+=120%",
+            end: "+=118%",
             pin: true,
             pinSpacing: true,
             scrub: 0.65,
@@ -126,113 +146,195 @@ export function ArchitecturalThresholdHero({
           },
         });
 
-        // Stage 1 (0 - 15%): Opening breath, subtle depth, scroll cue & hairline fade
+        // 0 - 15%: Initial architectural portal breath; secondary chrome begins receding
         if (cue) {
-          scrollTl.to(cue, { opacity: 0, y: -12, duration: 0.14, ease: "none" }, 0);
+          scrollTl.to(cue, { opacity: 0, y: -10, duration: 0.15, ease: "none" }, 0);
         }
         if (hairline) {
           scrollTl.to(hairline, { opacity: 0, duration: 0.16, ease: "none" }, 0.02);
         }
+        if (support) {
+          scrollTl.to(support, { opacity: 0.35, y: 10, duration: 0.15, ease: "none" }, 0);
+        }
         scrollTl.fromTo(
           aperture,
           { "--miw-clip-y": "11.5%", "--miw-clip-x": "34%" },
-          { "--miw-clip-y": "9.5%", "--miw-clip-x": "29.5%", duration: 0.15, ease: "none" },
+          { "--miw-clip-y": "8.5%", "--miw-clip-x": "27%", duration: 0.15, ease: "none" },
           0
         );
-        scrollTl.fromTo(img, { scale: 1.075 }, { scale: 1.055, duration: 0.15, ease: "none" }, 0);
+        scrollTl.fromTo(img, { scale: 1.075 }, { scale: 1.05, duration: 0.15, ease: "none" }, 0);
 
-        // Stage 2 (15 - 60%): Progressive architectural frame expansion & typography separation
-        scrollTl.to(
-          aperture,
-          { "--miw-clip-y": "2.2%", "--miw-clip-x": "8%", duration: 0.45, ease: "power1.inOut" },
-          0.15
-        );
-        scrollTl.to(
-          [eyebrow, leftLine].filter(Boolean),
-          { x: -64, y: -24, opacity: 0, duration: 0.36, ease: "power1.out" },
-          0.15
-        );
-        scrollTl.to(
-          [rightLine, support].filter(Boolean),
-          { x: 64, y: 24, opacity: 0, duration: 0.36, ease: "power1.out" },
-          0.15
-        );
-        scrollTl.to(img, { scale: 1.025, duration: 0.45, ease: "none" }, 0.15);
-
-        // Stage 3 (60 - 80%): Complete expansion to full-bleed immersion & lighten scrim
-        scrollTl.to(
-          aperture,
-          { "--miw-clip-y": "0%", "--miw-clip-x": "0%", duration: 0.2, ease: "power1.out" },
-          0.6
-        );
-        scrollTl.to(img, { scale: 1.008, duration: 0.2, ease: "none" }, 0.6);
-        if (scrim) {
-          scrollTl.to(scrim, { opacity: 0.15, duration: 0.2, ease: "none" }, 0.6);
+        // 15 - 50%: Image expands significantly; headlines glide inward toward arch core
+        if (eyebrow) {
+          scrollTl.to(eyebrow, { opacity: 0, y: -12, duration: 0.22, ease: "power1.out" }, 0.15);
         }
+        if (support) {
+          scrollTl.to(support, { opacity: 0, y: 18, duration: 0.2, ease: "power1.out" }, 0.15);
+        }
+        scrollTl.to(
+          aperture,
+          { "--miw-clip-y": "2%", "--miw-clip-x": "6%", duration: 0.35, ease: "power1.inOut" },
+          0.15
+        );
+        scrollTl.to(img, { scale: 1.022, duration: 0.35, ease: "none" }, 0.15);
+        if (scrim) {
+          scrollTl.to(scrim, { opacity: 0.44, duration: 0.35, ease: "none" }, 0.15);
+        }
+        scrollTl.to(
+          leftLine,
+          {
+            x: () => Math.round(measureConvergenceDelta(stage, leftLine, 0.44).x * 0.72),
+            y: () => Math.round(measureConvergenceDelta(stage, leftLine, 0.44).y * 0.72),
+            scale: 1.04,
+            duration: 0.35,
+            ease: "power1.inOut",
+          },
+          0.15
+        );
+        scrollTl.to(
+          rightLine,
+          {
+            x: () => Math.round(measureConvergenceDelta(stage, rightLine, 0.56).x * 0.72),
+            y: () => Math.round(measureConvergenceDelta(stage, rightLine, 0.56).y * 0.72),
+            scale: 1.04,
+            color: "#F5F3EE",
+            duration: 0.35,
+            ease: "power1.inOut",
+          },
+          0.15
+        );
 
-        // Stage 4 (80 - 90%): Brief luminous architectural moment at full bleed
-        scrollTl.to(img, { scale: 1.0, duration: 0.1, ease: "none" }, 0.8);
+        // 50 - 75%: Complete full-bleed immersion & converged balanced center headline lockup
+        scrollTl.to(
+          aperture,
+          { "--miw-clip-y": "0%", "--miw-clip-x": "0%", duration: 0.25, ease: "power1.out" },
+          0.5
+        );
+        scrollTl.to(img, { scale: 1.0, duration: 0.25, ease: "none" }, 0.5);
+        if (scrim) {
+          scrollTl.to(scrim, { opacity: 0.56, duration: 0.25, ease: "none" }, 0.5);
+        }
+        scrollTl.to(
+          leftLine,
+          {
+            x: () => measureConvergenceDelta(stage, leftLine, 0.44).x,
+            y: () => measureConvergenceDelta(stage, leftLine, 0.44).y,
+            scale: 1.06,
+            duration: 0.25,
+            ease: "power2.out",
+          },
+          0.5
+        );
+        scrollTl.to(
+          rightLine,
+          {
+            x: () => measureConvergenceDelta(stage, rightLine, 0.56).x,
+            y: () => measureConvergenceDelta(stage, rightLine, 0.56).y,
+            scale: 1.06,
+            color: "#F5F3EE",
+            duration: 0.25,
+            ease: "power2.out",
+          },
+          0.5
+        );
 
-        // Stage 5 (90 - 100%): Brisk continuous dissolve into Warm Ivory (#F5F3EE) Philosophy chapter
-        scrollTl.to(ivoryVeil, { opacity: 1, duration: 0.1, ease: "power1.inOut" }, 0.9);
+        // 75 - 88%: Brief composed full-bleed architectural moment with visible headline
+        scrollTl.to(
+          [leftLine, rightLine],
+          { scale: 1.07, duration: 0.13, ease: "none" },
+          0.75
+        );
+
+        // 88 - 100%: Continuous unpinned scroll handoff into Warm Ivory Philosophy (no blank white veil)
+        scrollTl.to(
+          [leftLine, rightLine],
+          { y: "-=18", opacity: 0.94, duration: 0.12, ease: "none" },
+          0.88
+        );
       });
 
-      // Mobile Natural-Flow Choreography (< 1024px, no pinning)
+      // Mobile Responsive Motion Variant (< 1024px, native sticky scroll without JS pinning)
       mm.add(MOTION_MEDIA_QUERIES.mobileFlow, () => {
+        const root = rootRef.current;
+        const stage = stageRef.current;
         const aperture = apertureRef.current;
         const img = imgRef.current;
-        if (!aperture || !img) return;
+        const scrim = scrimRef.current;
+        const eyebrow = mobileEyebrowRef.current;
+        const leftLine = leftLineRef.current;
+        const rightLine = rightLineRef.current;
+        const support = mobileSupportRef.current;
+
+        if (!root || !stage || !aperture || !img || !leftLine || !rightLine) return;
 
         gsap.set(aperture, { "--miw-clip-y": "0%", "--miw-clip-x": "0%" });
 
-        gsap.fromTo(
-          aperture,
-          { scale: 0.96 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: aperture,
-              start: "top 88%",
-              end: "bottom 28%",
-              scrub: 0.45,
-            },
-          }
-        );
+        const mobTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+        });
 
-        gsap.fromTo(
-          img,
-          { scale: 1.06 },
+        // Subtle opposite flank nudge converging onto expanded architectural frame
+        if (eyebrow) {
+          mobTl.to(eyebrow, { opacity: 0.2, y: -8, duration: 0.45, ease: "none" }, 0);
+        }
+        if (support) {
+          mobTl.to(support, { opacity: 0, y: 18, duration: 0.45, ease: "none" }, 0);
+        }
+        mobTl.to(
+          aperture,
+          { scale: 1.24, yPercent: 10, borderColor: "transparent", duration: 0.85, ease: "power1.inOut" },
+          0
+        );
+        mobTl.to(img, { scale: 1.04, duration: 0.85, ease: "none" }, 0);
+        if (scrim) {
+          mobTl.to(scrim, { opacity: 0.58, duration: 0.75, ease: "none" }, 0.05);
+        }
+        mobTl.to(
+          leftLine,
           {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: aperture,
-              start: "top 88%",
-              end: "bottom 22%",
-              scrub: 0.45,
-            },
-          }
+            x: () => measureConvergenceDelta(stage, leftLine, 0.5).x,
+            y: () => measureConvergenceDelta(stage, leftLine, 0.5).y,
+            duration: 0.85,
+            ease: "power1.inOut",
+          },
+          0
+        );
+        mobTl.to(
+          rightLine,
+          {
+            x: () => measureConvergenceDelta(stage, rightLine, 0.59).x,
+            y: () => measureConvergenceDelta(stage, rightLine, 0.59).y,
+            color: "#F5F3EE",
+            duration: 0.85,
+            ease: "power1.inOut",
+          },
+          0
         );
       });
 
-      // Reduced Motion: Static composition, instant legibility, zero scroll-linked transforms
+      // Reduced Motion: Static composition, clear typography, zero movement
       mm.add(MOTION_MEDIA_QUERIES.reducedMotion, () => {
         const targets = [
           apertureRef.current,
           desktopEyebrowRef.current,
+          mobileEyebrowRef.current,
           leftLineRef.current,
           rightLineRef.current,
           supportBlockRef.current,
+          mobileSupportRef.current,
           scrollCueRef.current,
           imgRef.current,
+          scrimRef.current,
         ].filter(Boolean);
-        gsap.set(targets, { clearProps: "transform,opacity" });
+        gsap.set(targets, { clearProps: "all" });
         if (apertureRef.current) {
           gsap.set(apertureRef.current, { "--miw-clip-y": "11.5%", "--miw-clip-x": "34%" });
-        }
-        if (ivoryVeilRef.current) {
-          gsap.set(ivoryVeilRef.current, { opacity: 0 });
         }
       });
     },
@@ -245,20 +347,20 @@ export function ArchitecturalThresholdHero({
       id="entrance-threshold"
       data-chapter="entrance"
       data-surface="ink"
-      aria-label="The Entrance — Architectural Threshold"
-      className="relative w-full overflow-x-clip bg-[#151513] text-[#F5F3EE]"
+      aria-label="Chapter 01 — The Entrance"
+      className="relative w-full bg-[#151513] text-[#F5F3EE] h-[142svh] motion-reduce:h-auto lg:h-auto"
     >
       <div
         ref={stageRef}
-        className="miw-container relative flex min-h-[100svh] flex-col justify-between gap-4 pb-7 pt-20 lg:block lg:max-w-none lg:px-0 lg:py-0"
+        className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden px-5 pb-6 pt-20 motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-[100svh] md:px-10 md:pt-24 lg:relative lg:block lg:min-h-[100svh] lg:px-0 lg:py-0"
       >
-        {/* Eyebrow (mobile flows top; desktop sits above left headline) */}
-        <div className="relative z-10 lg:hidden">
+        {/* Mobile Header Cue */}
+        <div ref={mobileEyebrowRef} className="relative z-20 lg:hidden">
           <p className="miw-eyebrow text-[#A49B8C]">01 / The Entrance · {serviceRegion}</p>
         </div>
 
-        {/* Single Semantic H1: stacked on mobile, asymmetric flanking portal on desktop */}
-        <div className="relative z-10 lg:pointer-events-none lg:miw-container lg:grid lg:min-h-[100svh] lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-y-4 lg:pb-10 lg:pt-28">
+        {/* Single Semantic H1: opposing left/right flanking at open -> centered lockup on scroll */}
+        <div className="relative z-20 lg:pointer-events-none lg:miw-container lg:grid lg:min-h-[100svh] lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-y-4 lg:pb-10 lg:pt-28">
           <p
             ref={desktopEyebrowRef}
             className="hidden miw-eyebrow text-[#A49B8C] lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:block"
@@ -266,16 +368,16 @@ export function ArchitecturalThresholdHero({
             01 / The Entrance · {serviceRegion}
           </p>
 
-          <h1 className="font-serif text-[clamp(2.5rem,9.5vw,3.85rem)] font-normal leading-[0.95] tracking-[-0.02em] text-[#F5F3EE] lg:contents">
+          <h1 className="font-serif text-[clamp(2.35rem,8.8vw,3.6rem)] font-normal leading-[0.95] tracking-[-0.02em] text-[#F5F3EE] lg:contents">
             <span
               ref={leftLineRef}
-              className="block lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:max-w-[21.5vw] lg:self-start lg:text-[clamp(3.25rem,5.15vw,5.85rem)] lg:leading-[0.95]"
+              className="block w-fit self-start will-change-transform lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:whitespace-nowrap lg:text-[clamp(2.75rem,4.2vw,4.75rem)] lg:leading-[0.95]"
             >
-              Beyond spaces.{" "}
+              Beyond spaces.
             </span>
             <span
               ref={rightLineRef}
-              className="block italic text-[#DDD8CF] lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:ml-auto lg:max-w-[21.5vw] lg:self-end lg:pb-2 lg:text-right lg:text-[clamp(3.25rem,5.15vw,5.85rem)] lg:leading-[0.95]"
+              className="mt-1 ml-auto block w-fit text-right italic text-[#DDD8CF] will-change-transform lg:mt-0 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:justify-self-end lg:self-end lg:pb-2 lg:whitespace-nowrap lg:text-[clamp(2.75rem,4.2vw,4.75rem)] lg:leading-[0.95]"
             >
               Into living.
             </span>
@@ -311,10 +413,10 @@ export function ArchitecturalThresholdHero({
           </div>
         </div>
 
-        {/* Single Art-Directed Hero Frame (3:4 mobile flow -> 16:9 symmetrical expanding aperture on desktop) */}
+        {/* Single Art-Directed Hero Frame */}
         <div
           ref={apertureRef}
-          className="relative mx-auto aspect-[3/4] max-h-[46svh] w-auto max-w-full overflow-hidden border border-[#35332F] lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
+          className="relative z-10 mx-auto aspect-[3/4] max-h-[43svh] w-auto max-w-full overflow-hidden border border-[#35332F] will-change-transform lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
         >
           <picture className="block h-full w-full">
             <source
@@ -340,10 +442,11 @@ export function ArchitecturalThresholdHero({
               style={{ objectPosition: heroAsset.desktopFocalPoint }}
             />
           </picture>
+          {/* Scrim stays light at entrance and rises gently when headline converges center */}
           <div
             ref={scrimRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#151513]/22 via-transparent to-[#151513]/18"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(21,21,19,0.72)_0%,rgba(21,21,19,0.42)_55%,rgba(21,21,19,0.22)_100%)] opacity-25"
           />
         </div>
 
@@ -361,7 +464,7 @@ export function ArchitecturalThresholdHero({
         />
 
         {/* Mobile Supporting Copy & Consultation CTA */}
-        <div className="relative z-10 space-y-2.5 lg:hidden">
+        <div ref={mobileSupportRef} className="relative z-20 space-y-2 lg:hidden">
           <p className="text-center text-[11px] tracking-[0.06em] text-[#A49B8C]">
             Conceptual architectural study · Illustrative reference
           </p>
@@ -383,14 +486,6 @@ export function ArchitecturalThresholdHero({
             </a>
           </div>
         </div>
-
-        {/* Desktop Exit Veil into Warm Ivory (#F5F3EE) */}
-        <div
-          ref={ivoryVeilRef}
-          data-hero-veil="true"
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:z-20 lg:bg-[#F5F3EE] lg:opacity-0"
-        />
       </div>
     </section>
   );

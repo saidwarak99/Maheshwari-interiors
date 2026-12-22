@@ -1,6 +1,7 @@
 import { contentRepo } from "@content/repositories";
 import { ArchitecturalThresholdHero } from "@features/home/ArchitecturalThresholdHero";
-import { AtelierBoundary } from "@features/home/AtelierBoundary";
+import { AtelierSection } from "@features/home/AtelierSection";
+import { DetailsBoundary } from "@features/home/DetailsBoundary";
 import { GallerySection, type ResolvedGalleryStudy } from "@features/home/GallerySection";
 import { PhilosophySection } from "@features/home/PhilosophySection";
 import type { ResolvedExplorerRoom } from "@features/home/roomSelection";
@@ -15,6 +16,8 @@ export default async function HomePage() {
     galleryAssets,
     roomsChapter,
     roomsAssets,
+    atelierChapter,
+    atelierAssets,
   ] = await Promise.all([
     contentRepo.business.getBusinessInfo(),
     contentRepo.media.getSelectedHeroAsset(),
@@ -23,12 +26,17 @@ export default async function HomePage() {
     contentRepo.media.listHomepageAssets("gallery"),
     contentRepo.rooms.getRoomsChapter(),
     contentRepo.media.listHomepageAssets("rooms"),
+    contentRepo.atelier.getAtelierChapter(),
+    contentRepo.media.listHomepageAssets("atelier"),
   ]);
 
   const philosophyPrimary = philosophyAssets[0];
+  const atelierAsset = atelierAssets.find(
+    (item) => item.id === atelierChapter.homepageAssetId
+  );
 
-  if (!selectedHero || !philosophyPrimary) {
-    throw new Error("Required homepage hero or philosophy assets are missing.");
+  if (!selectedHero || !philosophyPrimary || !atelierAsset) {
+    throw new Error("Required homepage hero, philosophy, or atelier assets are missing.");
   }
 
   const galleryAssetById = new Map(galleryAssets.map((item) => [item.id, item]));
@@ -59,7 +67,8 @@ export default async function HomePage() {
       <PhilosophySection content={business.philosophyChapter} asset={philosophyPrimary} />
       <GallerySection content={galleryChapter} studies={resolvedStudies} />
       <RoomsSection content={roomsChapter} rooms={resolvedRooms} />
-      <AtelierBoundary />
+      <AtelierSection content={atelierChapter} asset={atelierAsset} />
+      <DetailsBoundary />
     </>
   );
 }

@@ -77,6 +77,7 @@ export function RoomSelector({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => handleTabSelect(index, room.slug, window.innerWidth < 1024)}
             onKeyDown={(e) => handleKeyDown(e, index)}
+            onPointerDown={() => onPrefetchRoom?.(room.slug)}
             onMouseEnter={() => onPrefetchRoom?.(room.slug)}
             onFocus={() => onPrefetchRoom?.(room.slug)}
             className={cn(

@@ -370,3 +370,17 @@ export interface RoomsChapterContent {
   defaultRoomSlug: string;
   rooms: RoomExplorerItem[];
 }
+
+export interface AtelierChapterContent {
+  chapterLabel: string;
+  secondaryLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingStatement: string;
+  bodyCopy: string;
+  previewStatusNote: string;
+  ctaLabel: string;
+  ctaHref: string;
+  imageCaption: string;
+  homepageAssetId: string;
+}

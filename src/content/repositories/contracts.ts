@@ -1,4 +1,5 @@
 import type {
+  AtelierChapterContent,
   BusinessInfo,
   DesignItem,
   DesignStyle,
@@ -75,6 +76,10 @@ export interface RoomsExplorerRepository {
   listExplorerRooms(): Promise<RoomExplorerItem[]>;
 }
 
+export interface AtelierChapterRepository {
+  getAtelierChapter(): Promise<AtelierChapterContent>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -84,4 +89,5 @@ export interface ContentRepositories {
   media: MediaRepository;
   gallery: GalleryRepository;
   rooms: RoomsExplorerRepository;
+  atelier: AtelierChapterRepository;
 }

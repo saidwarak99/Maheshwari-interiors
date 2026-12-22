@@ -43,49 +43,57 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const lines = [line1Ref.current, line2Ref.current].filter(Boolean);
         if (lines.length > 0 && sectionRef.current) {
-          gsap.from(lines, {
-            yPercent: 105,
-            duration: 1.0,
-            stagger: 0.12,
-            ease: MOTION_EASING.editorialOut,
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 78%",
-              once: true,
-            },
-          });
+          gsap.fromTo(
+            lines,
+            { yPercent: 52, opacity: 0.25 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: MOTION_EASING.editorialOut,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top 95%",
+                once: true,
+              },
+            }
+          );
         }
 
         if (statementRef.current) {
-          gsap.from(statementRef.current, {
-            y: 18,
-            opacity: 0,
-            duration: 0.8,
-            delay: 0.15,
-            ease: MOTION_EASING.editorialOut,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: statementRef.current,
-              start: "top 85%",
-              once: true,
-            },
-          });
+          gsap.fromTo(
+            statementRef.current,
+            { y: 14, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              ease: MOTION_EASING.editorialOut,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: statementRef.current,
+                start: "top 92%",
+                once: true,
+              },
+            }
+          );
         }
 
         if (imageFrameRef.current) {
           gsap.fromTo(
             imageFrameRef.current,
-            { clipPath: "inset(14% 0% 0% 0%)", opacity: 0.88 },
+            { clipPath: "inset(10% 0% 0% 0%)", opacity: 0.9 },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               opacity: 1,
-              duration: 1.05,
+              duration: 0.9,
               ease: MOTION_EASING.editorialOut,
               clearProps: "clipPath,opacity",
               scrollTrigger: {
                 trigger: imageFrameRef.current,
-                start: "top 84%",
+                start: "top 90%",
                 once: true,
               },
             }
@@ -93,22 +101,26 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
         }
 
         if (bodyBlockRef.current) {
-          gsap.from(bodyBlockRef.current, {
-            y: 20,
-            opacity: 0,
-            duration: 0.85,
-            ease: MOTION_EASING.editorialOut,
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: bodyBlockRef.current,
-              start: "top 86%",
-              once: true,
-            },
-          });
+          gsap.fromTo(
+            bodyBlockRef.current,
+            { y: 18, opacity: 0.15 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: MOTION_EASING.editorialOut,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: bodyBlockRef.current,
+                start: "top 90%",
+                once: true,
+              },
+            }
+          );
         }
       });
 
-      // Desktop-Only Subtle Internal Image Parallax
+      // Desktop Subtle Internal Image Parallax
       mm.add(MOTION_MEDIA_QUERIES.desktopPin, () => {
         if (!imageFrameRef.current || !imageElRef.current) return;
 
@@ -116,7 +128,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
           imageElRef.current,
           { scale: 1.08, yPercent: -4 },
           {
-            scale: 1.06,
+            scale: 1.05,
             yPercent: 4,
             ease: "none",
             scrollTrigger: {
@@ -124,6 +136,27 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
               start: "top bottom",
               end: "bottom top",
               scrub: 0.6,
+            },
+          }
+        );
+      });
+
+      // Mobile Responsive Image Depth Choreography
+      mm.add(MOTION_MEDIA_QUERIES.mobileFlow, () => {
+        if (!imageFrameRef.current || !imageElRef.current) return;
+
+        gsap.fromTo(
+          imageElRef.current,
+          { scale: 1.07, yPercent: -2.5 },
+          {
+            scale: 1.0,
+            yPercent: 2.5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: imageFrameRef.current,
+              start: "top 92%",
+              end: "bottom 18%",
+              scrub: 0.45,
             },
           }
         );
@@ -152,7 +185,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
       data-chapter="philosophy"
       data-surface="ivory"
       aria-labelledby="philosophy-heading"
-      className="w-full bg-[#F5F3EE] py-14 text-[#151513] md:py-22 lg:pt-24 lg:pb-32"
+      className="w-full bg-[#F5F3EE] pt-12 pb-14 text-[#151513] md:pt-16 md:pb-22 lg:pt-20 lg:pb-28"
     >
       <div className="miw-container space-y-8 md:space-y-12 lg:space-y-20">
         {/* Top Index & Architectural Hairline */}

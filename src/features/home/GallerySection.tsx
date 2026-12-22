@@ -204,7 +204,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
         };
       });
 
-      // Mobile / Tablet Native Scroll Mode
+      // Mobile / Tablet Native Scroll Mode + Subtle Depth Reveal (preserves horizontal touch swipe)
       mm.add(MOTION_MEDIA_QUERIES.mobileFlow, () => {
         scrollTriggerRef.current = null;
         setIsDesktopPinned(false);
@@ -214,7 +214,23 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
         );
         if (track) gsap.set(track, { clearProps: "transform" });
         if (parallaxImages.length > 0) {
-          gsap.set(parallaxImages, { clearProps: "transform" });
+          gsap.fromTo(
+            parallaxImages,
+            { scale: 1.08, opacity: 0.9 },
+            {
+              scale: 1.0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.08,
+              ease: MOTION_EASING.editorialOut,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: stageRef.current,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
         }
       });
 

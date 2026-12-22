@@ -1,3 +1,4 @@
+import { ATELIER_CHAPTER_CONTENT } from "../data/atelier";
 import { BUSINESS_INFO } from "../data/business";
 import { DESIGNS_DATA } from "../data/designs";
 import { GALLERY_CHAPTER_CONTENT } from "../data/gallery";
@@ -131,6 +132,12 @@ export const localContentRepositories: ContentRepositories = {
     },
     async listExplorerRooms() {
       return ROOMS_CHAPTER_CONTENT.rooms.filter((room) => room.published);
+    },
+  },
+
+  atelier: {
+    async getAtelierChapter() {
+      return ATELIER_CHAPTER_CONTENT;
     },
   },
 };

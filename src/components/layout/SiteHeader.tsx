@@ -55,11 +55,16 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
 
     const updateSurface = () => {
       const headerSwitchY = window.innerWidth >= 1024 ? 80 : 64;
-      const atelierEl = document.getElementById("atelier-boundary");
+      const detailsEl = document.getElementById("details-boundary");
+      const atelierEl = document.getElementById("atelier");
       const roomsEl = document.getElementById("rooms");
       const galleryEl = document.getElementById("gallery");
       const philosophyEl = document.getElementById("philosophy");
-      const veilEl = document.querySelector<HTMLElement>("[data-hero-veil='true']");
+
+      if (detailsEl && detailsEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+        return;
+      }
 
       if (atelierEl && atelierEl.getBoundingClientRect().top <= headerSwitchY) {
         setHomeSurface((prev) => (prev === "mineral" ? prev : "mineral"));
@@ -79,14 +84,6 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
       if (philosophyEl && philosophyEl.getBoundingClientRect().top <= headerSwitchY) {
         setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
         return;
-      }
-
-      if (veilEl) {
-        const veilOpacity = Number.parseFloat(window.getComputedStyle(veilEl).opacity);
-        if (!Number.isNaN(veilOpacity) && veilOpacity >= 0.3) {
-          setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
-          return;
-        }
       }
 
       setHomeSurface((prev) => (prev === "ink" ? prev : "ink"));
