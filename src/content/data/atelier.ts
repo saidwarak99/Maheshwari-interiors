@@ -13,7 +13,7 @@ export const ATELIER_CHAPTER_CONTENT: AtelierChapterContent = {
   bodyCopy:
     "Explore the relationship between light, materials and architectural proportions. Discover how thoughtfully designed environments come together through an immersive spatial experience.",
   previewStatusNote:
-    "Conceptual architectural preview · Interactive 3D walkthrough opens inside the Living Studio in a subsequent phase.",
+    "Conceptual architectural preview · Interactive 3D walkthrough coming soon inside the Living Studio.",
   ctaLabel: "Explore the Living Studio",
   ctaHref: "/living-studio",
   imageCaption:

@@ -284,11 +284,11 @@ export function ArchitecturalThresholdHero({
           mobTl.to(eyebrow, { opacity: 0.2, y: -8, duration: 0.45, ease: "none" }, 0);
         }
         if (support) {
-          mobTl.to(support, { opacity: 0, y: 18, duration: 0.45, ease: "none" }, 0);
+          mobTl.to(support, { opacity: 0, y: 12, duration: 0.42, ease: "none" }, 0);
         }
         mobTl.to(
           aperture,
-          { scale: 1.24, yPercent: 10, borderColor: "transparent", duration: 0.85, ease: "power1.inOut" },
+          { scale: 1.34, yPercent: 20, borderColor: "transparent", duration: 0.85, ease: "power1.inOut" },
           0
         );
         mobTl.to(img, { scale: 1.04, duration: 0.85, ease: "none" }, 0);
@@ -298,8 +298,8 @@ export function ArchitecturalThresholdHero({
         mobTl.to(
           leftLine,
           {
-            x: () => measureConvergenceDelta(stage, leftLine, 0.5).x,
-            y: () => measureConvergenceDelta(stage, leftLine, 0.5).y,
+            x: () => measureConvergenceDelta(stage, leftLine, 0.52).x,
+            y: () => measureConvergenceDelta(stage, leftLine, 0.52).y,
             duration: 0.85,
             ease: "power1.inOut",
           },
@@ -308,8 +308,8 @@ export function ArchitecturalThresholdHero({
         mobTl.to(
           rightLine,
           {
-            x: () => measureConvergenceDelta(stage, rightLine, 0.59).x,
-            y: () => measureConvergenceDelta(stage, rightLine, 0.59).y,
+            x: () => measureConvergenceDelta(stage, rightLine, 0.61).x,
+            y: () => measureConvergenceDelta(stage, rightLine, 0.61).y,
             color: "#F5F3EE",
             duration: 0.85,
             ease: "power1.inOut",
@@ -348,11 +348,11 @@ export function ArchitecturalThresholdHero({
       data-chapter="entrance"
       data-surface="ink"
       aria-label="Chapter 01 — The Entrance"
-      className="relative w-full bg-[#151513] text-[#F5F3EE] h-[142svh] motion-reduce:h-auto lg:h-auto"
+      className="relative w-full bg-[#151513] text-[#F5F3EE] h-[134svh] motion-reduce:h-auto lg:h-auto"
     >
       <div
         ref={stageRef}
-        className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden px-5 pb-6 pt-20 motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-[100svh] md:px-10 md:pt-24 lg:relative lg:block lg:min-h-[100svh] lg:px-0 lg:py-0"
+        className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-hidden px-5 pb-5 pt-20 motion-reduce:static motion-reduce:h-auto motion-reduce:min-h-[100svh] md:px-10 md:pt-24 lg:relative lg:block lg:min-h-[100svh] lg:px-0 lg:py-0"
       >
         {/* Mobile Header Cue */}
         <div ref={mobileEyebrowRef} className="relative z-20 lg:hidden">
@@ -416,7 +416,7 @@ export function ArchitecturalThresholdHero({
         {/* Single Art-Directed Hero Frame */}
         <div
           ref={apertureRef}
-          className="relative z-10 mx-auto aspect-[3/4] max-h-[43svh] w-auto max-w-full overflow-hidden border border-[#35332F] will-change-transform lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
+          className="relative z-10 mx-auto aspect-[3/4] max-h-[47svh] w-auto max-w-full overflow-hidden border border-[#35332F] will-change-transform lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
         >
           <picture className="block h-full w-full">
             <source
@@ -464,7 +464,7 @@ export function ArchitecturalThresholdHero({
         />
 
         {/* Mobile Supporting Copy & Consultation CTA */}
-        <div ref={mobileSupportRef} className="relative z-20 space-y-2 lg:hidden">
+        <div ref={mobileSupportRef} className="relative z-20 space-y-1.5 lg:hidden">
           <p className="text-center text-[11px] tracking-[0.06em] text-[#A49B8C]">
             Conceptual architectural study · Illustrative reference
           </p>

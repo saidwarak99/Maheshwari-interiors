@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ensureGsapRegistered, gsap, useGSAP } from "@features/motion/gsapSetup";
@@ -124,22 +125,15 @@ export function RoomPreview({ room, ctaLabel, isReducedMotion }: RoomPreviewProp
           {/* Underlying Outgoing Room Frame (prevents blank flash during rapid selection) */}
           {outgoingRoom ? (
             <div aria-hidden="true" className="absolute inset-0 z-0">
-              <picture className="block h-full w-full">
-                {outgoingRoom.asset.mobileSrc ? (
-                  <source
-                    media="(max-width: 1023px)"
-                    srcSet={outgoingRoom.asset.mobileSrc}
-                  />
-                ) : null}
-                <img
-                  src={outgoingRoom.asset.src}
-                  alt=""
-                  width={outgoingRoom.asset.width}
-                  height={outgoingRoom.asset.height}
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: outgoingRoom.asset.desktopFocalPoint }}
-                />
-              </picture>
+              <Image
+                src={outgoingRoom.asset.src}
+                sizes="(max-width: 1023px) 92vw, 56vw"
+                alt=""
+                width={outgoingRoom.asset.width}
+                height={outgoingRoom.asset.height}
+                className="h-full w-full object-cover"
+                style={{ objectPosition: outgoingRoom.asset.desktopFocalPoint }}
+              />
             </div>
           ) : null}
 
@@ -150,22 +144,17 @@ export function RoomPreview({ room, ctaLabel, isReducedMotion }: RoomPreviewProp
             data-room-mask="true"
             className="relative z-10 h-full w-full overflow-hidden"
           >
-            <picture className="block h-full w-full">
-              {room.asset.mobileSrc ? (
-                <source media="(max-width: 1023px)" srcSet={room.asset.mobileSrc} />
-              ) : null}
-              <img
-                ref={incomingImgRef}
-                src={room.asset.src}
-                alt={room.asset.alt}
-                width={room.asset.width}
-                height={room.asset.height}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover will-change-transform"
-                style={{ objectPosition: room.asset.desktopFocalPoint }}
-              />
-            </picture>
+            <Image
+              ref={incomingImgRef}
+              src={room.asset.src}
+              sizes="(max-width: 1023px) 92vw, 56vw"
+              alt={room.asset.alt}
+              width={room.asset.width}
+              height={room.asset.height}
+              loading="lazy"
+              className="h-full w-full object-cover will-change-transform"
+              style={{ objectPosition: room.asset.desktopFocalPoint }}
+            />
           </div>
         </div>
 

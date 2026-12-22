@@ -156,7 +156,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: stage,
-            start: "top top",
+            start: "top 80px",
             end: getEndDistance,
             pin: true,
             pinSpacing: true,
@@ -329,7 +329,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       className="w-full bg-[#35332F] text-[#F5F3EE]"
     >
       {/* Gallery Editorial Introduction */}
-      <div className="miw-container pt-14 pb-8 md:pt-20 md:pb-10 lg:pt-20 lg:pb-6">
+      <div className="miw-container pt-14 pb-6 md:pt-18 md:pb-8 lg:pt-20 lg:pb-4">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F3EE]/18 pt-4">
           <p className="miw-eyebrow text-[#DDD8CF]">{content.chapterLabel}</p>
           <span className="text-xs tracking-[0.1em] text-[#DDD8CF]">
@@ -337,7 +337,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
           </span>
         </div>
 
-        <div className="miw-grid mt-6 items-end gap-y-5 lg:mt-8">
+        <div className="miw-grid mt-5 items-end gap-y-5 lg:mt-6">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
             <h2
               id="gallery-heading"
@@ -373,7 +373,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       {/* Exhibition Stage (Pinned Horizontal Scroll on Desktop; Native Swipe on Mobile/Reduced Motion) */}
       <div
         ref={stageRef}
-        className="w-full pb-10 pt-2 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:pt-[86px] lg:pb-8"
+        className="w-full pb-10 pt-2 lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col lg:justify-between lg:pt-5 lg:pb-8"
       >
         {/* Synchronized Exhibition Top Bar & Accessible Controls */}
         <div className="miw-container">
@@ -497,7 +497,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
                 {String(studies.length).padStart(2, "0")}
               </span>
               <span className="hidden uppercase lg:inline">
-                {reducedMotion ? "Use controls or horizontal scroll" : "Scroll to traverse exhibition"}
+                {reducedMotion ? "Use controls or horizontal scroll" : "Scroll to explore"}
               </span>
               <span className="uppercase lg:hidden">Swipe or use controls</span>
             </div>
@@ -509,7 +509,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       <div className="miw-container border-t border-[#F5F3EE]/16 py-12 md:py-18 lg:py-20">
         <div className="miw-grid items-end gap-y-6">
           <div className="col-span-4 space-y-4 md:col-span-6 lg:col-span-7">
-            <p className="miw-eyebrow text-[#DDD8CF]">Concept Discovery</p>
+            <p className="miw-eyebrow text-[#DDD8CF]">Discover your style</p>
             <p className="font-serif text-[clamp(2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#F5F3EE]">
               {content.exitHeadline}
             </p>

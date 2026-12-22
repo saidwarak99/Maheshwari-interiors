@@ -11,13 +11,13 @@
     "11 cohesive temporary conceptual architectural images were generated via Nano Banana and processed into responsive WebP variants with zero upscaling; remaining 7 slots (Philosophy 2 portrait, Home theatres, Wardrobes, TV units, Studio 1 & 2) hit the 4h31m Nano Banana quota and are documented as explicit gaps."
   ],
   "summary": {
-    "rawOriginalsArchived": 11,
+    "rawOriginalsArchived": 15,
     "derivedDetailCrops": 4,
     "duplicatesRemoved": 0,
-    "optimizedAssetFiles": 48,
-    "totalRawBytes": 6598671,
-    "totalOptimizedBytes": 1643202,
-    "contactSheetsGenerated": 6
+    "optimizedAssetFiles": 64,
+    "totalRawBytes": 9027682,
+    "totalOptimizedBytes": 1978312,
+    "contactSheetsGenerated": 7
   },
   "assets": [
     {
@@ -762,6 +762,234 @@
         }
       ],
       "mobileVariants": []
+    },
+    {
+      "id": "gallery-03-sage-bedroom",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2F.1 bespoke asset replacement)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-03-sage-bedroom.jpg",
+      "rawSha256": "96095fd418af578fea94cf799dd56f2ab9e6793f58ab8278c0bbcdc84ff3060a",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 601245,
+      "intendedUsage": "Chapter 03 Gallery 03 (A Softer Retreat) & Chapter 04 Bedrooms",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-03-sage-bedroom-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-sage-bedroom-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 16738
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-03-sage-bedroom-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-sage-bedroom-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 39122
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-03-sage-bedroom-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-sage-bedroom-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 81792
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-576w",
+          "path": "public/images/catalogue/gallery-03-sage-bedroom-mobile-576w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-sage-bedroom-mobile-576w.webp",
+          "width": 576,
+          "height": 768,
+          "bytes": 40754
+        }
+      ]
+    },
+    {
+      "id": "gallery-04-workspace",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2F.1 bespoke asset replacement)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-04-workspace.jpg",
+      "rawSha256": "af80559d86941723f4de8695b82c6727af385b2fd9c8dab46377ba2ae264b145",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 621360,
+      "intendedUsage": "Chapter 03 Gallery 04 (Spaces to Think) & Chapter 04 Workspaces",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-04-workspace-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-workspace-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 22464
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-04-workspace-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-workspace-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 45344
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-04-workspace-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-workspace-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 87760
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-576w",
+          "path": "public/images/catalogue/gallery-04-workspace-mobile-576w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-workspace-mobile-576w.webp",
+          "width": 576,
+          "height": 768,
+          "bytes": 38224
+        }
+      ]
+    },
+    {
+      "id": "gallery-05-dining",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2F.1 bespoke asset replacement)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-05-dining.jpg",
+      "rawSha256": "d46ca15712de27afffdc692ace7aa9e3e4789376eff401f1ea0ffa1a2e957405",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 553348,
+      "intendedUsage": "Chapter 03 Gallery 05 (The Art of Gathering) & Chapter 04 Dining spaces",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-05-dining-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-dining-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 14610
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-05-dining-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-dining-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 29166
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-05-dining-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-dining-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 59228
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-576w",
+          "path": "public/images/catalogue/gallery-05-dining-mobile-576w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-dining-mobile-576w.webp",
+          "width": 576,
+          "height": 768,
+          "bytes": 27140
+        }
+      ]
+    },
+    {
+      "id": "room-06-walkin-wardrobe",
+      "chapterId": "rooms",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2F.1 bespoke asset replacement)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/catalogue/room-06-walkin-wardrobe.jpg",
+      "rawSha256": "25b410c96755d04506f319ba80a81845f0dd1a1b613de34116776d688194596f",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 653058,
+      "intendedUsage": "Chapter 04 Rooms 06 — Walk-in Wardrobe & Bespoke Joinery",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/room-06-walkin-wardrobe-480w.webp",
+          "publicUrl": "/images/catalogue/room-06-walkin-wardrobe-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 22144
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/room-06-walkin-wardrobe-768w.webp",
+          "publicUrl": "/images/catalogue/room-06-walkin-wardrobe-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 48344
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/room-06-walkin-wardrobe-1152w.webp",
+          "publicUrl": "/images/catalogue/room-06-walkin-wardrobe-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 102236
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-576w",
+          "path": "public/images/catalogue/room-06-walkin-wardrobe-mobile-576w.webp",
+          "publicUrl": "/images/catalogue/room-06-walkin-wardrobe-mobile-576w.webp",
+          "width": 576,
+          "height": 768,
+          "bytes": 44272
+        }
+      ]
     }
   ]
 }
