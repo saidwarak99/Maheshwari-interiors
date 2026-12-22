@@ -1,6 +1,7 @@
 import type {
   DesignItem,
   DesignStyle,
+  HomepageAssetConfig,
   LivingStudioScene,
   MaterialSpec,
   MediaAsset,
@@ -18,6 +19,7 @@ export interface ContentBundle {
   designs: DesignItem[];
   services: ServiceItem[];
   scenes: LivingStudioScene[];
+  homepageAssets?: HomepageAssetConfig[];
 }
 
 export interface ValidationIssue {
@@ -143,6 +145,31 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
         issues.push({
           scope: "scenes",
           message: `Unknown roomCategoryId "${stop.roomCategoryId}" on cameraStop "${stop.id}".`,
+        });
+      }
+    }
+  }
+
+  if (bundle.homepageAssets) {
+    const slotIds = new Set<string>();
+    for (const item of bundle.homepageAssets) {
+      if (slotIds.has(item.id)) {
+        issues.push({ scope: "homepageAssets", message: `Duplicate id "${item.id}".` });
+      }
+      slotIds.add(item.id);
+      if (!mediaIds.has(item.mediaId)) {
+        issues.push({
+          scope: "homepageAssets",
+          message: `Unknown mediaId "${item.mediaId}" on homepage asset "${item.id}".`,
+        });
+      }
+      if (!item.alt.trim()) {
+        issues.push({ scope: "homepageAssets", message: `Missing alt on "${item.id}".` });
+      }
+      if (item.roomCategoryId && !roomIds.has(item.roomCategoryId)) {
+        issues.push({
+          scope: "homepageAssets",
+          message: `Unknown roomCategoryId "${item.roomCategoryId}" on "${item.id}".`,
         });
       }
     }

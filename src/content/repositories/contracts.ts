@@ -2,6 +2,8 @@ import type {
   BusinessInfo,
   DesignItem,
   DesignStyle,
+  HomepageAssetConfig,
+  HomepageChapterId,
   LivingStudioScene,
   MaterialSpec,
   MediaAsset,
@@ -55,6 +57,7 @@ export interface StudioSceneRepository {
 export interface MediaRepository {
   getMediaById(id: string): Promise<MediaAsset | null>;
   listMedia(): Promise<MediaAsset[]>;
+  listHomepageAssets(chapterId?: HomepageChapterId): Promise<HomepageAssetConfig[]>;
 }
 
 export interface ContentRepositories {

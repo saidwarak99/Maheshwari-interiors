@@ -1,18 +1,767 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "project": "Maheshwari Interior Works",
-  "phase": "1.5",
+  "phase": "2A",
   "sourceWebsite": "https://omcreative.in/",
   "auditDate": "2026-12-22",
-  "extractionStatus": "blocked-anti-bot-challenge",
-  "blockReason": "Host edge serves /aes.js slowAES.decrypt cookie gate (?i=1) on all HTML, sitemap, and wp-json endpoints; bypassed automation prohibited by project guidelines.",
+  "extractionStatus": "omcreative-blocked-temporary-conceptual-assets-prepared",
+  "blockNotes": [
+    "https://omcreative.in/ remains gated by /aes.js slowAES anti-bot cookie challenge.",
+    "External stock photo CDNs (images.unsplash.com, images.pexels.com, api.openverse.org, commons.wikimedia.org) failed DNS/TLS/403 from this network environment.",
+    "11 cohesive temporary conceptual architectural images were generated via Nano Banana and processed into responsive WebP variants with zero upscaling; remaining 7 slots (Philosophy 2 portrait, Home theatres, Wardrobes, TV units, Studio 1 & 2) hit the 4h31m Nano Banana quota and are documented as explicit gaps."
+  ],
   "summary": {
-    "imagesDiscovered": 0,
-    "imagesCollected": 0,
+    "rawOriginalsArchived": 11,
+    "derivedDetailCrops": 4,
     "duplicatesRemoved": 0,
-    "optimizedAssets": 0,
-    "totalRawBytes": 0,
-    "totalOptimizedBytes": 0
+    "optimizedAssetFiles": 48,
+    "totalRawBytes": 6598671,
+    "totalOptimizedBytes": 1643202,
+    "contactSheetsGenerated": 6
   },
-  "assets": []
+  "assets": [
+    {
+      "id": "hero-a-threshold",
+      "chapterId": "entrance",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/editorial/hero-candidate-a-threshold.jpg",
+      "rawSha256": "d8c25f93a8d4d307c2f3a5ef2944dbdd93c3fcd7b459ebf887bb56c561e96359",
+      "originalDimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "originalBytes": 539575,
+      "intendedUsage": "Hero Candidate A — Architectural Threshold (Recommended)",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/editorial/hero-candidate-a-threshold-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-threshold-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 6312
+        },
+        {
+          "label": "768w",
+          "path": "public/images/editorial/hero-candidate-a-threshold-768w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-threshold-768w.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 13652
+        },
+        {
+          "label": "1080w",
+          "path": "public/images/editorial/hero-candidate-a-threshold-1080w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-threshold-1080w.webp",
+          "width": 1080,
+          "height": 608,
+          "bytes": 25370
+        },
+        {
+          "label": "1344w",
+          "path": "public/images/editorial/hero-candidate-a-threshold-1344w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-threshold-1344w.webp",
+          "width": 1344,
+          "height": 756,
+          "bytes": 40518
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-480w",
+          "path": "public/images/editorial/hero-candidate-a-mobile-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-mobile-480w.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 20742
+        },
+        {
+          "label": "mobile-567w",
+          "path": "public/images/editorial/hero-candidate-a-mobile-567w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-a-mobile-567w.webp",
+          "width": 567,
+          "height": 756,
+          "bytes": 28492
+        }
+      ]
+    },
+    {
+      "id": "hero-b-perspective",
+      "chapterId": "entrance",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/editorial/hero-candidate-b-perspective.jpg",
+      "rawSha256": "8f59cf98c4dbe286519eaa060f46c667fd165217959f8a59e14864ebdb2058b9",
+      "originalDimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "originalBytes": 629190,
+      "intendedUsage": "Hero Candidate B — Spatial Perspective (Alternative 1)",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "48% 55%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/editorial/hero-candidate-b-perspective-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-perspective-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 11510
+        },
+        {
+          "label": "768w",
+          "path": "public/images/editorial/hero-candidate-b-perspective-768w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-perspective-768w.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 24770
+        },
+        {
+          "label": "1080w",
+          "path": "public/images/editorial/hero-candidate-b-perspective-1080w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-perspective-1080w.webp",
+          "width": 1080,
+          "height": 608,
+          "bytes": 46312
+        },
+        {
+          "label": "1344w",
+          "path": "public/images/editorial/hero-candidate-b-perspective-1344w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-perspective-1344w.webp",
+          "width": 1344,
+          "height": 756,
+          "bytes": 71884
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-480w",
+          "path": "public/images/editorial/hero-candidate-b-mobile-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-mobile-480w.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 22592
+        },
+        {
+          "label": "mobile-567w",
+          "path": "public/images/editorial/hero-candidate-b-mobile-567w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-b-mobile-567w.webp",
+          "width": 567,
+          "height": 756,
+          "bytes": 32516
+        }
+      ]
+    },
+    {
+      "id": "hero-c-light-material",
+      "chapterId": "entrance",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/editorial/hero-candidate-c-light-material.jpg",
+      "rawSha256": "00cfdcdf27bd5c5bdc9644ed91292b2dd1556d6ba862cc2bda809cb37fff5c87",
+      "originalDimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "originalBytes": 552701,
+      "intendedUsage": "Hero Candidate C — Light and Material (Alternative 2)",
+      "focalDesktop": "45% 58%",
+      "focalMobile": "42% 62%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/editorial/hero-candidate-c-light-material-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-light-material-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 5836
+        },
+        {
+          "label": "768w",
+          "path": "public/images/editorial/hero-candidate-c-light-material-768w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-light-material-768w.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 13932
+        },
+        {
+          "label": "1080w",
+          "path": "public/images/editorial/hero-candidate-c-light-material-1080w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-light-material-1080w.webp",
+          "width": 1080,
+          "height": 608,
+          "bytes": 28312
+        },
+        {
+          "label": "1344w",
+          "path": "public/images/editorial/hero-candidate-c-light-material-1344w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-light-material-1344w.webp",
+          "width": 1344,
+          "height": 756,
+          "bytes": 43944
+        }
+      ],
+      "mobileVariants": [
+        {
+          "label": "mobile-480w",
+          "path": "public/images/editorial/hero-candidate-c-mobile-480w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-mobile-480w.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 17900
+        },
+        {
+          "label": "mobile-567w",
+          "path": "public/images/editorial/hero-candidate-c-mobile-567w.webp",
+          "publicUrl": "/images/editorial/hero-candidate-c-mobile-567w.webp",
+          "width": 567,
+          "height": 756,
+          "bytes": 28448
+        }
+      ]
+    },
+    {
+      "id": "philosophy-01-threshold",
+      "chapterId": "philosophy",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/editorial/philosophy-01-dining-threshold.jpg",
+      "rawSha256": "94fa7a089d5e7b4127e26b917a751e4cbe64281e4983d24cb7cf3158a43070af",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 547692,
+      "intendedUsage": "Chapter 02 — Philosophy Primary Editorial Interior",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "55% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/editorial/philosophy-01-dining-threshold-480w.webp",
+          "publicUrl": "/images/editorial/philosophy-01-dining-threshold-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 12628
+        },
+        {
+          "label": "768w",
+          "path": "public/images/editorial/philosophy-01-dining-threshold-768w.webp",
+          "publicUrl": "/images/editorial/philosophy-01-dining-threshold-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 24746
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/editorial/philosophy-01-dining-threshold-1152w.webp",
+          "publicUrl": "/images/editorial/philosophy-01-dining-threshold-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 48324
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "gallery-01-living-pavilion",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-01-living-pavilion.jpg",
+      "rawSha256": "b1753063c8bb7b5d0744fc2bf85000fa5b9fc9cddfa5ef6baefda353d6889825",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 608797,
+      "intendedUsage": "Chapter 03 — Gallery Inspiration 01 & Living Rooms",
+      "focalDesktop": "48% 55%",
+      "focalMobile": "45% 55%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-01-living-pavilion-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-01-living-pavilion-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 14222
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-01-living-pavilion-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-01-living-pavilion-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 31748
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-01-living-pavilion-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-01-living-pavilion-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 69468
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "gallery-02-monolith-kitchen",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-02-monolith-kitchen.jpg",
+      "rawSha256": "c59c4eeb50e0ba06599c255145cff44bbc55831b3b09c309e3453622d78504da",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 545549,
+      "intendedUsage": "Chapter 03 — Gallery Inspiration 02 & Modular Kitchens",
+      "focalDesktop": "42% 55%",
+      "focalMobile": "40% 55%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-02-monolith-kitchen-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-02-monolith-kitchen-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 9748
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-02-monolith-kitchen-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-02-monolith-kitchen-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 22050
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-02-monolith-kitchen-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-02-monolith-kitchen-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 47532
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "gallery-03-courtyard-villa",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-03-courtyard-villa.jpg",
+      "rawSha256": "cb2ebc98d7f0a7f6cbc1bb12a232f9d43f110072ea739ed9e6cc95341b8f70c8",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 745914,
+      "intendedUsage": "Chapter 03 — Gallery Inspiration 03 (Courtyard Villa)",
+      "focalDesktop": "52% 50%",
+      "focalMobile": "55% 52%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-03-courtyard-villa-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-courtyard-villa-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 25132
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-03-courtyard-villa-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-courtyard-villa-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 61084
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-03-courtyard-villa-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-03-courtyard-villa-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 130500
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "gallery-04-calm-suite",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-04-calm-suite.jpg",
+      "rawSha256": "e80f1bba873260fb319293f5af1fe22a2157833fad0ac044c714471c8067020b",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 588942,
+      "intendedUsage": "Chapter 03 — Gallery Inspiration 04 (Calm Suite)",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "50% 52%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-04-calm-suite-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-calm-suite-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 13396
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-04-calm-suite-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-calm-suite-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 33470
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-04-calm-suite-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-04-calm-suite-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 71440
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "gallery-05-hospitality-lounge",
+      "chapterId": "gallery",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/projects/gallery-05-hospitality-lounge.jpg",
+      "rawSha256": "534f575a72fb0aa984f041699473821cf8fd3d3bc3dfaa3f79399872349b5f6d",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 619376,
+      "intendedUsage": "Chapter 03 — Gallery Inspiration 05 & Architectural Arches",
+      "focalDesktop": "50% 55%",
+      "focalMobile": "50% 55%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/catalogue/gallery-05-hospitality-lounge-480w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-hospitality-lounge-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 14782
+        },
+        {
+          "label": "768w",
+          "path": "public/images/catalogue/gallery-05-hospitality-lounge-768w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-hospitality-lounge-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 34560
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/catalogue/gallery-05-hospitality-lounge-1152w.webp",
+          "publicUrl": "/images/catalogue/gallery-05-hospitality-lounge-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 75404
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "atelier-living-studio",
+      "chapterId": "atelier",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "render",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/studio/atelier-living-studio-teaser.jpg",
+      "rawSha256": "882b4fca3ee489fd9fb29f3a83c74c0ed74af7c3b1de0cbafecd68d8150cb80e",
+      "originalDimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "originalBytes": 546772,
+      "intendedUsage": "Chapter 05 — Atelier Conceptual Spatial Visualization",
+      "focalDesktop": "50% 52%",
+      "focalMobile": "48% 52%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/studio/atelier-living-studio-teaser-480w.webp",
+          "publicUrl": "/images/studio/atelier-living-studio-teaser-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 10902
+        },
+        {
+          "label": "768w",
+          "path": "public/images/studio/atelier-living-studio-teaser-768w.webp",
+          "publicUrl": "/images/studio/atelier-living-studio-teaser-768w.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 21772
+        },
+        {
+          "label": "1080w",
+          "path": "public/images/studio/atelier-living-studio-teaser-1080w.webp",
+          "publicUrl": "/images/studio/atelier-living-studio-teaser-1080w.webp",
+          "width": 1080,
+          "height": 608,
+          "bytes": 38238
+        },
+        {
+          "label": "1344w",
+          "path": "public/images/studio/atelier-living-studio-teaser-1344w.webp",
+          "publicUrl": "/images/studio/atelier-living-studio-teaser-1344w.webp",
+          "width": 1344,
+          "height": 756,
+          "bytes": 56602
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "your-space-closing",
+      "chapterId": "your-space",
+      "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified client photography or licensed asset prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/editorial/your-space-twilight-sanctuary.jpg",
+      "rawSha256": "881ba852ef147f39f36e4d04842f7618b4ff2828932fe549589fcecbbdc072b4",
+      "originalDimensions": {
+        "width": 1344,
+        "height": 756
+      },
+      "originalBytes": 674163,
+      "intendedUsage": "Chapter 08 — Your Space Closing Sanctuary",
+      "focalDesktop": "50% 55%",
+      "focalMobile": "50% 58%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-480w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-480w.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 15528
+        },
+        {
+          "label": "768w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-768w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-768w.webp",
+          "width": 768,
+          "height": 432,
+          "bytes": 33834
+        },
+        {
+          "label": "1080w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-1080w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-1080w.webp",
+          "width": 1080,
+          "height": 608,
+          "bytes": 60666
+        },
+        {
+          "label": "1344w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-1344w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-1344w.webp",
+          "width": 1344,
+          "height": 756,
+          "bytes": 90856
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "detail-travertine-bench",
+      "chapterId": "details",
+      "originalSource": "Derived non-upscaled detail crop from hero_candidate_c_light_material_1797934057542.jpg",
+      "authorOrCreator": "Antigravity image-generator (derived conceptual detail crop)",
+      "license": "Project temporary conceptual placeholder — replace with dedicated macro material photography",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "derivedDetailCrop": true,
+      "originalDimensions": {
+        "width": 680,
+        "height": 510
+      },
+      "originalBytes": 0,
+      "intendedUsage": "Chapter 06 — Detail Study: Honed Travertine & Mineral Limewash (Derived Crop)",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "detail",
+          "path": "public/images/materials/detail-honed-travertine-plaster.webp",
+          "publicUrl": "/images/materials/detail-honed-travertine-plaster.webp",
+          "width": 680,
+          "height": 510,
+          "bytes": 27614
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "detail-fluted-oak",
+      "chapterId": "details",
+      "originalSource": "Derived non-upscaled detail crop from hero_candidate_b_perspective_1797933977904.jpg",
+      "authorOrCreator": "Antigravity image-generator (derived conceptual detail crop)",
+      "license": "Project temporary conceptual placeholder — replace with dedicated macro material photography",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "derivedDetailCrop": true,
+      "originalDimensions": {
+        "width": 520,
+        "height": 520
+      },
+      "originalBytes": 0,
+      "intendedUsage": "Chapter 06 — Detail Study: Smoked Fluted Oak Panelling (Derived Crop)",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "detail",
+          "path": "public/images/materials/detail-smoked-fluted-oak.webp",
+          "publicUrl": "/images/materials/detail-smoked-fluted-oak.webp",
+          "width": 520,
+          "height": 520,
+          "bytes": 22072
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "detail-fluted-bronze-glass",
+      "chapterId": "details",
+      "originalSource": "Derived non-upscaled detail crop from gallery_study_05_hospitality_lounge_1797934552083.jpg",
+      "authorOrCreator": "Antigravity image-generator (derived conceptual detail crop)",
+      "license": "Project temporary conceptual placeholder — replace with dedicated macro material photography",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "derivedDetailCrop": true,
+      "originalDimensions": {
+        "width": 380,
+        "height": 506
+      },
+      "originalBytes": 0,
+      "intendedUsage": "Chapter 06 / Showroom — Detail Study: Fluted Bronze Glass Profile (Derived Crop)",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "detail",
+          "path": "public/images/materials/detail-fluted-bronze-glass.webp",
+          "publicUrl": "/images/materials/detail-fluted-bronze-glass.webp",
+          "width": 380,
+          "height": 506,
+          "bytes": 14628
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "detail-plinth-lighting",
+      "chapterId": "details",
+      "originalSource": "Derived non-upscaled detail crop from gallery_study_02_monolith_kitchen_1797934491621.jpg",
+      "authorOrCreator": "Antigravity image-generator (derived conceptual detail crop)",
+      "license": "Project temporary conceptual placeholder — replace with dedicated macro material photography",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "derivedDetailCrop": true,
+      "originalDimensions": {
+        "width": 640,
+        "height": 480
+      },
+      "originalBytes": 0,
+      "intendedUsage": "Chapter 06 / Showroom — Detail Study: Monolith Stone & Warm Plinth Lighting (Derived Crop)",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "detail",
+          "path": "public/images/materials/detail-recessed-plinth-lighting.webp",
+          "publicUrl": "/images/materials/detail-recessed-plinth-lighting.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 27214
+        }
+      ],
+      "mobileVariants": []
+    }
+  ]
 }

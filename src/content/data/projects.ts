@@ -20,7 +20,7 @@ export const PROJECTS_DATA: Project[] = [
         projectId: "proj-dev-stub-01",
         slug: "living-threshold",
         title: "Living Threshold (Placeholder)",
-        roomCategoryId: "room-living",
+        roomCategoryId: "room-living-rooms",
         summary: "Schema fixture verifying room-by-room project chapter structure.",
         materialIds: ["mat-limewash", "mat-charred-timber"],
         mediaIds: ["media-placeholder-threshold"],

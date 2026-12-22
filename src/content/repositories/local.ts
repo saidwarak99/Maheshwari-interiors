@@ -1,11 +1,12 @@
 import { BUSINESS_INFO } from "../data/business";
 import { DESIGNS_DATA } from "../data/designs";
+import { HOMEPAGE_ASSET_CONFIG } from "../data/homepageAssets";
 import { MEDIA_ASSETS } from "../data/media";
 import { NAVIGATION_CONFIG } from "../data/navigation";
 import { PROJECTS_DATA } from "../data/projects";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
-import type { ProjectCategory } from "../types";
+import type { HomepageChapterId, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
 
 function normalize(value: string): string {
@@ -98,6 +99,11 @@ export const localContentRepositories: ContentRepositories = {
     },
     async listMedia() {
       return MEDIA_ASSETS;
+    },
+    async listHomepageAssets(chapterId?: HomepageChapterId) {
+      return chapterId
+        ? HOMEPAGE_ASSET_CONFIG.filter((item) => item.chapterId === chapterId)
+        : HOMEPAGE_ASSET_CONFIG;
     },
   },
 };

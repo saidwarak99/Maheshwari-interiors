@@ -1,64 +1,189 @@
 import type { BusinessInfo } from "../types";
 
 /**
- * Business identity and unverified contact placeholders.
- * No phone numbers, emails, addresses, testimonials, or metrics are fabricated.
+ * Centralized Maheshwari Interior Works business configuration.
+ * Unavailable/unverified fields are explicitly set to null so UI components
+ * hide them automatically without fabricated links or placeholder addresses.
  */
 export const BUSINESS_INFO: BusinessInfo = {
   brandName: "Maheshwari Interior Works",
   legalName: null,
-  locationScope: "Hyderabad, India (client confirmation pending on full trading details)",
+  industry: "Interior Design & Execution",
+  serviceRegion: "Hyderabad",
+  locationScope: "Hyderabad, India",
+  founderName: null,
   philosophy: "Minimal when still. Cinematic when moving.",
+  primaryTagline: "Spaces designed around life.",
+  heroHeadline: "Beyond spaces.\nInto living.",
+  supportingHeadline: "Thoughtfully imagined interiors. Beautifully crafted experiences.",
+  brandIntroduction: [
+    "At Maheshwari Interior Works, we believe a space is more than its walls. It is an expression of who you are, how you live and what inspires you.",
+    "From intimate residential spaces to purposeful commercial environments, we bring together thoughtful design, refined materials and meticulous execution to create interiors that feel uniquely yours.",
+  ],
   provisionalTaglines: {
     hero: "Beyond spaces. Into living.",
-    philosophy: "Designed around the way you live.",
+    philosophy: "Spaces designed around life.",
     closing: "Your vision. Our canvas.",
     status: "provisional-pending-client",
   },
   verifiedContacts: {
+    phone: {
+      value: "+91 9640155125",
+      status: "provisional-pending-client",
+      note: "Provisional legacy contact pending final client verification.",
+    },
     whatsapp: {
       value: null,
       status: "provisional-pending-client",
-      note: "Awaiting verified WhatsApp Business number before consultation handoff activation.",
-    },
-    phone: {
-      value: null,
-      status: "provisional-pending-client",
-      note: "Awaiting verified studio phone number.",
+      note: "Explicitly null until client confirms WhatsApp Business destination.",
     },
     email: {
       value: null,
       status: "provisional-pending-client",
-      note: "Awaiting verified studio email address.",
+      note: "Explicitly null; legacy email removed from runtime content.",
     },
-    studioAddress: {
+    officeAddress: {
       value: null,
       status: "provisional-pending-client",
-      note: "Awaiting verified Hyderabad studio address.",
+      note: "Explicitly null; legacy office address removed from runtime content.",
+    },
+    googleMapsUrl: {
+      value: null,
+      status: "provisional-pending-client",
+      note: "Explicitly null pending verified studio location.",
     },
   },
+  socialUrls: {
+    instagramUrl: null,
+    facebookUrl: null,
+    linkedinUrl: null,
+    youtubeUrl: null,
+  },
   socials: [],
-  processStages: [
+  differentiators: [
     {
-      id: "stage-discovery",
-      stepNumber: "01",
-      title: "Spatial Discovery & Brief",
-      summary: "Provisional stage: understanding how occupants move, gather, rest, and store.",
+      id: "diff-experience",
+      title: "Experience",
+      summary: "Grounded architectural judgment shaped across residential and commercial commissions.",
       status: "provisional-pending-client",
     },
     {
-      id: "stage-concept",
-      stepNumber: "02",
-      title: "Architectural Concept & Materiality",
-      summary: "Provisional stage: establishing spatial proportions, light, and material honesties.",
+      id: "diff-personalization",
+      title: "Personalization",
+      summary: "Layouts, joinery, and finishes tailored around how occupants actually live and work.",
       status: "provisional-pending-client",
     },
     {
-      id: "stage-detailing",
-      stepNumber: "03",
-      title: "Detailed Drawings & Execution",
-      summary: "Provisional stage: translating approved concepts into buildable joinery and site craft.",
+      id: "diff-value",
+      title: "Value",
+      summary: "Material honesty and disciplined specification focused on lasting durability.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "diff-execution",
+      title: "Execution",
+      summary: "Coordinated detailing and supervised site craftsmanship from drawing to installation.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "diff-transparency",
+      title: "Transparency",
+      summary: "Clear scope definition, material clarity, and milestone visibility throughout the project.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "diff-aftercare",
+      title: "Aftercare",
+      summary: "Continued post-handover support for fittings, finishes, and lived-in care.",
       status: "provisional-pending-client",
     },
   ],
+  processStages: [
+    {
+      id: "stage-discover",
+      stepNumber: "01",
+      title: "Discover",
+      summary: "Understanding lifestyle rhythms, site conditions, spatial priorities, and budget scope.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "stage-design",
+      stepNumber: "02",
+      title: "Design",
+      summary: "Developing spatial layouts, daylight flow, material palettes, and technical elevations.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "stage-craft",
+      stepNumber: "03",
+      title: "Craft",
+      summary: "Fabricating custom joinery, stone detailing, lighting integration, and site finishes.",
+      status: "provisional-pending-client",
+    },
+    {
+      id: "stage-deliver",
+      stepNumber: "04",
+      title: "Deliver",
+      summary: "Final quality inspection, thoughtful handover, and ongoing aftercare support.",
+      status: "provisional-pending-client",
+    },
+  ],
+  unpublishedDraftMeta: {
+    legacyStats: [],
+    legacyTestimonials: [],
+  },
 };
+
+export interface VisibleContactEntry {
+  key: "phone" | "whatsapp" | "email" | "officeAddress" | "googleMapsUrl";
+  label: string;
+  value: string;
+  href: string | null;
+  note: string;
+}
+
+/**
+ * Returns only non-null contact methods so unavailable endpoints stay hidden.
+ */
+export function getVisibleContacts(info: BusinessInfo): VisibleContactEntry[] {
+  const entries: VisibleContactEntry[] = [];
+  if (info.verifiedContacts.phone.value) {
+    const cleanTel = info.verifiedContacts.phone.value.replace(/[^\d+]/g, "");
+    entries.push({
+      key: "phone",
+      label: "Phone (Provisional)",
+      value: info.verifiedContacts.phone.value,
+      href: `tel:${cleanTel}`,
+      note: info.verifiedContacts.phone.note,
+    });
+  }
+  if (info.verifiedContacts.whatsapp.value) {
+    const digits = info.verifiedContacts.whatsapp.value.replace(/[^\d]/g, "");
+    entries.push({
+      key: "whatsapp",
+      label: "WhatsApp",
+      value: info.verifiedContacts.whatsapp.value,
+      href: digits ? `https://wa.me/${digits}` : null,
+      note: info.verifiedContacts.whatsapp.note,
+    });
+  }
+  if (info.verifiedContacts.email.value) {
+    entries.push({
+      key: "email",
+      label: "Email",
+      value: info.verifiedContacts.email.value,
+      href: `mailto:${info.verifiedContacts.email.value}`,
+      note: info.verifiedContacts.email.note,
+    });
+  }
+  if (info.verifiedContacts.officeAddress.value) {
+    entries.push({
+      key: "officeAddress",
+      label: "Studio Address",
+      value: info.verifiedContacts.officeAddress.value,
+      href: info.verifiedContacts.googleMapsUrl.value,
+      note: info.verifiedContacts.officeAddress.note,
+    });
+  }
+  return entries;
+}

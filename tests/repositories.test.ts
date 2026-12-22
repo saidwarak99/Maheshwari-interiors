@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { getVisibleContacts } from "@content/data/business";
 import { contentRepo } from "@content/repositories";
 
-describe("Content Repositories (Database-Free Local Implementation)", () => {
+describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
   it("excludes unverified projects from public portfolio queries", async () => {
     const publicProjects = await contentRepo.portfolio.listPublishedProjects();
     expect(publicProjects).toEqual([]);
@@ -12,14 +13,56 @@ describe("Content Repositories (Database-Free Local Implementation)", () => {
     expect(stubBySlug).toBeNull();
   });
 
-  it("keeps unverified contacts null and socials empty until client sign-off", async () => {
+  it("keeps unverified contacts null, removes legacy email/address, and hides unavailable links", async () => {
     const info = await contentRepo.business.getBusinessInfo();
     expect(info.brandName).toBe("Maheshwari Interior Works");
+    expect(info.serviceRegion).toBe("Hyderabad");
+    expect(info.industry).toBe("Interior Design & Execution");
+    expect(info.founderName).toBeNull();
+    expect(info.verifiedContacts.phone.value).toBe("+91 9640155125");
     expect(info.verifiedContacts.whatsapp.value).toBeNull();
-    expect(info.verifiedContacts.phone.value).toBeNull();
     expect(info.verifiedContacts.email.value).toBeNull();
-    expect(info.verifiedContacts.studioAddress.value).toBeNull();
+    expect(info.verifiedContacts.officeAddress.value).toBeNull();
+    expect(info.verifiedContacts.googleMapsUrl.value).toBeNull();
+    expect(info.socialUrls.instagramUrl).toBeNull();
+    expect(info.socialUrls.facebookUrl).toBeNull();
+    expect(info.socialUrls.linkedinUrl).toBeNull();
+    expect(info.socialUrls.youtubeUrl).toBeNull();
     expect(info.socials).toEqual([]);
+
+    const visible = getVisibleContacts(info);
+    expect(visible.map((v) => v.key)).toEqual(["phone"]);
+  });
+
+  it("exposes refined primary services, 8 showroom categories, 6 differentiators, and 4 process stages", async () => {
+    const [info, services, rooms, homepageAssets] = await Promise.all([
+      contentRepo.business.getBusinessInfo(),
+      contentRepo.services.listServices(),
+      contentRepo.catalogue.listRoomCategories(),
+      contentRepo.media.listHomepageAssets(),
+    ]);
+
+    expect(services.map((s) => s.title)).toEqual([
+      "Residential Interiors",
+      "Commercial Interiors",
+      "Workplace Interiors",
+    ]);
+    expect(rooms).toHaveLength(8);
+    expect(info.differentiators.map((d) => d.title)).toEqual([
+      "Experience",
+      "Personalization",
+      "Value",
+      "Execution",
+      "Transparency",
+      "Aftercare",
+    ]);
+    expect(info.processStages.map((p) => p.title)).toEqual([
+      "Discover",
+      "Design",
+      "Craft",
+      "Deliver",
+    ]);
+    expect(homepageAssets.length).toBeGreaterThanOrEqual(19);
   });
 
   it("supports deterministic catalogue filtering and search", async () => {
@@ -27,18 +70,14 @@ describe("Content Repositories (Database-Free Local Implementation)", () => {
     expect(allDesigns.length).toBeGreaterThanOrEqual(2);
     expect(allDesigns.every((d) => d.provenance === "conceptual-placeholder")).toBe(true);
 
-    const kitchens = await contentRepo.catalogue.listDesigns({ roomCategoryId: "room-kitchen" });
+    const kitchens = await contentRepo.catalogue.listDesigns({
+      roomCategoryId: "room-modular-kitchens",
+    });
     expect(kitchens).toHaveLength(1);
     expect(kitchens[0]?.slug).toBe("charcoal-oak-kitchen-concept");
 
     const searched = await contentRepo.catalogue.listDesigns({ search: "travertine" });
     expect(searched).toHaveLength(1);
     expect(searched[0]?.slug).toBe("ivory-travertine-living-concept");
-  });
-
-  it("exposes all six provisional service categories", async () => {
-    const services = await contentRepo.services.listServices();
-    expect(services).toHaveLength(6);
-    expect(services.every((s) => s.status === "provisional-pending-client")).toBe(true);
   });
 });

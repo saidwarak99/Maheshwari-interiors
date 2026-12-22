@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DESIGNS_DATA } from "@content/data/designs";
+import { HOMEPAGE_ASSET_CONFIG } from "@content/data/homepageAssets";
 import { MEDIA_ASSETS } from "@content/data/media";
 import { PROJECTS_DATA } from "@content/data/projects";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "@content/data/services";
@@ -7,7 +8,7 @@ import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "@content/data/ta
 import { validateContentBundle } from "@content/validation";
 
 describe("Local Content Integrity & Validation", () => {
-  it("validates the Phase 1 local content bundle with zero issues", () => {
+  it("validates the Phase 2A local content bundle including homepageAssets with zero issues", () => {
     const issues = validateContentBundle({
       media: MEDIA_ASSETS,
       roomCategories: ROOM_CATEGORIES,
@@ -17,6 +18,7 @@ describe("Local Content Integrity & Validation", () => {
       designs: DESIGNS_DATA,
       services: SERVICES_DATA,
       scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
     });
 
     expect(issues).toEqual([]);
@@ -38,8 +40,16 @@ describe("Local Content Integrity & Validation", () => {
       designs: DESIGNS_DATA,
       services: SERVICES_DATA,
       scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
     });
 
     expect(issues.some((issue) => issue.message.includes("published without verification"))).toBe(true);
+  });
+
+  it("ensures no temporary conceptual assets are classified as verified client projects", () => {
+    for (const item of HOMEPAGE_ASSET_CONFIG) {
+      expect(item.isTemporary).toBe(true);
+      expect(item.mediaKind).not.toBe("photography");
+    }
   });
 });

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getVisibleContacts } from "@content/data/business";
 import type { BusinessInfo, NavigationConfig } from "@content/types";
 import { BrandMark } from "@components/brand/BrandMark";
 
@@ -8,6 +9,8 @@ export interface SiteFooterProps {
 }
 
 export function SiteFooter({ business, navigation }: SiteFooterProps) {
+  const visibleContacts = getVisibleContacts(business);
+
   return (
     <footer
       data-surface="ink"
@@ -18,16 +21,33 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
           <div className="col-span-4 space-y-6 md:col-span-8 lg:col-span-5">
             <BrandMark variant="stacked" tone="light" className="max-w-[200px]" />
             <p className="miw-measure text-sm leading-relaxed text-[var(--miw-mineral)]">
-              {business.philosophy}
+              {business.primaryTagline} — {business.philosophy}
             </p>
             <div className="border-l border-[var(--miw-border-dark)] pl-4 text-xs leading-relaxed text-[var(--miw-taupe)]">
               <p className="font-medium uppercase tracking-[0.12em] text-[var(--miw-ivory)]">
-                Verification Status
+                {business.industry} · {business.serviceRegion}
               </p>
-              <p className="mt-1">
-                {business.locationScope}. Official phone, email, WhatsApp destination, and social
-                profiles will appear once verified by the client.
-              </p>
+              {visibleContacts.length > 0 ? (
+                <ul className="mt-2 space-y-1.5">
+                  {visibleContacts.map((item) => (
+                    <li key={item.key}>
+                      <span className="text-[var(--miw-mineral)]">{item.label}: </span>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="text-[var(--miw-ivory)] underline underline-offset-4"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <span className="text-[var(--miw-ivory)]">{item.value}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1">Direct contact endpoints pending client verification.</p>
+              )}
             </div>
           </div>
 
@@ -53,8 +73,10 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-[var(--surface-border)] pt-6 text-xs text-[var(--miw-taupe)] sm:flex-row sm:items-center sm:justify-between">
-          <p>{business.brandName} — Phase 1 Foundation Shell</p>
-          <p>No fabricated projects, testimonials, or contact details are published.</p>
+          <p>
+            {business.brandName} · {business.serviceRegion}
+          </p>
+          <p>Foundation Shell — Unverified details remain hidden pending client confirmation.</p>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 /**
  * Typed content contracts for Maheshwari Interior Works.
- * Database-free in Phase 1; repository interfaces mirror async DB boundaries.
+ * Database-free in Phase 1–2A; repository interfaces mirror async DB boundaries.
  */
 
 export type VerificationStatus =
@@ -12,7 +12,15 @@ export type MediaProvenance =
   | "client-approved-brand"
   | "client-project-photo"
   | "licensed-editorial"
+  | "ai-conceptual-placeholder"
   | "conceptual-placeholder";
+
+export type MediaKind = "photography" | "render" | "conceptual-reference";
+
+export type ReplacementStatus =
+  | "approved-permanent"
+  | "temporary-awaiting-client-photography"
+  | "temporary-awaiting-3d-asset";
 
 export interface MediaAsset {
   id: string;
@@ -23,7 +31,9 @@ export interface MediaAsset {
   focalPoint: string;
   licenseId: string;
   provenance: MediaProvenance;
+  mediaKind?: MediaKind;
   status: VerificationStatus;
+  replacementStatus?: ReplacementStatus;
   intendedUse: string;
 }
 
@@ -40,6 +50,20 @@ export interface SocialLink {
   status: VerificationStatus;
 }
 
+export interface SocialUrlsConfig {
+  instagramUrl: string | null;
+  facebookUrl: string | null;
+  linkedinUrl: string | null;
+  youtubeUrl: string | null;
+}
+
+export interface DifferentiatorItem {
+  id: string;
+  title: string;
+  summary: string;
+  status: VerificationStatus;
+}
+
 export interface ProcessStage {
   id: string;
   stepNumber: string;
@@ -48,11 +72,37 @@ export interface ProcessStage {
   status: VerificationStatus;
 }
 
+export interface UnpublishedLegacyStat {
+  id: string;
+  label: string;
+  value: string | null;
+  verified: false;
+  published: false;
+  note: string;
+}
+
+export interface UnpublishedLegacyTestimonial {
+  id: string;
+  quote: string | null;
+  author: string | null;
+  legacyBrandMentioned: boolean;
+  verified: false;
+  published: false;
+  note: string;
+}
+
 export interface BusinessInfo {
   brandName: string;
   legalName: string | null;
+  industry: string;
+  serviceRegion: string;
   locationScope: string;
+  founderName: string | null;
   philosophy: string;
+  primaryTagline: string;
+  heroHeadline: string;
+  supportingHeadline: string;
+  brandIntroduction: string[];
   provisionalTaglines: {
     hero: string;
     philosophy: string;
@@ -60,19 +110,33 @@ export interface BusinessInfo {
     status: VerificationStatus;
   };
   verifiedContacts: {
-    whatsapp: ContactEndpoint;
     phone: ContactEndpoint;
+    whatsapp: ContactEndpoint;
     email: ContactEndpoint;
-    studioAddress: ContactEndpoint;
+    officeAddress: ContactEndpoint;
+    googleMapsUrl: ContactEndpoint;
   };
+  socialUrls: SocialUrlsConfig;
   socials: SocialLink[];
+  differentiators: DifferentiatorItem[];
   processStages: ProcessStage[];
+  unpublishedDraftMeta: {
+    legacyStats: UnpublishedLegacyStat[];
+    legacyTestimonials: UnpublishedLegacyTestimonial[];
+  };
 }
+
+export type ShowroomCollectionGroup =
+  | "living-lifestyle"
+  | "furniture-elements"
+  | "details-finishes";
 
 export interface RoomCategory {
   id: string;
   slug: string;
   name: string;
+  collectionGroup: ShowroomCollectionGroup;
+  collectionTitle: string;
   summary: string;
   status: VerificationStatus;
 }
@@ -175,6 +239,7 @@ export interface ServiceItem {
   slug: string;
   title: string;
   summary: string;
+  scopeItems: string[];
   deliverablesNote: string;
   status: VerificationStatus;
 }
@@ -198,4 +263,38 @@ export interface NavigationConfig {
     title: string;
     links: Array<{ label: string; href: string }>;
   }>;
+}
+
+export type HomepageChapterId =
+  | "entrance"
+  | "philosophy"
+  | "gallery"
+  | "rooms"
+  | "atelier"
+  | "details"
+  | "studio"
+  | "your-space";
+
+export interface HomepageAssetConfig {
+  id: string;
+  chapterId: HomepageChapterId;
+  slotKey: string;
+  roleTitle: string;
+  mediaId: string;
+  src: string;
+  mobileSrc?: string;
+  alt: string;
+  width: number;
+  height: number;
+  mobileWidth?: number;
+  mobileHeight?: number;
+  desktopFocalPoint: string;
+  mobileFocalPoint: string;
+  mediaKind: MediaKind;
+  provenance: MediaProvenance;
+  publicationStatus: "published-temporary" | "draft";
+  isTemporary: boolean;
+  replacementStatus: ReplacementStatus;
+  roomCategoryId?: string;
+  isSelectedHero?: boolean;
 }

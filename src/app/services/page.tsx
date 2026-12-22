@@ -18,12 +18,12 @@ export default async function ServicesPage() {
             <span aria-hidden="true">/</span>
             <code>/services</code>
           </div>
-          <EditorialHeading as="h1" scale="h1" eyebrow="Provisional Categories">
+          <EditorialHeading as="h1" scale="h1" eyebrow="Primary Services">
             Studio Services
           </EditorialHeading>
           <p className="miw-measure text-sm text-[var(--surface-fg-muted)]">
-            Proposed service categories per SITEMAP.md. Client confirmation is pending before
-            publishing final scope descriptions.
+            Primary practice areas for Maheshwari Interior Works in Hyderabad. Final deliverables
+            remain provisional pending client sign-off.
           </p>
         </div>
 
@@ -33,14 +33,14 @@ export default async function ServicesPage() {
               key={service.id}
               className="col-span-4 space-y-3 border border-[var(--surface-border)] p-6 md:col-span-4 lg:col-span-4"
             >
-              <p className="miw-eyebrow">Pending Client Confirmation</p>
+              <p className="miw-eyebrow">Interior Design &amp; Execution</p>
               <h2 className="font-serif text-2xl">{service.title}</h2>
               <p className="text-sm text-[var(--surface-fg-muted)]">{service.summary}</p>
               <Link
                 href={`/services/${service.slug}`}
                 className="inline-flex min-h-[44px] items-center text-sm font-medium underline underline-offset-4"
               >
-                View route stub &rarr;
+                View service route &rarr;
               </Link>
             </article>
           ))}
