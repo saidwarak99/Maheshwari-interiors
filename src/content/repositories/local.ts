@@ -105,5 +105,12 @@ export const localContentRepositories: ContentRepositories = {
         ? HOMEPAGE_ASSET_CONFIG.filter((item) => item.chapterId === chapterId)
         : HOMEPAGE_ASSET_CONFIG;
     },
+    async getSelectedHeroAsset() {
+      return (
+        HOMEPAGE_ASSET_CONFIG.find(
+          (item) => item.chapterId === "entrance" && item.isSelectedHero === true
+        ) ?? null
+      );
+    },
   },
 };

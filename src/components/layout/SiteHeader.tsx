@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { NavigationConfig } from "@content/types";
 import { BrandMark } from "@components/brand/BrandMark";
+import { useMotionContext } from "@features/motion";
 import { cn } from "@lib/cn";
 
 export interface SiteHeaderProps {
@@ -13,18 +14,61 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({ navigation }: SiteHeaderProps) {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pastDarkHero, setPastDarkHero] = useState(false);
+  const { setScrollLocked } = useMotionContext();
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
-  const closeMenu = useCallback((restoreFocus = false) => {
-    setMenuOpen(false);
-    if (restoreFocus) {
-      requestAnimationFrame(() => {
-        toggleButtonRef.current?.focus();
-      });
+  const overDarkHero = isHome && !pastDarkHero;
+
+  const closeMenu = useCallback(
+    (restoreFocus = false) => {
+      setMenuOpen(false);
+      setScrollLocked(false);
+      if (restoreFocus) {
+        requestAnimationFrame(() => {
+          toggleButtonRef.current?.focus();
+        });
+      }
+    },
+    [setScrollLocked]
+  );
+
+  const toggleMenu = useCallback(() => {
+    setMenuOpen((prev) => {
+      const next = !prev;
+      setScrollLocked(next);
+      return next;
+    });
+  }, [setScrollLocked]);
+
+  // Track transition from the dark Architectural Ink hero into the Warm Ivory Philosophy chapter
+  useEffect(() => {
+    if (!isHome) {
+      return;
     }
-  }, []);
+
+    const updateSurface = () => {
+      const philosophyEl = document.getElementById("philosophy-boundary");
+      if (!philosophyEl) {
+        setPastDarkHero(false);
+        return;
+      }
+      const rect = philosophyEl.getBoundingClientRect();
+      setPastDarkHero(rect.top <= 84);
+    };
+
+    const rafId = requestAnimationFrame(updateSurface);
+    window.addEventListener("scroll", updateSurface, { passive: true });
+    window.addEventListener("resize", updateSurface, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", updateSurface);
+      window.removeEventListener("resize", updateSurface);
+    };
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -42,20 +86,38 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   return (
     <>
       <header
-        data-surface="ivory"
-        className="sticky top-0 z-40 border-b border-[var(--surface-border)] bg-[var(--surface-bg)]/95 backdrop-blur-sm"
+        data-surface={overDarkHero ? "ink" : "ivory"}
+        className={cn(
+          "top-0 z-40 transition-colors duration-300",
+          isHome ? "fixed left-0 right-0" : "sticky",
+          overDarkHero
+            ? "border-b border-white/10 bg-[#151513]/70 backdrop-blur-sm"
+            : "border-b border-[var(--surface-border)] bg-[var(--surface-bg)]/95 backdrop-blur-sm"
+        )}
       >
         <div className="miw-container flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="Maheshwari Interior Works — Home"
-            className="inline-flex min-h-[44px] items-center py-1"
+            className="relative inline-flex min-h-[44px] items-center py-1"
           >
             <BrandMark
               variant="horizontal"
               tone="dark"
               priority
-              className="max-h-9 w-auto sm:max-h-10"
+              className={cn(
+                "max-h-9 w-auto transition-opacity duration-200 sm:max-h-10",
+                overDarkHero ? "opacity-0" : "opacity-100"
+              )}
+            />
+            <BrandMark
+              variant="horizontal"
+              tone="light"
+              priority
+              className={cn(
+                "pointer-events-none absolute left-0 top-1/2 max-h-9 w-auto -translate-y-1/2 transition-opacity duration-200 sm:max-h-10",
+                overDarkHero ? "opacity-100" : "opacity-0"
+              )}
             />
           </Link>
 
@@ -69,9 +131,13 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-[44px] items-center text-sm font-medium tracking-[0.04em] transition-colors",
-                    active
-                      ? "text-[var(--miw-ink)] underline underline-offset-8 decoration-1"
-                      : "text-[var(--surface-fg-muted)] hover:text-[var(--miw-ink)]"
+                    overDarkHero
+                      ? active
+                        ? "text-[#F5F3EE] underline underline-offset-8 decoration-1"
+                        : "text-[#DDD8CF] hover:text-[#F5F3EE]"
+                      : active
+                        ? "text-[var(--miw-ink)] underline underline-offset-8 decoration-1"
+                        : "text-[var(--surface-fg-muted)] hover:text-[var(--miw-ink)]"
                   )}
                 >
                   {item.label}
@@ -83,7 +149,12 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
           <div className="flex items-center gap-3">
             <Link
               href={navigation.cta.href}
-              className="hidden min-h-[44px] items-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-sm font-medium tracking-[0.02em] text-[var(--miw-ivory)] transition-opacity hover:opacity-90 sm:inline-flex"
+              className={cn(
+                "hidden min-h-[44px] items-center border px-5 py-2.5 text-sm font-medium tracking-[0.02em] transition-colors sm:inline-flex",
+                overDarkHero
+                  ? "border-[#F5F3EE] bg-[#F5F3EE] text-[#151513] hover:bg-[#DDD8CF]"
+                  : "border-[var(--miw-ink)] bg-[var(--miw-ink)] text-[var(--miw-ivory)] hover:opacity-90"
+              )}
             >
               {navigation.cta.label}
             </Link>
@@ -94,8 +165,13 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               aria-expanded={menuOpen}
               aria-controls="site-navigation-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              onClick={() => setMenuOpen((prev) => !prev)}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--surface-border)] px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ink)] hover:border-[var(--miw-ink)] lg:hidden"
+              onClick={toggleMenu}
+              className={cn(
+                "inline-flex min-h-[44px] min-w-[44px] items-center justify-center border px-3.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors lg:hidden",
+                overDarkHero
+                  ? "border-white/25 text-[#F5F3EE] hover:border-[#F5F3EE]"
+                  : "border-[var(--surface-border)] text-[var(--miw-ink)] hover:border-[var(--miw-ink)]"
+              )}
             >
               {menuOpen ? "Close" : "Menu"}
             </button>
@@ -107,6 +183,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
         <div
           id="site-navigation-drawer"
           data-surface="ink"
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
@@ -174,7 +251,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
           </nav>
 
           <div className="miw-container border-t border-[var(--surface-border)] py-6 text-xs text-[var(--miw-taupe)]">
-            Maheshwari Interior Works — Phase 1 Development Shell
+            Maheshwari Interior Works · Hyderabad
           </div>
         </div>
       ) : null}

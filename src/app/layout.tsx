@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { contentRepo } from "@content/repositories";
 import { SiteFooter } from "@components/layout/SiteFooter";
 import { SiteHeader } from "@components/layout/SiteHeader";
+import { MotionProvider } from "@features/motion";
 import { getPublicEnv } from "@lib/env";
 import "./globals.css";
 
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s | Maheshwari Interior Works",
   },
   description:
-    "Maheshwari Interior Works — Architectural interior design foundation. Minimal when still. Cinematic when moving.",
+    "Maheshwari Interior Works — Spaces designed around life. Minimal when still. Cinematic when moving.",
   robots: {
     index: publicEnv.indexable,
     follow: publicEnv.indexable,
@@ -61,19 +62,18 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   ]);
 
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${instrumentSerif.variable}`}
-    >
+    <html lang="en" className={`${manrope.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <SiteHeader navigation={navigation} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter business={business} navigation={navigation} />
+        <MotionProvider>
+          <SiteHeader navigation={navigation} />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter business={business} navigation={navigation} />
+        </MotionProvider>
       </body>
     </html>
   );

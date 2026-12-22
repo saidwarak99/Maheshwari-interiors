@@ -1,18 +1,20 @@
 import type { HomepageAssetConfig } from "../types";
 
 /**
- * Content-driven Homepage Asset Map (Phase 2A).
- * Connects every homepage chapter to structured asset references so Phase 2B+
- * animation and UI layers never hardcode image paths.
+ * Content-driven Homepage Asset Map (Phase 2A–2B).
+ * Connects every homepage chapter to structured asset references so animation
+ * and UI layers never hardcode image paths.
  *
- * All hero candidates keep isSelectedHero = false until explicit user approval.
+ * Candidate A — Architectural Threshold is marked as the selected development hero;
+ * Candidate B (residential/editorial) and Candidate C (material storytelling)
+ * remain retained in the typed asset map.
  */
 export const HOMEPAGE_ASSET_CONFIG: HomepageAssetConfig[] = [
   {
     id: "hp-entrance-hero-a",
     chapterId: "entrance",
     slotKey: "hero-candidate-a",
-    roleTitle: "Hero Candidate A — Architectural Threshold (Recommended)",
+    roleTitle: "Hero Candidate A — Architectural Threshold (Selected Development Hero)",
     mediaId: "media-hero-a-threshold",
     src: "/images/editorial/hero-candidate-a-threshold-1344w.webp",
     mobileSrc: "/images/editorial/hero-candidate-a-mobile-567w.webp",
@@ -28,7 +30,7 @@ export const HOMEPAGE_ASSET_CONFIG: HomepageAssetConfig[] = [
     publicationStatus: "published-temporary",
     isTemporary: true,
     replacementStatus: "temporary-awaiting-client-photography",
-    isSelectedHero: false,
+    isSelectedHero: true,
   },
   {
     id: "hp-entrance-hero-b",

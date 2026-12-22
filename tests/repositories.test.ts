@@ -63,6 +63,11 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
       "Deliver",
     ]);
     expect(homepageAssets.length).toBeGreaterThanOrEqual(19);
+
+    const selectedHero = await contentRepo.media.getSelectedHeroAsset();
+    expect(selectedHero?.id).toBe("hp-entrance-hero-a");
+    expect(selectedHero?.isSelectedHero).toBe(true);
+    expect(selectedHero?.isTemporary).toBe(true);
   });
 
   it("supports deterministic catalogue filtering and search", async () => {

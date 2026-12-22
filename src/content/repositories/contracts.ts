@@ -58,6 +58,7 @@ export interface MediaRepository {
   getMediaById(id: string): Promise<MediaAsset | null>;
   listMedia(): Promise<MediaAsset[]>;
   listHomepageAssets(chapterId?: HomepageChapterId): Promise<HomepageAssetConfig[]>;
+  getSelectedHeroAsset(): Promise<HomepageAssetConfig | null>;
 }
 
 export interface ContentRepositories {

@@ -1,7 +1,10 @@
+export * from "./tokens";
+export * from "./useReducedMotion";
+export * from "./MotionProvider";
+export * from "./RevealMask";
+
 /**
- * Phase 2 Motion Feature Boundary.
- * GSAP, ScrollTrigger, and optional desktop Lenis will be introduced in Phase 2.
- * Phase 1 provides only reduced-motion awareness without runtime animation deps.
+ * Server-safe reduced-motion helper retained from Phase 1.
  */
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
