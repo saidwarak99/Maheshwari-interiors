@@ -337,5 +337,36 @@ export interface GalleryChapterContent {
   exitHeadline: string;
   exitCtaLabel: string;
   exitCtaHref: string;
+  exitDisclosure: string;
   studies: GalleryStudy[];
+}
+
+export interface RoomExplorerItem {
+  id: string;
+  slug: string;
+  displayNumber: string;
+  name: string;
+  headline: string;
+  description: string;
+  visualDirection: string;
+  disclosure: string;
+  homepageAssetId: string;
+  mediaId: string;
+  catalogueHref: string;
+  classification: "conceptual-room-direction";
+  isVerifiedCompletedProject: false;
+  published: boolean;
+  status: VerificationStatus;
+}
+
+export interface RoomsChapterContent {
+  chapterLabel: string;
+  secondaryLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingCopy: string;
+  ctaLabel: string;
+  disclosure: string;
+  defaultRoomSlug: string;
+  rooms: RoomExplorerItem[];
 }

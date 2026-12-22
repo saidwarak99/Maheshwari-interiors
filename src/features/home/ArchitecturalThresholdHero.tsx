@@ -117,10 +117,10 @@ export function ArchitecturalThresholdHero({
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: "+=135%",
+            end: "+=120%",
             pin: true,
             pinSpacing: true,
-            scrub: 0.7,
+            scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -173,8 +173,8 @@ export function ArchitecturalThresholdHero({
         // Stage 4 (80 - 90%): Brief luminous architectural moment at full bleed
         scrollTl.to(img, { scale: 1.0, duration: 0.1, ease: "none" }, 0.8);
 
-        // Stage 5 (90 - 100%): Smooth dissolve into Warm Ivory (#F5F3EE) Philosophy chapter
-        scrollTl.to(ivoryVeil, { opacity: 1, duration: 0.12, ease: "power1.inOut" }, 0.88);
+        // Stage 5 (90 - 100%): Brisk continuous dissolve into Warm Ivory (#F5F3EE) Philosophy chapter
+        scrollTl.to(ivoryVeil, { opacity: 1, duration: 0.1, ease: "power1.inOut" }, 0.9);
       });
 
       // Mobile Natural-Flow Choreography (< 1024px, no pinning)

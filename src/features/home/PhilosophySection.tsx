@@ -152,7 +152,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
       data-chapter="philosophy"
       data-surface="ivory"
       aria-labelledby="philosophy-heading"
-      className="w-full bg-[#F5F3EE] py-14 text-[#151513] md:py-24 lg:py-36"
+      className="w-full bg-[#F5F3EE] py-14 text-[#151513] md:py-22 lg:pt-24 lg:pb-32"
     >
       <div className="miw-container space-y-8 md:space-y-12 lg:space-y-20">
         {/* Top Index & Architectural Hairline */}

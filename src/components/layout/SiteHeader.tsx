@@ -8,7 +8,7 @@ import { BrandMark } from "@components/brand/BrandMark";
 import { useMotionContext } from "@features/motion";
 import { cn } from "@lib/cn";
 
-type HeaderSurface = "ink" | "ivory" | "charcoal";
+type HeaderSurface = "ink" | "ivory" | "charcoal" | "mineral";
 
 export interface SiteHeaderProps {
   navigation: NavigationConfig;
@@ -55,10 +55,16 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
 
     const updateSurface = () => {
       const headerSwitchY = window.innerWidth >= 1024 ? 80 : 64;
-      const roomsEl = document.getElementById("rooms-boundary");
+      const atelierEl = document.getElementById("atelier-boundary");
+      const roomsEl = document.getElementById("rooms");
       const galleryEl = document.getElementById("gallery");
       const philosophyEl = document.getElementById("philosophy");
       const veilEl = document.querySelector<HTMLElement>("[data-hero-veil='true']");
+
+      if (atelierEl && atelierEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "mineral" ? prev : "mineral"));
+        return;
+      }
 
       if (roomsEl && roomsEl.getBoundingClientRect().top <= headerSwitchY) {
         setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
@@ -77,7 +83,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
 
       if (veilEl) {
         const veilOpacity = Number.parseFloat(window.getComputedStyle(veilEl).opacity);
-        if (!Number.isNaN(veilOpacity) && veilOpacity >= 0.32) {
+        if (!Number.isNaN(veilOpacity) && veilOpacity >= 0.3) {
           setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
           return;
         }
@@ -120,7 +126,9 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
             ? "border-b border-white/10 bg-gradient-to-b from-[#151513]/75 via-[#151513]/40 to-transparent"
             : activeSurface === "charcoal"
               ? "border-b border-[#F5F3EE]/16 bg-[#35332F]"
-              : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
+              : activeSurface === "mineral"
+                ? "border-b border-[#BEB7A9] bg-[#DDD8CF]"
+                : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
         )}
       >
         <div className="miw-container flex h-16 items-center justify-between gap-6 lg:h-20">

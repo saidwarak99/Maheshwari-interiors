@@ -8,6 +8,7 @@ import type {
   MediaAsset,
   Project,
   RoomCategory,
+  RoomExplorerItem,
   ServiceItem,
 } from "./types";
 
@@ -22,6 +23,7 @@ export interface ContentBundle {
   scenes: LivingStudioScene[];
   homepageAssets?: HomepageAssetConfig[];
   galleryStudies?: GalleryStudy[];
+  roomExplorerItems?: RoomExplorerItem[];
 }
 
 export interface ValidationIssue {
@@ -197,6 +199,40 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
         issues.push({
           scope: "galleryStudies",
           message: `Unknown homepageAssetId "${study.homepageAssetId}" on gallery study "${study.slug}".`,
+        });
+      }
+    }
+  }
+
+  if (bundle.roomExplorerItems) {
+    assertUnique(bundle.roomExplorerItems, "roomExplorerItems", issues);
+    const hpIds = new Set((bundle.homepageAssets ?? []).map((h) => h.id));
+    for (const room of bundle.roomExplorerItems) {
+      if (
+        room.classification !== "conceptual-room-direction" ||
+        room.isVerifiedCompletedProject
+      ) {
+        issues.push({
+          scope: "roomExplorerItems",
+          message: `Room explorer category "${room.slug}" must remain classified as a conceptual room direction.`,
+        });
+      }
+      if (!mediaIds.has(room.mediaId)) {
+        issues.push({
+          scope: "roomExplorerItems",
+          message: `Unknown mediaId "${room.mediaId}" on room explorer "${room.slug}".`,
+        });
+      }
+      if (bundle.homepageAssets && !hpIds.has(room.homepageAssetId)) {
+        issues.push({
+          scope: "roomExplorerItems",
+          message: `Unknown homepageAssetId "${room.homepageAssetId}" on room explorer "${room.slug}".`,
+        });
+      }
+      if (!room.catalogueHref.startsWith("/designs?room=")) {
+        issues.push({
+          scope: "roomExplorerItems",
+          message: `Invalid catalogueHref "${room.catalogueHref}" on room explorer "${room.slug}".`,
         });
       }
     }

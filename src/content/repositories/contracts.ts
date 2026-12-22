@@ -13,6 +13,8 @@ import type {
   Project,
   ProjectCategory,
   RoomCategory,
+  RoomExplorerItem,
+  RoomsChapterContent,
   ServiceItem,
 } from "../types";
 
@@ -68,6 +70,11 @@ export interface GalleryRepository {
   listGalleryStudies(): Promise<GalleryStudy[]>;
 }
 
+export interface RoomsExplorerRepository {
+  getRoomsChapter(): Promise<RoomsChapterContent>;
+  listExplorerRooms(): Promise<RoomExplorerItem[]>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -76,4 +83,5 @@ export interface ContentRepositories {
   scenes: StudioSceneRepository;
   media: MediaRepository;
   gallery: GalleryRepository;
+  rooms: RoomsExplorerRepository;
 }

@@ -313,15 +313,15 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       className="w-full bg-[#35332F] text-[#F5F3EE]"
     >
       {/* Gallery Editorial Introduction */}
-      <div className="miw-container pt-16 pb-10 md:pt-24 md:pb-12 lg:pt-28 lg:pb-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F3EE]/18 pt-4 md:pt-5">
+      <div className="miw-container pt-14 pb-8 md:pt-20 md:pb-10 lg:pt-20 lg:pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F3EE]/18 pt-4">
           <p className="miw-eyebrow text-[#DDD8CF]">{content.chapterLabel}</p>
-          <span className="text-xs tracking-[0.1em] text-[#A49B8C]">
+          <span className="text-xs tracking-[0.1em] text-[#DDD8CF]">
             Conceptual Interior Studies
           </span>
         </div>
 
-        <div className="miw-grid mt-8 items-end gap-y-6 lg:mt-10">
+        <div className="miw-grid mt-6 items-end gap-y-5 lg:mt-8">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
             <h2
               id="gallery-heading"
@@ -342,12 +342,12 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
 
           <div
             ref={introCopyRef}
-            className="col-span-4 space-y-3 md:col-span-7 lg:col-span-4 lg:col-start-9"
+            className="col-span-4 space-y-2.5 md:col-span-7 lg:col-span-4 lg:col-start-9"
           >
             <p className="miw-measure text-[15px] leading-[1.7] text-[#F5F3EE] md:text-base">
               {content.supportingCopy}
             </p>
-            <p className="text-xs leading-relaxed text-[#A49B8C]">
+            <p className="text-xs leading-relaxed text-[#DDD8CF]">
               {content.collectionDisclosure}
             </p>
           </div>
@@ -357,33 +357,33 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       {/* Exhibition Stage (Pinned Horizontal Scroll on Desktop; Native Swipe on Mobile/Reduced Motion) */}
       <div
         ref={stageRef}
-        className="w-full pb-12 pt-4 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:pt-24 lg:pb-10"
+        className="w-full pb-10 pt-2 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-between lg:pt-[86px] lg:pb-8"
       >
         {/* Synchronized Exhibition Top Bar & Accessible Controls */}
         <div className="miw-container">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-[#F5F3EE]/16 py-3">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <div className="flex items-center justify-between gap-3 border-y border-[#F5F3EE]/16 py-2.5 md:py-3">
+            <div className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
               <span className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-[#F5F3EE] tabular-nums">
                 {activeStudy?.studyNumber ?? "01"} / {String(studies.length).padStart(2, "0")}
               </span>
-              <span className="text-[#A49B8C]" aria-hidden="true">
+              <span className="text-[#DDD8CF]" aria-hidden="true">
                 &mdash;
               </span>
-              <span className="font-serif text-lg text-[#F5F3EE] md:text-xl">
+              <span className="truncate font-serif text-base text-[#F5F3EE] sm:text-lg md:text-xl">
                 {activeStudy?.title}
               </span>
-              <span className="text-xs uppercase tracking-[0.14em] text-[#A49B8C]">
+              <span className="hidden text-xs uppercase tracking-[0.14em] text-[#DDD8CF] sm:inline">
                 {activeStudy?.category}
               </span>
             </div>
 
-            <div className="flex items-center gap-2" role="group" aria-label="Exhibition study controls">
+            <div className="flex shrink-0 items-center gap-1.5 md:gap-2" role="group" aria-label="Exhibition study controls">
               <button
                 type="button"
                 onClick={() => navigateToStudy(activeIndex - 1)}
                 disabled={activeIndex === 0}
                 aria-label="Previous conceptual study"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#F5F3EE]/28 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#F5F3EE]"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center border border-[#F5F3EE]/28 px-3 text-xs font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#F5F3EE] md:px-3.5"
               >
                 &larr;<span className="sr-only md:not-sr-only md:ml-2">Prev</span>
               </button>
@@ -392,7 +392,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
                 onClick={() => navigateToStudy(activeIndex + 1)}
                 disabled={activeIndex === studies.length - 1}
                 aria-label="Next conceptual study"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#F5F3EE]/28 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#F5F3EE]"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center border border-[#F5F3EE]/28 px-3 text-xs font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#F5F3EE] md:px-3.5"
               >
                 <span className="sr-only md:not-sr-only md:mr-2">Next</span>&rarr;
               </button>
@@ -439,12 +439,12 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
                         <span className="font-medium text-[#F5F3EE] tabular-nums">
                           {study.studyNumber}
                         </span>
-                        <span className="text-[#A49B8C]" aria-hidden="true">
+                        <span className="text-[#DDD8CF]" aria-hidden="true">
                           /
                         </span>
                         <span className="text-[#DDD8CF]">{study.category}</span>
                       </div>
-                      <span className="text-[11px] tracking-[0.06em] text-[#A49B8C]">
+                      <span className="text-[11px] tracking-[0.06em] text-[#DDD8CF]">
                         {study.disclosure}
                       </span>
                     </div>
@@ -475,7 +475,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
                 style={{ transform: "scaleX(0)" }}
               />
             </div>
-            <div className="flex items-center justify-between text-[11px] tracking-[0.12em] text-[#A49B8C]">
+            <div className="flex items-center justify-between text-[11px] tracking-[0.12em] text-[#DDD8CF]">
               <span className="tabular-nums">
                 Study {activeStudy?.studyNumber ?? "01"} of{" "}
                 {String(studies.length).padStart(2, "0")}
@@ -490,10 +490,10 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       </div>
 
       {/* Exhibition Exit Band */}
-      <div className="miw-container border-t border-[#F5F3EE]/16 py-14 md:py-20 lg:py-24">
+      <div className="miw-container border-t border-[#F5F3EE]/16 py-12 md:py-18 lg:py-20">
         <div className="miw-grid items-end gap-y-6">
           <div className="col-span-4 space-y-4 md:col-span-6 lg:col-span-7">
-            <p className="miw-eyebrow text-[#A49B8C]">Exhibition Exit &middot; Concept Discovery</p>
+            <p className="miw-eyebrow text-[#DDD8CF]">Concept Discovery</p>
             <p className="font-serif text-[clamp(2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#F5F3EE]">
               {content.exitHeadline}
             </p>
@@ -506,8 +506,8 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
             >
               {content.exitCtaLabel} &rarr;
             </Link>
-            <p className="text-xs leading-relaxed text-[#A49B8C]">
-              Verified client project archives are withheld from public listing until formal client sign-off.
+            <p className="text-xs leading-relaxed text-[#DDD8CF]">
+              {content.exitDisclosure}
             </p>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { HOMEPAGE_ASSET_CONFIG } from "../data/homepageAssets";
 import { MEDIA_ASSETS } from "../data/media";
 import { NAVIGATION_CONFIG } from "../data/navigation";
 import { PROJECTS_DATA } from "../data/projects";
+import { ROOMS_CHAPTER_CONTENT } from "../data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
 import type { HomepageChapterId, ProjectCategory } from "../types";
@@ -121,6 +122,15 @@ export const localContentRepositories: ContentRepositories = {
     },
     async listGalleryStudies() {
       return GALLERY_CHAPTER_CONTENT.studies.filter((study) => study.published);
+    },
+  },
+
+  rooms: {
+    async getRoomsChapter() {
+      return ROOMS_CHAPTER_CONTENT;
+    },
+    async listExplorerRooms() {
+      return ROOMS_CHAPTER_CONTENT.rooms.filter((room) => room.published);
     },
   },
 };

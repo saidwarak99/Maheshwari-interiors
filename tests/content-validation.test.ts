@@ -4,6 +4,7 @@ import { GALLERY_CHAPTER_CONTENT } from "@content/data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "@content/data/homepageAssets";
 import { MEDIA_ASSETS } from "@content/data/media";
 import { PROJECTS_DATA } from "@content/data/projects";
+import { ROOMS_CHAPTER_CONTENT } from "@content/data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "@content/data/services";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "@content/data/taxonomy";
 import { validateContentBundle } from "@content/validation";
@@ -21,6 +22,7 @@ describe("Local Content Integrity & Validation", () => {
       scenes: LIVING_STUDIO_SCENES,
       homepageAssets: HOMEPAGE_ASSET_CONFIG,
       galleryStudies: GALLERY_CHAPTER_CONTENT.studies,
+      roomExplorerItems: ROOMS_CHAPTER_CONTENT.rooms,
     });
 
     expect(issues).toEqual([]);
@@ -72,5 +74,30 @@ describe("Local Content Integrity & Validation", () => {
     });
 
     expect(issues.some((issue) => issue.scope === "galleryStudies")).toBe(true);
+  });
+
+  it("rejects room explorer items with unverified project flag or malformed catalogue route", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA,
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
+      roomExplorerItems: ROOMS_CHAPTER_CONTENT.rooms.map((r, idx) =>
+        idx === 0
+          ? {
+              ...r,
+              isVerifiedCompletedProject: true as unknown as false,
+              catalogueHref: "/projects/fake",
+            }
+          : r
+      ),
+    });
+
+    expect(issues.filter((issue) => issue.scope === "roomExplorerItems").length).toBeGreaterThanOrEqual(2);
   });
 });

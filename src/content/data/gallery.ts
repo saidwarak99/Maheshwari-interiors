@@ -11,10 +11,11 @@ export const GALLERY_CHAPTER_CONTENT: GalleryChapterContent = {
   supportingCopy:
     "An exploration of materials, atmosphere and the ways we inhabit space.",
   collectionDisclosure:
-    "Curated conceptual interior studies — illustrative architectural directions, not completed Maheshwari Interior Works commissions.",
+    "Conceptual interiors presented for design inspiration.",
   exitHeadline: "Find a space that feels like you.",
   exitCtaLabel: "Explore room concepts",
   exitCtaHref: "/designs",
+  exitDisclosure: "Conceptual interiors presented for design inspiration.",
   studies: [
     {
       id: "gallery-study-01",
@@ -53,7 +54,7 @@ export const GALLERY_CHAPTER_CONTENT: GalleryChapterContent = {
       title: "A Softer Retreat",
       category: "Bedroom",
       direction: "Muted sage, layered textiles and calm natural materials.",
-      disclosure: "Conceptual interior study",
+      disclosure: "Conceptual inspiration (temporary reference)",
       homepageAssetId: "hp-gallery-04",
       mediaId: "media-gallery-04-suite",
       classification: "conceptual-study",
@@ -68,7 +69,7 @@ export const GALLERY_CHAPTER_CONTENT: GalleryChapterContent = {
       title: "Spaces to Think",
       category: "Workspace",
       direction: "Timber, glass, greenery and refined functional design.",
-      disclosure: "Conceptual interior study",
+      disclosure: "Conceptual inspiration (temporary reference)",
       homepageAssetId: "hp-gallery-03",
       mediaId: "media-gallery-03-courtyard",
       classification: "conceptual-study",
@@ -83,7 +84,7 @@ export const GALLERY_CHAPTER_CONTENT: GalleryChapterContent = {
       title: "The Art of Gathering",
       category: "Dining",
       direction: "Sculptural furniture, expressive pendant lighting and warm materials.",
-      disclosure: "Conceptual interior study",
+      disclosure: "Conceptual inspiration (temporary reference)",
       homepageAssetId: "hp-gallery-05",
       mediaId: "media-gallery-05-lounge",
       classification: "conceptual-study",
