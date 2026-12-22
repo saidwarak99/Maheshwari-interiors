@@ -20,6 +20,21 @@ export const BUSINESS_INFO: BusinessInfo = {
     "At Maheshwari Interior Works, we believe a space is more than its walls. It is an expression of who you are, how you live and what inspires you.",
     "From intimate residential spaces to purposeful commercial environments, we bring together thoughtful design, refined materials and meticulous execution to create interiors that feel uniquely yours.",
   ],
+  philosophyChapter: {
+    chapterLabel: "02 / THE PHILOSOPHY",
+    headingLine1: "Spaces designed",
+    headingLine2: "around life.",
+    supportingStatement: "Every space begins with a story.",
+    bodyParagraphs: [
+      "At Maheshwari Interior Works, we believe interiors should reflect the people who inhabit them. From the way light enters a room to the materials you touch every day, each detail contributes to how a space feels and functions.",
+      "Our approach brings together thoughtful design, personal expression and careful execution to create environments that feel distinctly yours.",
+    ],
+    editorialPhrase: ["Thoughtfully imagined.", "Carefully crafted."],
+    ctaLabel: "Discover our approach",
+    ctaHref: "/studio",
+    imageCaption:
+      "Conceptual architectural study — dining threshold & natural travertine. Temporary visual reference.",
+  },
   provisionalTaglines: {
     hero: "Beyond spaces. Into living.",
     philosophy: "Spaces designed around life.",

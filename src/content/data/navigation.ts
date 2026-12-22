@@ -57,7 +57,6 @@ export const NAVIGATION_CONFIG: NavigationConfig = {
         { label: "Studio", href: "/studio" },
         { label: "Services", href: "/services" },
         { label: "Process", href: "/process" },
-        { label: "Design System (Dev)", href: "/design-system" },
       ],
     },
     {

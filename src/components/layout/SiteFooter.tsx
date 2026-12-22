@@ -21,7 +21,7 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
           <div className="col-span-4 space-y-6 md:col-span-8 lg:col-span-5">
             <BrandMark variant="stacked" tone="light" className="max-w-[200px]" />
             <p className="miw-measure text-sm leading-relaxed text-[var(--miw-mineral)]">
-              {business.primaryTagline} — {business.philosophy}
+              {business.primaryTagline} {business.supportingHeadline}
             </p>
             <div className="border-l border-[var(--miw-border-dark)] pl-4 text-xs leading-relaxed text-[var(--miw-taupe)]">
               <p className="font-medium uppercase tracking-[0.12em] text-[var(--miw-ivory)]">
@@ -76,7 +76,9 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
           <p>
             {business.brandName} · {business.serviceRegion}
           </p>
-          <p>Foundation Shell — Unverified details remain hidden pending client confirmation.</p>
+          <p>
+            {business.industry} across {business.serviceRegion}.
+          </p>
         </div>
       </div>
     </footer>

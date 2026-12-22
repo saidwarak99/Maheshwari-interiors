@@ -1,15 +1,19 @@
 import { contentRepo } from "@content/repositories";
 import { ArchitecturalThresholdHero } from "@features/home/ArchitecturalThresholdHero";
-import { PhilosophyBoundary } from "@features/home/PhilosophyBoundary";
+import { GalleryBoundary } from "@features/home/GalleryBoundary";
+import { PhilosophySection } from "@features/home/PhilosophySection";
 
 export default async function HomePage() {
-  const [business, selectedHero] = await Promise.all([
+  const [business, selectedHero, philosophyAssets] = await Promise.all([
     contentRepo.business.getBusinessInfo(),
     contentRepo.media.getSelectedHeroAsset(),
+    contentRepo.media.listHomepageAssets("philosophy"),
   ]);
 
-  if (!selectedHero) {
-    throw new Error("No selected hero asset configured in HOMEPAGE_ASSET_CONFIG.");
+  const philosophyPrimary = philosophyAssets[0];
+
+  if (!selectedHero || !philosophyPrimary) {
+    throw new Error("Required Phase 2C homepage assets are missing from HOMEPAGE_ASSET_CONFIG.");
   }
 
   return (
@@ -19,7 +23,8 @@ export default async function HomePage() {
         supportingHeadline={business.supportingHeadline}
         serviceRegion={business.serviceRegion}
       />
-      <PhilosophyBoundary primaryTagline={business.primaryTagline} />
+      <PhilosophySection content={business.philosophyChapter} asset={philosophyPrimary} />
+      <GalleryBoundary />
     </>
   );
 }

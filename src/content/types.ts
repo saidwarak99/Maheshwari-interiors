@@ -91,6 +91,18 @@ export interface UnpublishedLegacyTestimonial {
   note: string;
 }
 
+export interface PhilosophyChapterContent {
+  chapterLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingStatement: string;
+  bodyParagraphs: string[];
+  editorialPhrase: [string, string];
+  ctaLabel: string;
+  ctaHref: string;
+  imageCaption: string;
+}
+
 export interface BusinessInfo {
   brandName: string;
   legalName: string | null;
@@ -103,6 +115,7 @@ export interface BusinessInfo {
   heroHeadline: string;
   supportingHeadline: string;
   brandIntroduction: string[];
+  philosophyChapter: PhilosophyChapterContent;
   provisionalTaglines: {
     hero: string;
     philosophy: string;

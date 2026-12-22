@@ -68,6 +68,14 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
     expect(selectedHero?.id).toBe("hp-entrance-hero-a");
     expect(selectedHero?.isSelectedHero).toBe(true);
     expect(selectedHero?.isTemporary).toBe(true);
+
+    const nav = await contentRepo.business.getNavigation();
+    const footerHrefs = nav.footerGroups.flatMap((g) => g.links.map((l) => l.href));
+    expect(footerHrefs).not.toContain("/design-system");
+
+    expect(info.philosophyChapter.chapterLabel).toBe("02 / THE PHILOSOPHY");
+    expect(info.philosophyChapter.ctaHref).toBe("/studio");
+    expect(info.philosophyChapter.bodyParagraphs).toHaveLength(2);
   });
 
   it("supports deterministic catalogue filtering and search", async () => {
