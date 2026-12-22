@@ -311,3 +311,31 @@ export interface HomepageAssetConfig {
   roomCategoryId?: string;
   isSelectedHero?: boolean;
 }
+
+export interface GalleryStudy {
+  id: string;
+  slug: string;
+  studyNumber: string;
+  title: string;
+  category: string;
+  direction: string;
+  disclosure: string;
+  homepageAssetId: string;
+  mediaId: string;
+  classification: "conceptual-study";
+  isVerifiedCompletedProject: false;
+  published: boolean;
+  status: VerificationStatus;
+}
+
+export interface GalleryChapterContent {
+  chapterLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingCopy: string;
+  collectionDisclosure: string;
+  exitHeadline: string;
+  exitCtaLabel: string;
+  exitCtaHref: string;
+  studies: GalleryStudy[];
+}

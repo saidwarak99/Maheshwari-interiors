@@ -2,6 +2,8 @@ import type {
   BusinessInfo,
   DesignItem,
   DesignStyle,
+  GalleryChapterContent,
+  GalleryStudy,
   HomepageAssetConfig,
   HomepageChapterId,
   LivingStudioScene,
@@ -61,6 +63,11 @@ export interface MediaRepository {
   getSelectedHeroAsset(): Promise<HomepageAssetConfig | null>;
 }
 
+export interface GalleryRepository {
+  getGalleryChapter(): Promise<GalleryChapterContent>;
+  listGalleryStudies(): Promise<GalleryStudy[]>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -68,4 +75,5 @@ export interface ContentRepositories {
   services: ServiceRepository;
   scenes: StudioSceneRepository;
   media: MediaRepository;
+  gallery: GalleryRepository;
 }

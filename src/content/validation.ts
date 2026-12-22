@@ -1,6 +1,7 @@
 import type {
   DesignItem,
   DesignStyle,
+  GalleryStudy,
   HomepageAssetConfig,
   LivingStudioScene,
   MaterialSpec,
@@ -20,6 +21,7 @@ export interface ContentBundle {
   services: ServiceItem[];
   scenes: LivingStudioScene[];
   homepageAssets?: HomepageAssetConfig[];
+  galleryStudies?: GalleryStudy[];
 }
 
 export interface ValidationIssue {
@@ -170,6 +172,31 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
         issues.push({
           scope: "homepageAssets",
           message: `Unknown roomCategoryId "${item.roomCategoryId}" on "${item.id}".`,
+        });
+      }
+    }
+  }
+
+  if (bundle.galleryStudies) {
+    assertUnique(bundle.galleryStudies, "galleryStudies", issues);
+    const hpIds = new Set((bundle.homepageAssets ?? []).map((h) => h.id));
+    for (const study of bundle.galleryStudies) {
+      if (study.classification !== "conceptual-study" || study.isVerifiedCompletedProject) {
+        issues.push({
+          scope: "galleryStudies",
+          message: `Gallery study "${study.slug}" must remain classified as a conceptual study.`,
+        });
+      }
+      if (!mediaIds.has(study.mediaId)) {
+        issues.push({
+          scope: "galleryStudies",
+          message: `Unknown mediaId "${study.mediaId}" on gallery study "${study.slug}".`,
+        });
+      }
+      if (bundle.homepageAssets && !hpIds.has(study.homepageAssetId)) {
+        issues.push({
+          scope: "galleryStudies",
+          message: `Unknown homepageAssetId "${study.homepageAssetId}" on gallery study "${study.slug}".`,
         });
       }
     }

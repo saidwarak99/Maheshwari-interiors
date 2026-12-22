@@ -152,11 +152,11 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
       data-chapter="philosophy"
       data-surface="ivory"
       aria-labelledby="philosophy-heading"
-      className="w-full bg-[#F5F3EE] py-20 text-[#151513] md:py-28 lg:py-36"
+      className="w-full bg-[#F5F3EE] py-14 text-[#151513] md:py-24 lg:py-36"
     >
-      <div className="miw-container space-y-12 lg:space-y-20">
+      <div className="miw-container space-y-8 md:space-y-12 lg:space-y-20">
         {/* Top Index & Architectural Hairline */}
-        <div className="flex items-center justify-between gap-4 border-t border-[#CFC8BC] pt-5">
+        <div className="flex items-center justify-between gap-4 border-t border-[#CFC8BC] pt-4 md:pt-5">
           <p className="miw-eyebrow text-[#57554E]">{content.chapterLabel}</p>
           <span className="hidden text-xs tracking-[0.12em] text-[#57554E] sm:inline">
             Maheshwari Interior Works
@@ -164,7 +164,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
         </div>
 
         {/* Row 1: Asymmetric Large Headline + Supporting Statement */}
-        <div className="miw-grid items-end gap-y-6">
+        <div className="miw-grid items-end gap-y-4 md:gap-y-6">
           <div className="col-span-4 md:col-span-8 lg:col-span-8">
             <h2
               id="philosophy-heading"
@@ -196,7 +196,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
         </div>
 
         {/* Row 2: Large Architectural Study (7 cols) + Offset Editorial Body & CTA (4 cols) */}
-        <div className="miw-grid items-start gap-y-10 lg:gap-y-0">
+        <div className="miw-grid items-start gap-y-7 md:gap-y-10 lg:gap-y-0">
           <figure className="col-span-4 space-y-3 md:col-span-8 lg:col-span-7">
             <div
               ref={imageFrameRef}
@@ -220,9 +220,9 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
 
           <div
             ref={bodyBlockRef}
-            className="col-span-4 space-y-8 md:col-span-7 lg:col-span-4 lg:col-start-9 lg:pt-16 xl:pt-24"
+            className="col-span-4 space-y-6 md:col-span-7 md:space-y-8 lg:col-span-4 lg:col-start-9 lg:pt-16 xl:pt-24"
           >
-            <div className="space-y-5 text-[15px] leading-[1.75] text-[#35332F] md:text-base">
+            <div className="space-y-4 text-[15px] leading-[1.7] text-[#35332F] md:space-y-5 md:text-base md:leading-[1.75]">
               {content.bodyParagraphs.map((paragraph, index) => (
                 <p key={index} className="miw-measure">
                   {paragraph}

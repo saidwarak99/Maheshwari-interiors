@@ -8,6 +8,8 @@ import { BrandMark } from "@components/brand/BrandMark";
 import { useMotionContext } from "@features/motion";
 import { cn } from "@lib/cn";
 
+type HeaderSurface = "ink" | "ivory" | "charcoal";
+
 export interface SiteHeaderProps {
   navigation: NavigationConfig;
 }
@@ -16,12 +18,13 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [pastDarkHero, setPastDarkHero] = useState(false);
+  const [homeSurface, setHomeSurface] = useState<HeaderSurface>("ink");
   const { setScrollLocked } = useMotionContext();
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
-  const overDarkHero = isHome && !pastDarkHero;
+  const activeSurface: HeaderSurface = isHome ? homeSurface : "ivory";
+  const isDarkSurface = activeSurface === "ink" || activeSurface === "charcoal";
 
   const closeMenu = useCallback(
     (restoreFocus = false) => {
@@ -44,20 +47,43 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
     });
   }, [setScrollLocked]);
 
-  // Track transition from dark Architectural Ink hero into Warm Ivory Philosophy chapter
+  // Track surface transitions: Ink Entrance -> early Ivory veil -> Philosophy Ivory -> Charcoal Gallery -> Ivory Rooms
   useEffect(() => {
     if (!isHome) {
       return;
     }
 
     const updateSurface = () => {
+      const headerSwitchY = window.innerWidth >= 1024 ? 80 : 64;
+      const roomsEl = document.getElementById("rooms-boundary");
+      const galleryEl = document.getElementById("gallery");
       const philosophyEl = document.getElementById("philosophy");
-      if (!philosophyEl) {
-        setPastDarkHero(false);
+      const veilEl = document.querySelector<HTMLElement>("[data-hero-veil='true']");
+
+      if (roomsEl && roomsEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
         return;
       }
-      const rect = philosophyEl.getBoundingClientRect();
-      setPastDarkHero(rect.top <= 84);
+
+      if (galleryEl && galleryEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "charcoal" ? prev : "charcoal"));
+        return;
+      }
+
+      if (philosophyEl && philosophyEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+        return;
+      }
+
+      if (veilEl) {
+        const veilOpacity = Number.parseFloat(window.getComputedStyle(veilEl).opacity);
+        if (!Number.isNaN(veilOpacity) && veilOpacity >= 0.32) {
+          setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+          return;
+        }
+      }
+
+      setHomeSurface((prev) => (prev === "ink" ? prev : "ink"));
     };
 
     const rafId = requestAnimationFrame(updateSurface);
@@ -86,13 +112,15 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   return (
     <>
       <header
-        data-surface={overDarkHero ? "ink" : "ivory"}
+        data-surface={activeSurface}
         className={cn(
           "top-0 z-40 transition-colors duration-300",
           isHome ? "fixed left-0 right-0" : "sticky",
-          overDarkHero
+          activeSurface === "ink"
             ? "border-b border-white/10 bg-gradient-to-b from-[#151513]/75 via-[#151513]/40 to-transparent"
-            : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
+            : activeSurface === "charcoal"
+              ? "border-b border-[#F5F3EE]/16 bg-[#35332F]"
+              : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
         )}
       >
         <div className="miw-container flex h-16 items-center justify-between gap-6 lg:h-20">
@@ -107,7 +135,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               priority
               className={cn(
                 "max-h-8 w-auto transition-opacity duration-200 lg:max-h-10",
-                overDarkHero ? "opacity-0" : "opacity-100"
+                isDarkSurface ? "opacity-0" : "opacity-100"
               )}
             />
             <BrandMark
@@ -116,7 +144,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               priority
               className={cn(
                 "pointer-events-none absolute left-0 top-1/2 max-h-8 w-auto -translate-y-1/2 transition-opacity duration-200 lg:max-h-10",
-                overDarkHero ? "opacity-100" : "opacity-0"
+                isDarkSurface ? "opacity-100" : "opacity-0"
               )}
             />
           </Link>
@@ -131,10 +159,10 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.06em] transition-colors",
-                    overDarkHero
+                    isDarkSurface
                       ? active
                         ? "text-[#F5F3EE] underline underline-offset-8 decoration-1"
-                        : "text-[#F5F3EE]/85 hover:text-[#F5F3EE]"
+                        : "text-[#F5F3EE]/88 hover:text-[#F5F3EE]"
                       : active
                         ? "text-[var(--miw-ink)] underline underline-offset-8 decoration-1"
                         : "text-[var(--surface-fg-muted)] hover:text-[var(--miw-ink)]"
@@ -151,7 +179,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               href={navigation.cta.href}
               className={cn(
                 "hidden min-h-[44px] items-center border px-5 py-2 text-[13px] font-medium tracking-[0.04em] transition-colors sm:inline-flex",
-                overDarkHero
+                isDarkSurface
                   ? "border-[#F5F3EE]/70 bg-transparent text-[#F5F3EE] hover:border-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513]"
                   : "border-[var(--miw-ink)] bg-transparent text-[var(--miw-ink)] hover:bg-[var(--miw-ink)] hover:text-[var(--miw-ivory)]"
               )}
@@ -168,8 +196,8 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               onClick={toggleMenu}
               className={cn(
                 "inline-flex min-h-[44px] min-w-[44px] items-center justify-center border px-3.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors lg:hidden",
-                overDarkHero
-                  ? "border-white/30 bg-[#151513]/40 text-[#F5F3EE] hover:border-[#F5F3EE]"
+                isDarkSurface
+                  ? "border-[#F5F3EE]/35 bg-[#151513]/35 text-[#F5F3EE] hover:border-[#F5F3EE]"
                   : "border-[var(--surface-border)] text-[var(--miw-ink)] hover:border-[var(--miw-ink)]"
               )}
             >

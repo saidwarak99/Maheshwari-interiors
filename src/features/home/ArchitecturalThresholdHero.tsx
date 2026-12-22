@@ -305,6 +305,9 @@ export function ArchitecturalThresholdHero({
             >
               Begin a conversation &rarr;
             </Link>
+            <p className="text-[11px] tracking-[0.06em] text-[#A49B8C]">
+              Conceptual architectural study · Illustrative reference
+            </p>
           </div>
         </div>
 
@@ -358,7 +361,10 @@ export function ArchitecturalThresholdHero({
         />
 
         {/* Mobile Supporting Copy & Consultation CTA */}
-        <div className="relative z-10 space-y-3 lg:hidden">
+        <div className="relative z-10 space-y-2.5 lg:hidden">
+          <p className="text-center text-[11px] tracking-[0.06em] text-[#A49B8C]">
+            Conceptual architectural study · Illustrative reference
+          </p>
           <p className="max-w-[38ch] text-sm leading-relaxed text-[#DDD8CF]">
             {supportingHeadline}
           </p>
@@ -381,6 +387,7 @@ export function ArchitecturalThresholdHero({
         {/* Desktop Exit Veil into Warm Ivory (#F5F3EE) */}
         <div
           ref={ivoryVeilRef}
+          data-hero-veil="true"
           aria-hidden="true"
           className="pointer-events-none hidden lg:block lg:absolute lg:inset-0 lg:z-20 lg:bg-[#F5F3EE] lg:opacity-0"
         />

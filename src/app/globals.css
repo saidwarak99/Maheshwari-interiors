@@ -227,3 +227,12 @@ body {
   left: 1rem;
   top: 1rem;
 }
+
+.miw-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.miw-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

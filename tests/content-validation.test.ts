@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DESIGNS_DATA } from "@content/data/designs";
+import { GALLERY_CHAPTER_CONTENT } from "@content/data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "@content/data/homepageAssets";
 import { MEDIA_ASSETS } from "@content/data/media";
 import { PROJECTS_DATA } from "@content/data/projects";
@@ -19,6 +20,7 @@ describe("Local Content Integrity & Validation", () => {
       services: SERVICES_DATA,
       scenes: LIVING_STUDIO_SCENES,
       homepageAssets: HOMEPAGE_ASSET_CONFIG,
+      galleryStudies: GALLERY_CHAPTER_CONTENT.studies,
     });
 
     expect(issues).toEqual([]);
@@ -51,5 +53,24 @@ describe("Local Content Integrity & Validation", () => {
       expect(item.isTemporary).toBe(true);
       expect(item.mediaKind).not.toBe("photography");
     }
+  });
+
+  it("rejects gallery studies masquerading as verified completed projects", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA,
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
+      galleryStudies: GALLERY_CHAPTER_CONTENT.studies.map((s, idx) =>
+        idx === 0 ? { ...s, isVerifiedCompletedProject: true as unknown as false } : s
+      ),
+    });
+
+    expect(issues.some((issue) => issue.scope === "galleryStudies")).toBe(true);
   });
 });

@@ -1,5 +1,6 @@
 import { BUSINESS_INFO } from "../data/business";
 import { DESIGNS_DATA } from "../data/designs";
+import { GALLERY_CHAPTER_CONTENT } from "../data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "../data/homepageAssets";
 import { MEDIA_ASSETS } from "../data/media";
 import { NAVIGATION_CONFIG } from "../data/navigation";
@@ -111,6 +112,15 @@ export const localContentRepositories: ContentRepositories = {
           (item) => item.chapterId === "entrance" && item.isSelectedHero === true
         ) ?? null
       );
+    },
+  },
+
+  gallery: {
+    async getGalleryChapter() {
+      return GALLERY_CHAPTER_CONTENT;
+    },
+    async listGalleryStudies() {
+      return GALLERY_CHAPTER_CONTENT.studies.filter((study) => study.published);
     },
   },
 };
