@@ -210,7 +210,11 @@ export function YourSpaceSection({ content, asset }: YourSpaceSectionProps) {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#151513]/82 via-[#151513]/48 to-[#151513]/90"
+            className="absolute inset-0 bg-gradient-to-b from-[#151513]/68 via-[#151513]/28 to-[#151513]/78"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_24%_65%,rgba(21,21,19,0.58)_0%,rgba(21,21,19,0.18)_48%,transparent_75%)]"
           />
         </div>
 
@@ -278,18 +282,18 @@ export function YourSpaceSection({ content, asset }: YourSpaceSectionProps) {
       </div>
 
       {/* Independently Composed Mobile & Tablet Closing Layout (< lg) */}
-      <div className="miw-container space-y-7 py-14 md:space-y-9 md:py-20 lg:hidden">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F3EE]/20 pt-4">
+      <div className="miw-container space-y-5 py-12 md:space-y-7 md:py-16 lg:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F5F3EE]/20 pt-3.5">
           <p className="miw-eyebrow text-[#DDD8CF]">{content.chapterLabel}</p>
           <span className="text-xs tracking-[0.1em] text-[#DDD8CF]">
             {content.secondaryLabel}
           </span>
         </div>
 
-        <div className="space-y-3">
+        <div>
           <h2
             aria-label={`${content.headingLine1} ${content.headingLine2}`}
-            className="font-serif text-[clamp(2.4rem,9.5vw,3.5rem)] font-normal leading-[1.04] tracking-[-0.02em] text-[#F5F3EE]"
+            className="font-serif text-[clamp(2.35rem,9.2vw,3.4rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[#F5F3EE]"
           >
             <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
               <span ref={mobileLine1Ref} className="block">
@@ -304,8 +308,8 @@ export function YourSpaceSection({ content, asset }: YourSpaceSectionProps) {
           </h2>
         </div>
 
-        <figure className="space-y-2.5">
-          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none border border-[#F5F3EE]/16 bg-[#1C1B18] sm:aspect-[4/3]">
+        <figure className="space-y-2">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none border border-[#F5F3EE]/16 bg-[#1C1B18] sm:aspect-[4/3]">
             <Image
               ref={mobileImageRef}
               src={mobileImageSrc}
@@ -321,11 +325,11 @@ export function YourSpaceSection({ content, asset }: YourSpaceSectionProps) {
           <figcaption className="text-xs text-[#C7C0B3]">{content.imageCaption}</figcaption>
         </figure>
 
-        <div ref={mobileCopyRef} className="space-y-5 border-t border-[#F5F3EE]/18 pt-5">
-          <p className="text-[15px] leading-[1.7] text-[#DDD8CF]">
+        <div ref={mobileCopyRef} className="space-y-4 border-t border-[#F5F3EE]/18 pt-4">
+          <p className="text-[15px] leading-[1.68] text-[#DDD8CF]">
             {content.supportingCopy}
           </p>
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-6">
             <Link
               href={content.primaryCtaHref}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#F5F3EE] bg-[#F5F3EE] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[#151513] transition-colors hover:bg-transparent hover:text-[#F5F3EE] sm:w-auto"

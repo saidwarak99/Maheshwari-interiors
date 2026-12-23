@@ -16,7 +16,7 @@
     "duplicatesRemoved": 0,
     "optimizedAssetFiles": 80,
     "totalRawBytes": 12071418,
-    "totalOptimizedBytes": 2845488,
+    "totalOptimizedBytes": 2841666,
     "contactSheetsGenerated": 9
   },
   "assets": [
@@ -639,12 +639,12 @@
       ],
       "mobileVariants": [
         {
-          "label": "mobile-567w",
-          "path": "public/images/editorial/your-space-twilight-sanctuary-mobile-567w.webp",
-          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-mobile-567w.webp",
-          "width": 567,
-          "height": 756,
-          "bytes": 46190
+          "label": "mobile-512w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-mobile-512w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-mobile-512w.webp",
+          "width": 512,
+          "height": 640,
+          "bytes": 42368
         }
       ]
     },

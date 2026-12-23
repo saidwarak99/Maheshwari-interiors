@@ -111,7 +111,7 @@ describe("Phase 2G Details Copy Refinement & Chapters 07–08 Studio & Your Spac
     expect(hpAsset).toBeDefined();
     expect(allAssetsById.get("hp-your-space-closing")).toBeDefined();
     expect(hpAsset!.isTemporary).toBe(true);
-    expect(hpAsset!.mobileSrc).toBe("/images/editorial/your-space-twilight-sanctuary-mobile-567w.webp");
+    expect(hpAsset!.mobileSrc).toBe("/images/editorial/your-space-twilight-sanctuary-mobile-512w.webp");
 
     const desktopPath = path.join(ROOT, "public", hpAsset!.src.slice(1));
     const mobilePath = path.join(ROOT, "public", hpAsset!.mobileSrc!.slice(1));

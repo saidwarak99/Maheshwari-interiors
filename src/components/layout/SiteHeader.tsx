@@ -9,6 +9,13 @@ import { useMotionContext } from "@features/motion";
 import { cn } from "@lib/cn";
 
 type HeaderSurface = "ink" | "ivory" | "charcoal" | "mineral";
+type HeaderMode =
+  | "transparent-opening"
+  | "hero-scrimmed"
+  | "solid-ivory"
+  | "solid-charcoal"
+  | "solid-mineral"
+  | "solid-ink";
 
 export interface SiteHeaderProps {
   navigation: NavigationConfig;
@@ -19,11 +26,13 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [homeSurface, setHomeSurface] = useState<HeaderSurface>("ink");
+  const [headerMode, setHeaderMode] = useState<HeaderMode>("transparent-opening");
   const { setScrollLocked } = useMotionContext();
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
 
   const activeSurface: HeaderSurface = isHome ? homeSurface : "ivory";
+  const resolvedMode: HeaderMode = isHome ? headerMode : "solid-ivory";
   const isDarkSurface = activeSurface === "ink" || activeSurface === "charcoal";
 
   const closeMenu = useCallback(
@@ -64,47 +73,53 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
       const galleryEl = document.getElementById("gallery");
       const philosophyEl = document.getElementById("philosophy");
 
+      const applyState = (surface: HeaderSurface, mode: HeaderMode) => {
+        setHomeSurface((prev) => (prev === surface ? prev : surface));
+        setHeaderMode((prev) => (prev === mode ? prev : mode));
+      };
+
       if (footerEl && footerEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "ink" ? prev : "ink"));
+        applyState("ink", "solid-ink");
         return;
       }
 
       if (yourSpaceEl && yourSpaceEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "ink" ? prev : "ink"));
+        applyState("ink", "solid-ink");
         return;
       }
 
       if (studioEl && studioEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "charcoal" ? prev : "charcoal"));
+        applyState("charcoal", "solid-charcoal");
         return;
       }
 
       if (detailsEl && detailsEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+        applyState("ivory", "solid-ivory");
         return;
       }
 
       if (atelierEl && atelierEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "mineral" ? prev : "mineral"));
+        applyState("mineral", "solid-mineral");
         return;
       }
 
       if (roomsEl && roomsEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+        applyState("ivory", "solid-ivory");
         return;
       }
 
       if (galleryEl && galleryEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "charcoal" ? prev : "charcoal"));
+        applyState("charcoal", "solid-charcoal");
         return;
       }
 
       if (philosophyEl && philosophyEl.getBoundingClientRect().top <= headerSwitchY) {
-        setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));
+        applyState("ivory", "solid-ivory");
         return;
       }
 
-      setHomeSurface((prev) => (prev === "ink" ? prev : "ink"));
+      // Hero zone: transparent only at initial opening; deep protective scrim once scrolled
+      applyState("ink", window.scrollY > 24 ? "hero-scrimmed" : "transparent-opening");
     };
 
     const rafId = requestAnimationFrame(updateSurface);
@@ -134,16 +149,21 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
     <>
       <header
         data-surface={activeSurface}
+        data-header-mode={resolvedMode}
         className={cn(
-          "top-0 z-40 transition-colors duration-300",
+          "top-0 z-40 transition-colors duration-200",
           isHome ? "fixed left-0 right-0" : "sticky",
-          activeSurface === "ink"
-            ? "border-b border-white/10 bg-gradient-to-b from-[#151513]/75 via-[#151513]/40 to-transparent"
-            : activeSurface === "charcoal"
-              ? "border-b border-[#F5F3EE]/16 bg-[#35332F]"
-              : activeSurface === "mineral"
-                ? "border-b border-[#BEB7A9] bg-[#DDD8CF]"
-                : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
+          resolvedMode === "transparent-opening"
+            ? "border-b border-white/10 bg-transparent"
+            : resolvedMode === "hero-scrimmed"
+              ? "border-b border-white/14 bg-gradient-to-b from-[#151513]/92 via-[#151513]/78 to-[#151513]/42"
+              : resolvedMode === "solid-ink"
+                ? "border-b border-[#F5F3EE]/12 bg-[#151513]"
+                : resolvedMode === "solid-charcoal"
+                  ? "border-b border-[#F5F3EE]/16 bg-[#35332F]"
+                  : resolvedMode === "solid-mineral"
+                    ? "border-b border-[#BEB7A9] bg-[#DDD8CF]"
+                    : "border-b border-[var(--surface-border)] bg-[#F5F3EE]"
         )}
       >
         <div className="miw-container flex h-16 items-center justify-between gap-6 lg:h-20">
@@ -219,9 +239,13 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
               onClick={toggleMenu}
               className={cn(
                 "inline-flex min-h-[44px] min-w-[44px] items-center justify-center border px-3.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors lg:hidden",
-                isDarkSurface
-                  ? "border-[#F5F3EE]/35 bg-[#151513]/35 text-[#F5F3EE] hover:border-[#F5F3EE]"
-                  : "border-[var(--surface-border)] text-[var(--miw-ink)] hover:border-[var(--miw-ink)]"
+                resolvedMode === "solid-ink"
+                  ? "border-[#F5F3EE]/40 bg-[#151513] text-[#F5F3EE] hover:border-[#F5F3EE]"
+                  : resolvedMode === "solid-charcoal"
+                    ? "border-[#F5F3EE]/40 bg-[#35332F] text-[#F5F3EE] hover:border-[#F5F3EE]"
+                    : isDarkSurface
+                      ? "border-[#F5F3EE]/40 bg-[#151513]/85 text-[#F5F3EE] hover:border-[#F5F3EE]"
+                      : "border-[var(--surface-border)] bg-transparent text-[var(--miw-ink)] hover:border-[var(--miw-ink)]"
               )}
             >
               {menuOpen ? "Close" : "Menu"}
