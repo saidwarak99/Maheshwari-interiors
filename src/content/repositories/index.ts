@@ -7,6 +7,7 @@ export type {
   PortfolioRepository,
   ServiceRepository,
   StudioSceneRepository,
+  TestimonialsRepository,
 } from "./contracts";
 
 export { isPublicVerifiedProject, localContentRepositories as contentRepo } from "./local";

@@ -169,7 +169,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
         <div className="miw-container flex h-16 items-center justify-between gap-6 lg:h-20">
           <Link
             href="/"
-            aria-label="Maheshwari Interior Works — Home"
+            aria-label="Maheshwari Interiors — Home"
             className="relative inline-flex min-h-[44px] items-center py-1"
           >
             <BrandMark
@@ -268,7 +268,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
             <Link
               href="/"
               onClick={() => closeMenu(false)}
-              aria-label="Maheshwari Interior Works — Home"
+              aria-label="Maheshwari Interiors — Home"
               className="inline-flex min-h-[44px] items-center"
             >
               <BrandMark variant="horizontal" tone="light" className="max-h-8 w-auto lg:max-h-10" />
@@ -326,7 +326,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
           </nav>
 
           <div className="miw-container border-t border-[var(--surface-border)] py-6 text-xs text-[var(--miw-taupe)]">
-            Maheshwari Interior Works · Hyderabad
+            Maheshwari Interiors · Hyderabad
           </div>
         </div>
       ) : null}

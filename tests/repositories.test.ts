@@ -14,17 +14,25 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
     expect(stubBySlug).toBeNull();
   });
 
-  it("keeps unverified contacts null, removes legacy email/address, and hides unavailable links", async () => {
-    const info = await contentRepo.business.getBusinessInfo();
-    expect(info.brandName).toBe("Maheshwari Interior Works");
+  it("exposes verified Maheshwari Interiors contacts, hides null social links, and guards testimonials", async () => {
+    const [info, publishedTestimonials, previewTestimonials] = await Promise.all([
+      contentRepo.business.getBusinessInfo(),
+      contentRepo.testimonials.listPublishedTestimonials(),
+      contentRepo.testimonials.listPendingPreviewTestimonials(),
+    ]);
+
+    expect(info.brandName).toBe("Maheshwari Interiors");
+    expect(info.formerBrandName).toBe("OM Creative Works");
     expect(info.serviceRegion).toBe("Hyderabad");
     expect(info.industry).toBe("Interior Design & Execution");
     expect(info.founderName).toBeNull();
-    expect(info.verifiedContacts.phone.value).toBe("+91 9640155125");
-    expect(info.verifiedContacts.whatsapp.value).toBeNull();
-    expect(info.verifiedContacts.email.value).toBeNull();
-    expect(info.verifiedContacts.officeAddress.value).toBeNull();
-    expect(info.verifiedContacts.googleMapsUrl.value).toBeNull();
+    expect(info.verifiedContacts.phone.value).toBe("+91 7036014390");
+    expect(info.verifiedContacts.secondaryPhone.value).toBe("+91 9640155125");
+    expect(info.verifiedContacts.whatsapp.value).toBe("+91 7036014390");
+    expect(info.verifiedContacts.secondaryWhatsapp.value).toBe("+91 9640155125");
+    expect(info.verifiedContacts.email.value).toBe("21sminteriors@gmail.com");
+    expect(info.verifiedContacts.officeAddress.value).toContain("LIG-153");
+    expect(info.verifiedContacts.googleMapsUrl.value).toContain("google.com/maps/search");
     expect(info.socialUrls.instagramUrl).toBeNull();
     expect(info.socialUrls.facebookUrl).toBeNull();
     expect(info.socialUrls.linkedinUrl).toBeNull();
@@ -32,7 +40,19 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
     expect(info.socials).toEqual([]);
 
     const visible = getVisibleContacts(info);
-    expect(visible.map((v) => v.key)).toEqual(["phone"]);
+    expect(visible.map((v) => v.key)).toEqual([
+      "phone",
+      "secondaryPhone",
+      "whatsapp",
+      "secondaryWhatsapp",
+      "email",
+      "officeAddress",
+    ]);
+
+    // Unapproved testimonials must never leak to public production queries
+    expect(publishedTestimonials).toEqual([]);
+    expect(previewTestimonials).toHaveLength(3);
+    expect(previewTestimonials.every((t) => t.originalQuote.toLowerCase().includes("om"))).toBe(true);
   });
 
   it("exposes refined primary services, 8 showroom categories, 6 differentiators, and 4 process stages", async () => {
@@ -44,24 +64,34 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
     ]);
 
     expect(services.map((s) => s.title)).toEqual([
-      "Residential Interiors",
-      "Commercial Interiors",
-      "Workplace Interiors",
+      "Residential Interior Design",
+      "Commercial Interior Design",
+      "Office Interior Design",
     ]);
-    expect(rooms).toHaveLength(8);
+    expect(rooms.map((r) => r.name)).toEqual([
+      "Living spaces",
+      "Modular kitchens",
+      "Home theatres",
+      "Wardrobes",
+      "TV cabinets",
+      "Main doors",
+      "Profile lighting",
+      "Glass profiles",
+    ]);
+    expect(info.businessStats.map((s) => s.value)).toEqual(["13+", "80+", "200+", "10+"]);
     expect(info.differentiators.map((d) => d.title)).toEqual([
-      "Experience",
-      "Personalization",
-      "Value",
-      "Execution",
-      "Transparency",
-      "Aftercare",
+      "Experienced practice",
+      "Personalised design",
+      "Budget-conscious planning",
+      "Coordinated execution",
+      "Material transparency",
+      "Continued support",
     ]);
     expect(info.processStages.map((p) => p.title)).toEqual([
-      "Discover",
-      "Design",
-      "Craft",
-      "Deliver",
+      "Connect",
+      "Design & Quote",
+      "Execute",
+      "Handover",
     ]);
     expect(homepageAssets.length).toBeGreaterThanOrEqual(19);
 

@@ -1,6 +1,7 @@
 import type {
   AtelierChapterContent,
   BusinessInfo,
+  ClientTestimonial,
   DesignItem,
   DesignStyle,
   GalleryChapterContent,
@@ -102,6 +103,17 @@ export interface YourSpaceChapterRepository {
   getYourSpaceChapter(): Promise<YourSpaceChapterContent>;
 }
 
+export interface TestimonialsRepository {
+  /**
+   * Returns ONLY permission-confirmed client testimonials (currently empty []).
+   */
+  listPublishedTestimonials(): Promise<ClientTestimonial[]>;
+  /**
+   * Returns legacy OM Creative testimonials held pending permission for internal preview only.
+   */
+  listPendingPreviewTestimonials(): Promise<ClientTestimonial[]>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -115,4 +127,5 @@ export interface ContentRepositories {
   details: DetailsChapterRepository;
   studio: StudioChapterRepository;
   yourSpace: YourSpaceChapterRepository;
+  testimonials: TestimonialsRepository;
 }

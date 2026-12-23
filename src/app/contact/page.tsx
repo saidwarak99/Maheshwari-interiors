@@ -1,59 +1,196 @@
-import { getVisibleContacts } from "@content/data/business";
 import { contentRepo } from "@content/repositories";
-import { ActionLink, EditorialHeading, Section } from "@design-system/index";
+import { ActionLink, EditorialHeading, Grid, Section } from "@design-system/index";
+import { buildQuickWhatsAppUrl } from "@features/consultation";
 
 export const metadata = {
   title: "Contact",
+  description:
+    "Contact Maheshwari Interiors in Hyderabad. Book a free consultation via WhatsApp, phone, or email, or visit our Hyderguda, Attapur studio.",
 };
 
 export default async function ContactPage() {
   const business = await contentRepo.business.getBusinessInfo();
-  const visibleContacts = getVisibleContacts(business);
+  const {
+    phone,
+    secondaryPhone,
+    whatsapp,
+    secondaryWhatsapp,
+    email,
+    officeAddress,
+    googleMapsUrl,
+  } = business.verifiedContacts;
+
+  const primaryWaHref = buildQuickWhatsAppUrl(whatsapp.value);
+  const secondaryWaHref = buildQuickWhatsAppUrl(secondaryWhatsapp.value);
+
+  const activeSocials = [
+    business.socialUrls.instagramUrl
+      ? { label: "Instagram", href: business.socialUrls.instagramUrl }
+      : null,
+    business.socialUrls.facebookUrl
+      ? { label: "Facebook", href: business.socialUrls.facebookUrl }
+      : null,
+    business.socialUrls.linkedinUrl
+      ? { label: "LinkedIn", href: business.socialUrls.linkedinUrl }
+      : null,
+    business.socialUrls.youtubeUrl
+      ? { label: "YouTube", href: business.socialUrls.youtubeUrl }
+      : null,
+  ].filter((item): item is { label: string; href: string } => Boolean(item));
 
   return (
     <Section surface="ivory" spacing="spacious">
-      <div className="max-w-3xl space-y-8">
-        <div className="inline-flex items-center gap-3 border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em]">
-          <span>Phase 6</span>
-          <span aria-hidden="true">/</span>
-          <code>/contact</code>
+      <div className="space-y-12">
+        <div className="max-w-3xl space-y-5">
+          <EditorialHeading
+            as="h1"
+            scale="h1"
+            eyebrow={`${business.brandName} · ${business.serviceRegion}`}
+          >
+            Get in Touch
+          </EditorialHeading>
+          <p className="font-serif text-2xl text-[var(--surface-fg)]">
+            Book a free consultation for your residential, commercial or workspace project.
+          </p>
+          <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">
+            Connect directly with Maheshwari Interiors (formerly known as {business.formerBrandName})
+            by WhatsApp, telephone, or email to schedule an introductory discussion about your space.
+          </p>
         </div>
 
-        <EditorialHeading as="h1" scale="h1" eyebrow={`${business.industry} · ${business.serviceRegion}`}>
-          Contact Maheshwari Interior Works
-        </EditorialHeading>
+        <Grid className="gap-y-8 border-t border-[var(--surface-border)] pt-10">
+          {/* Direct WhatsApp & Telephone */}
+          <div className="col-span-4 space-y-6 md:col-span-4 lg:col-span-6">
+            <div className="space-y-4">
+              <p className="miw-eyebrow">Direct Consultation Channels</p>
 
-        <p className="miw-measure text-base text-[var(--surface-fg-muted)]">
-          Unavailable contact channels remain hidden automatically until confirmed by the client.
-        </p>
+              <div className="flex flex-wrap gap-3">
+                {primaryWaHref ? (
+                  <a
+                    href={primaryWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
+                  >
+                    WhatsApp Primary ({whatsapp.value}) &rarr;
+                  </a>
+                ) : null}
 
-        {visibleContacts.length > 0 ? (
-          <dl className="divide-y divide-[var(--surface-border)] border-y border-[var(--surface-border)]">
-            {visibleContacts.map((entry) => (
-              <div key={entry.key} className="py-4">
-                <dt className="miw-eyebrow">{entry.label}</dt>
-                <dd className="mt-1 text-base font-medium text-[var(--surface-fg)]">
-                  {entry.href ? (
-                    <a href={entry.href} className="underline underline-offset-4">
-                      {entry.value}
-                    </a>
-                  ) : (
-                    entry.value
-                  )}
-                </dd>
-                <p className="mt-1 text-xs text-[var(--surface-fg-muted)]">{entry.note}</p>
+                {secondaryWaHref ? (
+                  <a
+                    href={secondaryWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
+                  >
+                    WhatsApp Secondary ({secondaryWhatsapp.value}) &rarr;
+                  </a>
+                ) : null}
               </div>
-            ))}
-          </dl>
-        ) : (
-          <p className="text-sm text-[var(--surface-fg-muted)]">
-            No active contact channels have been published yet.
-          </p>
-        )}
+            </div>
 
-        <ActionLink href="/" variant="secondary">
-          Return to Overview
-        </ActionLink>
+            <dl className="divide-y divide-[var(--surface-border)] border-y border-[var(--surface-border)]">
+              {phone.value ? (
+                <div className="py-4">
+                  <dt className="miw-eyebrow">Primary Telephone</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={phone.href ?? `tel:${phone.value.replace(/[^\d+]/g, "")}`}
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                    >
+                      {phone.value}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+
+              {secondaryPhone.value ? (
+                <div className="py-4">
+                  <dt className="miw-eyebrow">Secondary Telephone</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={
+                        secondaryPhone.href ??
+                        `tel:${secondaryPhone.value.replace(/[^\d+]/g, "")}`
+                      }
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                    >
+                      {secondaryPhone.value}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+
+              {email.value ? (
+                <div className="py-4">
+                  <dt className="miw-eyebrow">Studio Email</dt>
+                  <dd className="mt-1">
+                    <a
+                      href={email.href ?? `mailto:${email.value}`}
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                    >
+                      {email.value}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          </div>
+
+          {/* Office Address & Directions */}
+          <div className="col-span-4 space-y-6 md:col-span-4 lg:col-span-5 lg:col-start-8">
+            <div className="space-y-4 border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 md:p-8">
+              <p className="miw-eyebrow">Studio Address</p>
+              <p className="font-serif text-xl text-[var(--surface-fg)]">{business.brandName}</p>
+              {officeAddress.value ? (
+                <p className="text-sm leading-relaxed text-[var(--surface-fg-muted)]">
+                  {officeAddress.value}
+                </p>
+              ) : null}
+
+              {googleMapsUrl.value ? (
+                <div className="pt-2">
+                  <a
+                    href={googleMapsUrl.value}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-8 hover:decoration-[var(--surface-fg)]"
+                  >
+                    Get directions &rarr;
+                  </a>
+                </div>
+              ) : null}
+            </div>
+
+            {activeSocials.length > 0 ? (
+              <div className="space-y-2 border-t border-[var(--surface-border)] pt-4">
+                <p className="miw-eyebrow">Social Channels</p>
+                <div className="flex flex-wrap gap-4">
+                  {activeSocials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center text-sm underline underline-offset-4"
+                    >
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="flex flex-wrap gap-4 pt-2">
+              <ActionLink href="/consultation" variant="primary">
+                Book a free consultation
+              </ActionLink>
+              <ActionLink href="/" variant="secondary">
+                Return Home
+              </ActionLink>
+            </div>
+          </div>
+        </Grid>
       </div>
     </Section>
   );

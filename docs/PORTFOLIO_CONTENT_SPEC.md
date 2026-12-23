@@ -1,6 +1,6 @@
-# Portfolio Content Specification — Maheshwari Interior Works
+# Portfolio Content Specification — Maheshwari Interiors
 
-**Phase:** 3A — Architecture & Migration Readiness
+**Phase:** 3A — Authentic Business Content Migration & Portfolio Readiness
 **Updated:** 2026-12-23
 **Contract Root:** `src/content/types.ts`, `src/content/repositories/contracts.ts`, `src/content/repositories/local.ts`
 

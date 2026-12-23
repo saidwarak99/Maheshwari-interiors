@@ -44,11 +44,19 @@ const publicEnv = getPublicEnv();
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
   title: {
-    default: "Maheshwari Interior Works",
-    template: "%s | Maheshwari Interior Works",
+    default: "Maheshwari Interiors",
+    template: "%s | Maheshwari Interiors",
   },
   description:
-    "Maheshwari Interior Works — Spaces designed around life. Minimal when still. Cinematic when moving.",
+    "Maheshwari Interiors (formerly known as OM Creative Works) — Hyderabad architectural interior design & execution. Spaces designed around life.",
+  openGraph: {
+    title: "Maheshwari Interiors",
+    description:
+      "Hyderabad-based residential, commercial, and office interior design & execution practice. Spaces designed around life.",
+    siteName: "Maheshwari Interiors",
+    type: "website",
+    locale: "en_IN",
+  },
   robots: {
     index: publicEnv.indexable,
     follow: publicEnv.indexable,
@@ -61,9 +69,42 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     contentRepo.business.getNavigation(),
   ]);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "InteriorDesignService",
+    name: business.brandName,
+    alternateName: business.formerBrandName,
+    description: business.missionStatement,
+    areaServed: business.locationScope,
+    ...(business.verifiedContacts.email.value
+      ? { email: business.verifiedContacts.email.value }
+      : {}),
+    telephone: [
+      business.verifiedContacts.phone.value,
+      business.verifiedContacts.secondaryPhone.value,
+    ].filter(Boolean),
+    ...(business.verifiedContacts.officeAddress.value
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "LIG-153, Street No. 20, HUDA Colony, Hyderguda, Attapur, Rajendranagar",
+            addressLocality: "Hyderabad",
+            addressRegion: "Telangana",
+            postalCode: "500048",
+            addressCountry: "IN",
+          },
+        }
+      : {}),
+  };
+
   return (
     <html lang="en" className={`${manrope.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

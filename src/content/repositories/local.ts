@@ -11,6 +11,7 @@ import { ROOMS_CHAPTER_CONTENT } from "../data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
 import { STUDIO_CHAPTER_CONTENT } from "../data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
+import { CLIENT_TESTIMONIALS_ARCHIVE } from "../data/testimonials";
 import { YOUR_SPACE_CHAPTER_CONTENT } from "../data/yourSpace";
 import type { HomepageChapterId, Project, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
@@ -225,6 +226,15 @@ export const localContentRepositories: ContentRepositories = {
   yourSpace: {
     async getYourSpaceChapter() {
       return YOUR_SPACE_CHAPTER_CONTENT;
+    },
+  },
+
+  testimonials: {
+    async listPublishedTestimonials() {
+      return CLIENT_TESTIMONIALS_ARCHIVE.filter((t) => Boolean(t.published) && Boolean(t.clientConfirmed));
+    },
+    async listPendingPreviewTestimonials() {
+      return CLIENT_TESTIMONIALS_ARCHIVE;
     },
   },
 };

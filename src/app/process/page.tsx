@@ -3,6 +3,8 @@ import { ActionLink, EditorialHeading, Section } from "@design-system/index";
 
 export const metadata = {
   title: "Process",
+  description:
+    "The four-stage design and execution workflow of Maheshwari Interiors: Connect, Design & Quote, Execute, and Handover.",
 };
 
 export default async function ProcessPage() {
@@ -11,26 +13,33 @@ export default async function ProcessPage() {
   return (
     <Section surface="ivory" spacing="spacious">
       <div className="max-w-3xl space-y-8">
-        <div className="inline-flex items-center gap-3 border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em]">
-          <span>Phase 6</span>
-          <span aria-hidden="true">/</span>
-          <code>/process</code>
-        </div>
-        <EditorialHeading as="h1" scale="h1" eyebrow="Provisional Workflow">
+        <EditorialHeading as="h1" scale="h1" eyebrow={`${business.brandName} · Workflow`}>
           Design &amp; Execution Process
         </EditorialHeading>
+        <p className="miw-measure text-sm leading-relaxed text-[var(--surface-fg-muted)]">
+          From the initial complimentary consultation through quality handover, every engagement
+          follows four structured stages. Specific payment milestones and warranty terms are agreed
+          transparently in writing per commission.
+        </p>
         <ol className="divide-y divide-[var(--surface-border)] border-y border-[var(--surface-border)]">
           {business.processStages.map((stage) => (
             <li key={stage.id} className="space-y-1.5 py-5">
               <p className="miw-eyebrow">Stage {stage.stepNumber}</p>
               <h2 className="font-serif text-2xl">{stage.title}</h2>
-              <p className="text-sm text-[var(--surface-fg-muted)]">{stage.summary}</p>
+              <p className="text-sm leading-relaxed text-[var(--surface-fg-muted)]">
+                {stage.summary}
+              </p>
             </li>
           ))}
         </ol>
-        <ActionLink href="/" variant="secondary">
-          Return to Phase 1 Overview
-        </ActionLink>
+        <div className="flex flex-wrap gap-4">
+          <ActionLink href="/consultation" variant="primary">
+            Book a free consultation
+          </ActionLink>
+          <ActionLink href="/" variant="secondary">
+            Return Home
+          </ActionLink>
+        </div>
       </div>
     </Section>
   );

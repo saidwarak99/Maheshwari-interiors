@@ -4,7 +4,7 @@ export const MEDIA_ASSETS: MediaAsset[] = [
   {
     id: "media-brand-logo-dark",
     src: "/brand/miw-logo-dark.png",
-    alt: "Maheshwari Interior Works architectural M monogram and wordmark (dark)",
+    alt: "Maheshwari Interiors architectural M monogram and wordmark (dark)",
     width: 1221,
     height: 631,
     focalPoint: "50% 50%",
@@ -17,7 +17,7 @@ export const MEDIA_ASSETS: MediaAsset[] = [
   {
     id: "media-brand-logo-light",
     src: "/brand/miw-logo-light.png",
-    alt: "Maheshwari Interior Works architectural M monogram and wordmark (light)",
+    alt: "Maheshwari Interiors architectural M monogram and wordmark (light)",
     width: 1221,
     height: 631,
     focalPoint: "50% 50%",

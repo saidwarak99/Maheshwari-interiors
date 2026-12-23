@@ -19,8 +19,9 @@ export interface StudioSectionProps {
 
 /**
  * Chapter 07 — The Studio ("Thoughtfully imagined. Carefully crafted.").
- * Architectural practice introduction and four-stage proposed process index
- * on Charcoal (#35332F), leading naturally into the closing Your Space chapter.
+ * Presents the Maheshwari Interiors Hyderabad practice introduction,
+ * restrained 4-column desktop / 2x2 mobile statistics strip, conceptual studio
+ * worktable study, and the four-stage Connect -> Design & Quote -> Execute -> Handover workflow.
  */
 export function StudioSection({ content, asset }: StudioSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -29,6 +30,7 @@ export function StudioSection({ content, asset }: StudioSectionProps) {
   const supportRef = useRef<HTMLDivElement>(null);
   const imageFrameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const statsContainerRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -72,6 +74,29 @@ export function StudioSection({ content, asset }: StudioSectionProps) {
               scrollTrigger: {
                 trigger: supportRef.current,
                 start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        }
+
+        const statItems = Array.from(
+          sectionRef.current?.querySelectorAll<HTMLElement>("[data-studio-stat]") ?? []
+        );
+        if (statItems.length > 0 && statsContainerRef.current) {
+          gsap.fromTo(
+            statItems,
+            { y: 14, opacity: 0.2 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.72,
+              stagger: 0.08,
+              ease: MOTION_EASING.editorialOut,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: statsContainerRef.current,
+                start: "top 90%",
                 once: true,
               },
             }
@@ -165,11 +190,14 @@ export function StudioSection({ content, asset }: StudioSectionProps) {
           line1Ref.current,
           line2Ref.current,
           supportRef.current,
+          statsContainerRef.current,
           imageFrameRef.current,
           imageRef.current,
           ctaRef.current,
           ...Array.from(
-            sectionRef.current?.querySelectorAll<HTMLElement>("[data-studio-process-row]") ?? []
+            sectionRef.current?.querySelectorAll<HTMLElement>(
+              "[data-studio-stat], [data-studio-process-row]"
+            ) ?? []
           ),
         ].filter(Boolean);
         gsap.set(targets, { clearProps: "all", opacity: 1 });
@@ -223,7 +251,43 @@ export function StudioSection({ content, asset }: StudioSectionProps) {
             <p className="miw-measure text-[15px] leading-[1.72] text-[#DDD8CF]">
               {content.supportingCopy}
             </p>
+            <p className="text-xs tracking-[0.08em] text-[#C7C0B3]">
+              {content.formerBrandNote}
+            </p>
           </div>
+        </div>
+
+        {/* Architectural Statistics Strip: 4-col horizontally aligned Desktop, 2x2 Mobile */}
+        <div
+          ref={statsContainerRef}
+          aria-label={content.statsTitle}
+          className="space-y-3 border-y border-[#F5F3EE]/16 py-6 md:py-8"
+        >
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-[#F5F3EE]/16">
+            {content.stats.map((stat, idx) => (
+              <div
+                key={stat.id}
+                data-studio-stat={stat.id}
+                className={
+                  idx === 0
+                    ? "lg:pr-8"
+                    : idx === content.stats.length - 1
+                      ? "lg:pl-8"
+                      : "lg:px-8"
+                }
+              >
+                <dt className="font-sans text-xs uppercase tracking-[0.12em] text-[#DDD8CF]">
+                  {stat.label}
+                </dt>
+                <dd className="mt-1.5 font-serif text-[clamp(2.2rem,3.6vw,3.3rem)] font-normal leading-none tracking-[-0.02em] text-[#F5F3EE] tabular-nums">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-[11px] tracking-[0.05em] text-[#C7C0B3]">
+            {content.statsDisclosure}
+          </p>
         </div>
 
         {/* Studio Image & Four-Stage Process Architectural Index */}

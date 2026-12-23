@@ -39,6 +39,7 @@ export interface MediaAsset {
 
 export interface ContactEndpoint {
   value: string | null;
+  href?: string | null;
   status: VerificationStatus;
   note: string;
 }
@@ -69,6 +70,28 @@ export interface ProcessStage {
   stepNumber: string;
   title: string;
   summary: string;
+  status: VerificationStatus;
+}
+
+export interface BusinessStatItem {
+  id: string;
+  value: string;
+  label: string;
+  provenance: "legacy-website-supplied";
+  clientConfirmed: boolean;
+  status: VerificationStatus;
+}
+
+export interface ClientTestimonial {
+  id: string;
+  name: string;
+  legacyDesignation: string;
+  originalQuote: string;
+  sourceBrand: "OM Creative Works";
+  provenance: "legacy-website-supplied";
+  publicationStatus: "pending-permission";
+  clientConfirmed: false;
+  published: false;
   status: VerificationStatus;
 }
 
@@ -105,6 +128,7 @@ export interface PhilosophyChapterContent {
 
 export interface BusinessInfo {
   brandName: string;
+  formerBrandName: string;
   legalName: string | null;
   industry: string;
   serviceRegion: string;
@@ -115,6 +139,7 @@ export interface BusinessInfo {
   heroHeadline: string;
   supportingHeadline: string;
   brandIntroduction: string[];
+  missionStatement: string;
   philosophyChapter: PhilosophyChapterContent;
   provisionalTaglines: {
     hero: string;
@@ -124,18 +149,22 @@ export interface BusinessInfo {
   };
   verifiedContacts: {
     phone: ContactEndpoint;
+    secondaryPhone: ContactEndpoint;
     whatsapp: ContactEndpoint;
+    secondaryWhatsapp: ContactEndpoint;
     email: ContactEndpoint;
     officeAddress: ContactEndpoint;
     googleMapsUrl: ContactEndpoint;
   };
   socialUrls: SocialUrlsConfig;
   socials: SocialLink[];
+  businessStats: BusinessStatItem[];
   differentiators: DifferentiatorItem[];
   processStages: ProcessStage[];
   unpublishedDraftMeta: {
     legacyStats: UnpublishedLegacyStat[];
     legacyTestimonials: UnpublishedLegacyTestimonial[];
+    pendingCommercialTermsNote: string;
   };
 }
 
@@ -144,12 +173,20 @@ export type ShowroomCollectionGroup =
   | "furniture-elements"
   | "details-finishes";
 
+export type CatalogueTaxonomyType =
+  | "room-type"
+  | "architectural-element"
+  | "lighting"
+  | "furniture-storage";
+
 export interface RoomCategory {
   id: string;
   slug: string;
   name: string;
+  legacyName?: string;
   collectionGroup: ShowroomCollectionGroup;
   collectionTitle: string;
+  taxonomyType: CatalogueTaxonomyType;
   summary: string;
   status: VerificationStatus;
 }
@@ -290,8 +327,21 @@ export interface ServiceItem {
   slug: string;
   title: string;
   summary: string;
+  shortDescription: string;
+  detailedDescription: string;
   scopeItems: string[];
+  subcategories: string[];
+  mediaId: string;
+  relatedServiceSlugs: string[];
+  consultationCtaLabel: string;
+  consultationCtaHref: string;
   deliverablesNote: string;
+  seo: {
+    title: string;
+    description: string;
+  };
+  provenance: "legacy-website-supplied" | "client-approved";
+  published: boolean;
   status: VerificationStatus;
 }
 
@@ -468,9 +518,13 @@ export interface StudioChapterContent {
   headingLine1: string;
   headingLine2: string;
   supportingCopy: string;
+  formerBrandNote: string;
   imageCaption: string;
   homepageAssetId: string;
   mediaId: string;
+  statsTitle: string;
+  statsDisclosure: string;
+  stats: BusinessStatItem[];
   processTitle: string;
   processDisclosure: string;
   processStages: StudioProcessStage[];

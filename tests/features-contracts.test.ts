@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { parseSavedDesignIds, SAVED_DESIGNS_STORAGE_KEY } from "@features/catalogue";
 import {
   buildConsultationMessage,
+  buildQuickWhatsAppUrl,
   buildWhatsAppHandoffUrl,
+  DEFAULT_CONSULTATION_MESSAGE,
   validateConsultationDraft,
 } from "@features/consultation";
 
@@ -35,8 +37,12 @@ describe("Feature Module Contracts", () => {
     expect(validateConsultationDraft(validDraft).valid).toBe(true);
     expect(buildWhatsAppHandoffUrl(null, validDraft)).toBeNull();
 
-    const url = buildWhatsAppHandoffUrl("+91 99999 88888", validDraft);
-    expect(url).toContain("https://wa.me/919999988888?text=");
+    const url = buildWhatsAppHandoffUrl("+91 7036014390", validDraft);
+    expect(url).toContain("https://wa.me/917036014390?text=");
+    expect(buildConsultationMessage(validDraft)).toContain(DEFAULT_CONSULTATION_MESSAGE);
     expect(buildConsultationMessage(validDraft)).toContain("Shortlisted Concepts:");
+    expect(buildQuickWhatsAppUrl("+91 7036014390")).toBe(
+      `https://wa.me/917036014390?text=${encodeURIComponent(DEFAULT_CONSULTATION_MESSAGE)}`
+    );
   });
 });

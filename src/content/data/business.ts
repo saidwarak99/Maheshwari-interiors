@@ -1,39 +1,78 @@
-import type { BusinessInfo } from "../types";
+import type { BusinessInfo, BusinessStatItem } from "../types";
+
+export const LEGACY_BUSINESS_STATS: BusinessStatItem[] = [
+  {
+    id: "stat-experience",
+    value: "13+",
+    label: "Years of experience",
+    provenance: "legacy-website-supplied",
+    clientConfirmed: false,
+    status: "provisional-pending-client",
+  },
+  {
+    id: "stat-projects",
+    value: "80+",
+    label: "Completed projects",
+    provenance: "legacy-website-supplied",
+    clientConfirmed: false,
+    status: "provisional-pending-client",
+  },
+  {
+    id: "stat-customers",
+    value: "200+",
+    label: "Happy customers",
+    provenance: "legacy-website-supplied",
+    clientConfirmed: false,
+    status: "provisional-pending-client",
+  },
+  {
+    id: "stat-experts",
+    value: "10+",
+    label: "Design experts",
+    provenance: "legacy-website-supplied",
+    clientConfirmed: false,
+    status: "provisional-pending-client",
+  },
+];
 
 /**
- * Centralized Maheshwari Interior Works business configuration.
- * Unavailable/unverified fields are explicitly set to null so UI components
- * hide them automatically without fabricated links or placeholder addresses.
+ * Centralized Maheshwari Interiors business configuration.
+ * Direct client-supplied contact details live here; missing social links remain null
+ * so UI surfaces hide them cleanly without dummy URLs.
  */
 export const BUSINESS_INFO: BusinessInfo = {
-  brandName: "Maheshwari Interior Works",
+  brandName: "Maheshwari Interiors",
+  formerBrandName: "OM Creative Works",
   legalName: null,
   industry: "Interior Design & Execution",
   serviceRegion: "Hyderabad",
-  locationScope: "Hyderabad, India",
+  locationScope: "Hyderabad, Telangana, India",
   founderName: null,
   philosophy: "Minimal when still. Cinematic when moving.",
   primaryTagline: "Spaces designed around life.",
   heroHeadline: "Beyond spaces.\nInto living.",
   supportingHeadline: "Thoughtfully imagined interiors. Beautifully crafted experiences.",
   brandIntroduction: [
-    "At Maheshwari Interior Works, we believe a space is more than its walls. It is an expression of who you are, how you live and what inspires you.",
-    "From intimate residential spaces to purposeful commercial environments, we bring together thoughtful design, refined materials and meticulous execution to create interiors that feel uniquely yours.",
+    "Maheshwari Interiors, formerly known as OM Creative Works, is a Hyderabad-based interior design and execution practice dedicated to creating spaces that reflect the people who inhabit them.",
+    "We bring together thoughtful spatial planning, considered materials, modern techniques and personal expression to create interiors that balance beauty with everyday functionality.",
+    "From residential spaces to commercial environments and workplaces, our approach begins with understanding your vision and translating it into a space that feels distinctly yours.",
   ],
+  missionStatement:
+    "To bring our clients' visions to life through personalised design, considered craftsmanship and functional interiors that enrich everyday experiences.",
   philosophyChapter: {
     chapterLabel: "02 / THE PHILOSOPHY",
     headingLine1: "Spaces designed",
     headingLine2: "around life.",
     supportingStatement: "Every space begins with a story.",
     bodyParagraphs: [
-      "At Maheshwari Interior Works, we believe interiors should reflect the people who inhabit them. From the way light enters a room to the materials you touch every day, each detail contributes to how a space feels and functions.",
-      "Our approach brings together thoughtful design, personal expression and careful execution to create environments that feel distinctly yours.",
+      "Maheshwari Interiors, formerly known as OM Creative Works, is a Hyderabad-based interior design and execution practice dedicated to creating spaces that reflect the people who inhabit them.",
+      "We bring together thoughtful spatial planning, considered materials, modern techniques and personal expression to create functional environments tailored to your vision.",
     ],
     editorialPhrase: ["Thoughtfully imagined.", "Carefully crafted."],
     ctaLabel: "Discover our approach",
     ctaHref: "/studio",
     imageCaption:
-      "Conceptual architectural study — dining threshold & natural travertine. Temporary visual reference.",
+      "Conceptual architectural study — dining threshold & natural travertine. Illustrative visual reference.",
   },
   provisionalTaglines: {
     hero: "Beyond spaces. Into living.",
@@ -43,29 +82,46 @@ export const BUSINESS_INFO: BusinessInfo = {
   },
   verifiedContacts: {
     phone: {
+      value: "+91 7036014390",
+      href: "tel:+917036014390",
+      status: "verified",
+      note: "Primary studio telephone line supplied by Maheshwari Interiors.",
+    },
+    secondaryPhone: {
       value: "+91 9640155125",
-      status: "provisional-pending-client",
-      note: "Provisional legacy contact pending final client verification.",
+      href: "tel:+919640155125",
+      status: "verified",
+      note: "Secondary studio telephone line supplied by Maheshwari Interiors.",
     },
     whatsapp: {
-      value: null,
-      status: "provisional-pending-client",
-      note: "Explicitly null until client confirms WhatsApp Business destination.",
+      value: "+91 7036014390",
+      href: "https://wa.me/917036014390",
+      status: "verified",
+      note: "Primary WhatsApp enquiry number for free consultations.",
+    },
+    secondaryWhatsapp: {
+      value: "+91 9640155125",
+      href: "https://wa.me/919640155125",
+      status: "verified",
+      note: "Secondary WhatsApp contact number.",
     },
     email: {
-      value: null,
-      status: "provisional-pending-client",
-      note: "Explicitly null; legacy email removed from runtime content.",
+      value: "21sminteriors@gmail.com",
+      href: "mailto:21sminteriors@gmail.com",
+      status: "verified",
+      note: "Official Maheshwari Interiors consultation email.",
     },
     officeAddress: {
-      value: null,
-      status: "provisional-pending-client",
-      note: "Explicitly null; legacy office address removed from runtime content.",
+      value:
+        "LIG-153, Street No. 20, HUDA Colony, Hyderguda, Attapur, Rajendranagar, Hyderabad, Telangana – 500048.",
+      status: "verified",
+      note: "Studio location in Hyderguda / Attapur, Hyderabad.",
     },
     googleMapsUrl: {
-      value: null,
-      status: "provisional-pending-client",
-      note: "Explicitly null pending verified studio location.",
+      value:
+        "https://www.google.com/maps/search/?api=1&query=LIG-153%2C%20Street%20No.%2020%2C%20HUDA%20Colony%2C%20Hyderguda%2C%20Attapur%2C%20Rajendranagar%2C%20Hyderabad%2C%20Telangana%20500048",
+      status: "verified",
+      note: "Address-based directions link (no unverified geo coordinates stored).",
     },
   },
   socialUrls: {
@@ -75,82 +131,134 @@ export const BUSINESS_INFO: BusinessInfo = {
     youtubeUrl: null,
   },
   socials: [],
+  businessStats: LEGACY_BUSINESS_STATS,
   differentiators: [
     {
       id: "diff-experience",
-      title: "Experience",
-      summary: "Grounded architectural judgment shaped across residential and commercial commissions.",
+      title: "Experienced practice",
+      summary:
+        "Over 13 years of experience, as reported by the legacy website, with an emphasis on considered interior design and execution.",
       status: "provisional-pending-client",
     },
     {
       id: "diff-personalization",
-      title: "Personalization",
-      summary: "Layouts, joinery, and finishes tailored around how occupants actually live and work.",
+      title: "Personalised design",
+      summary:
+        "Distinctive interiors shaped around individual preferences, lifestyles and requirements.",
       status: "provisional-pending-client",
     },
     {
-      id: "diff-value",
-      title: "Value",
-      summary: "Material honesty and disciplined specification focused on lasting durability.",
+      id: "diff-budget",
+      title: "Budget-conscious planning",
+      summary:
+        "Design and material decisions considered in relation to the client's agreed budget.",
       status: "provisional-pending-client",
     },
     {
       id: "diff-execution",
-      title: "Execution",
-      summary: "Coordinated detailing and supervised site craftsmanship from drawing to installation.",
+      title: "Coordinated execution",
+      summary: "A structured approach to planning and coordinating project delivery.",
       status: "provisional-pending-client",
     },
     {
       id: "diff-transparency",
-      title: "Transparency",
-      summary: "Clear scope definition, material clarity, and milestone visibility throughout the project.",
+      title: "Material transparency",
+      summary: "Clear communication about material choices, finishes and sourcing.",
       status: "provisional-pending-client",
     },
     {
-      id: "diff-aftercare",
-      title: "Aftercare",
-      summary: "Continued post-handover support for fittings, finishes, and lived-in care.",
+      id: "diff-support",
+      title: "Continued support",
+      summary:
+        "Guidance throughout the design and execution journey, with post-installation support according to agreed project terms.",
       status: "provisional-pending-client",
     },
   ],
   processStages: [
     {
-      id: "stage-discover",
+      id: "stage-connect",
       stepNumber: "01",
-      title: "Discover",
-      summary: "Understanding lifestyle rhythms, site conditions, spatial priorities, and budget scope.",
+      title: "Connect",
+      summary:
+        "Free consultation through phone, WhatsApp or email to understand your space, preferences, requirements and concerns through personal discussion.",
       status: "provisional-pending-client",
     },
     {
-      id: "stage-design",
+      id: "stage-design-quote",
       stepNumber: "02",
-      title: "Design",
-      summary: "Developing spatial layouts, daylight flow, material palettes, and technical elevations.",
+      title: "Design & Quote",
+      summary:
+        "Explore design directions, colour palettes and materials, followed by a detailed quotation before proceeding with agreed payment terms.",
       status: "provisional-pending-client",
     },
     {
-      id: "stage-craft",
+      id: "stage-execute",
       stepNumber: "03",
-      title: "Craft",
-      summary: "Fabricating custom joinery, stone detailing, lighting integration, and site finishes.",
+      title: "Execute",
+      summary:
+        "Coordinate installation and execution of the agreed interior design, maintaining clear communication throughout the project.",
       status: "provisional-pending-client",
     },
     {
-      id: "stage-deliver",
+      id: "stage-handover",
       stepNumber: "04",
-      title: "Deliver",
-      summary: "Final quality inspection, thoughtful handover, and ongoing aftercare support.",
+      title: "Handover",
+      summary:
+        "Complete quality checks, hand over the finished space and provide post-installation support according to agreed terms.",
       status: "provisional-pending-client",
     },
   ],
   unpublishedDraftMeta: {
-    legacyStats: [],
-    legacyTestimonials: [],
+    legacyStats: LEGACY_BUSINESS_STATS.map((s) => ({
+      id: s.id,
+      label: s.label,
+      value: s.value,
+      verified: false as const,
+      published: false as const,
+      note: "Supplied from legacy OM Creative Works copy; pending written final confirmation.",
+    })),
+    legacyTestimonials: [
+      {
+        id: "test-lingamurthy",
+        quote: null,
+        author: "Mr. Lingamurthy",
+        legacyBrandMentioned: true,
+        verified: false,
+        published: false,
+        note: "Stored in testimonials repository strictly pending permission and attribution sign-off.",
+      },
+      {
+        id: "test-vinod-kumar",
+        quote: null,
+        author: "Mr. Vinod Kumar",
+        legacyBrandMentioned: true,
+        verified: false,
+        published: false,
+        note: "Stored in testimonials repository strictly pending permission and attribution sign-off.",
+      },
+      {
+        id: "test-vishnu-vardhan",
+        quote: null,
+        author: "Mr. Vishnu Vardhan",
+        legacyBrandMentioned: true,
+        verified: false,
+        published: false,
+        note: "Stored in testimonials repository strictly pending permission and attribution sign-off.",
+      },
+    ],
+    pendingCommercialTermsNote:
+      "Legacy website mentions 50% advance payment, periodic service visits, and comprehensive warranty; recorded internally only until written commercial terms are approved.",
   },
 };
 
 export interface VisibleContactEntry {
-  key: "phone" | "whatsapp" | "email" | "officeAddress" | "googleMapsUrl";
+  key:
+    | "phone"
+    | "secondaryPhone"
+    | "whatsapp"
+    | "secondaryWhatsapp"
+    | "email"
+    | "officeAddress";
   label: string;
   value: string;
   href: string | null;
@@ -158,28 +266,48 @@ export interface VisibleContactEntry {
 }
 
 /**
- * Returns only non-null contact methods so unavailable endpoints stay hidden.
+ * Returns non-null contact methods in clean order without provisional labels
+ * on user-confirmed client numbers, email, and address.
  */
 export function getVisibleContacts(info: BusinessInfo): VisibleContactEntry[] {
   const entries: VisibleContactEntry[] = [];
+
   if (info.verifiedContacts.phone.value) {
-    const cleanTel = info.verifiedContacts.phone.value.replace(/[^\d+]/g, "");
     entries.push({
       key: "phone",
-      label: "Phone (Provisional)",
+      label: "Primary Phone",
       value: info.verifiedContacts.phone.value,
-      href: `tel:${cleanTel}`,
+      href: info.verifiedContacts.phone.href ?? `tel:${info.verifiedContacts.phone.value.replace(/[^\d+]/g, "")}`,
       note: info.verifiedContacts.phone.note,
     });
   }
+  if (info.verifiedContacts.secondaryPhone.value) {
+    entries.push({
+      key: "secondaryPhone",
+      label: "Secondary Phone",
+      value: info.verifiedContacts.secondaryPhone.value,
+      href:
+        info.verifiedContacts.secondaryPhone.href ??
+        `tel:${info.verifiedContacts.secondaryPhone.value.replace(/[^\d+]/g, "")}`,
+      note: info.verifiedContacts.secondaryPhone.note,
+    });
+  }
   if (info.verifiedContacts.whatsapp.value) {
-    const digits = info.verifiedContacts.whatsapp.value.replace(/[^\d]/g, "");
     entries.push({
       key: "whatsapp",
-      label: "WhatsApp",
+      label: "Primary WhatsApp",
       value: info.verifiedContacts.whatsapp.value,
-      href: digits ? `https://wa.me/${digits}` : null,
+      href: info.verifiedContacts.whatsapp.href ?? "https://wa.me/917036014390",
       note: info.verifiedContacts.whatsapp.note,
+    });
+  }
+  if (info.verifiedContacts.secondaryWhatsapp.value) {
+    entries.push({
+      key: "secondaryWhatsapp",
+      label: "Secondary WhatsApp",
+      value: info.verifiedContacts.secondaryWhatsapp.value,
+      href: info.verifiedContacts.secondaryWhatsapp.href ?? "https://wa.me/919640155125",
+      note: info.verifiedContacts.secondaryWhatsapp.note,
     });
   }
   if (info.verifiedContacts.email.value) {
@@ -187,7 +315,7 @@ export function getVisibleContacts(info: BusinessInfo): VisibleContactEntry[] {
       key: "email",
       label: "Email",
       value: info.verifiedContacts.email.value,
-      href: `mailto:${info.verifiedContacts.email.value}`,
+      href: info.verifiedContacts.email.href ?? `mailto:${info.verifiedContacts.email.value}`,
       note: info.verifiedContacts.email.note,
     });
   }
@@ -196,7 +324,7 @@ export function getVisibleContacts(info: BusinessInfo): VisibleContactEntry[] {
       key: "officeAddress",
       label: "Studio Address",
       value: info.verifiedContacts.officeAddress.value,
-      href: info.verifiedContacts.googleMapsUrl.value,
+      href: info.verifiedContacts.googleMapsUrl.value ?? null,
       note: info.verifiedContacts.officeAddress.note,
     });
   }

@@ -192,7 +192,7 @@ export function PhilosophySection({ content, asset }: PhilosophySectionProps) {
         <div className="flex items-center justify-between gap-4 border-t border-[#CFC8BC] pt-4 md:pt-5">
           <p className="miw-eyebrow text-[#57554E]">{content.chapterLabel}</p>
           <span className="hidden text-xs tracking-[0.12em] text-[#57554E] sm:inline">
-            Maheshwari Interior Works
+            Maheshwari Interiors
           </span>
         </div>
 

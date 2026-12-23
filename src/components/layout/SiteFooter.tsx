@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { getVisibleContacts } from "@content/data/business";
 import type { BusinessInfo, NavigationConfig } from "@content/types";
 import { BrandMark } from "@components/brand/BrandMark";
 
@@ -9,7 +8,7 @@ export interface SiteFooterProps {
 }
 
 export function SiteFooter({ business, navigation }: SiteFooterProps) {
-  const visibleContacts = getVisibleContacts(business);
+  const { phone, secondaryPhone, email, officeAddress, googleMapsUrl } = business.verifiedContacts;
 
   return (
     <footer
@@ -26,29 +25,69 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
             </p>
             <div className="border-l border-[var(--miw-border-dark)] pl-4 text-xs leading-relaxed text-[var(--miw-taupe)]">
               <p className="font-medium uppercase tracking-[0.12em] text-[var(--miw-ivory)]">
+                {business.brandName} · Formerly known as {business.formerBrandName}
+              </p>
+              <p className="mt-0.5 text-[var(--miw-mineral)]">
                 {business.industry} · {business.serviceRegion}
               </p>
-              {visibleContacts.length > 0 ? (
-                <ul className="mt-2 space-y-1">
-                  {visibleContacts.map((item) => (
-                    <li key={item.key}>
-                      <span className="text-[var(--miw-mineral)]">{item.label}: </span>
-                      {item.href ? (
+
+              <ul className="mt-2.5 space-y-0.5">
+                {phone.value ? (
+                  <li>
+                    <span className="text-[var(--miw-mineral)]">Phone: </span>
+                    <a
+                      href={phone.href ?? `tel:${phone.value.replace(/[^\d+]/g, "")}`}
+                      className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
+                    >
+                      {phone.value}
+                    </a>
+                    {secondaryPhone.value ? (
+                      <>
+                        <span className="mx-2 text-[var(--miw-taupe)]">/</span>
                         <a
-                          href={item.href}
+                          href={
+                            secondaryPhone.href ??
+                            `tel:${secondaryPhone.value.replace(/[^\d+]/g, "")}`
+                          }
                           className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
                         >
-                          {item.value}
+                          {secondaryPhone.value}
                         </a>
-                      ) : (
-                        <span className="text-[var(--miw-ivory)]">{item.value}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-1">Direct contact endpoints pending client verification.</p>
-              )}
+                      </>
+                    ) : null}
+                  </li>
+                ) : null}
+
+                {email.value ? (
+                  <li>
+                    <span className="text-[var(--miw-mineral)]">Email: </span>
+                    <a
+                      href={email.href ?? `mailto:${email.value}`}
+                      className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
+                    >
+                      {email.value}
+                    </a>
+                  </li>
+                ) : null}
+
+                {officeAddress.value ? (
+                  <li className="pt-1 leading-relaxed text-[var(--miw-mineral)]">
+                    <span>{officeAddress.value}</span>
+                    {googleMapsUrl.value ? (
+                      <span className="ml-2">
+                        <a
+                          href={googleMapsUrl.value}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block whitespace-nowrap text-[var(--miw-ivory)] underline underline-offset-4"
+                        >
+                          Directions &rarr;
+                        </a>
+                      </span>
+                    ) : null}
+                  </li>
+                ) : null}
+              </ul>
             </div>
           </div>
 
@@ -75,10 +114,10 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--surface-border)] pt-5 text-xs text-[var(--miw-taupe)] sm:flex-row sm:items-center sm:justify-between md:mt-14 md:pt-6">
           <p>
-            {business.brandName} · {business.serviceRegion}
+            {business.brandName} · Formerly {business.formerBrandName}
           </p>
           <p>
-            {business.industry} across {business.serviceRegion}.
+            {business.industry} across {business.locationScope}.
           </p>
         </div>
       </div>

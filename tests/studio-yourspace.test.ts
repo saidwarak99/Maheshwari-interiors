@@ -46,11 +46,18 @@ describe("Phase 2G Details Copy Refinement & Chapters 07–08 Studio & Your Spac
     expect(studio.headingLine1).toBe("Thoughtfully imagined.");
     expect(studio.headingLine2).toBe("Carefully crafted.");
     expect(studio.processStages.map((s) => `${s.stepNumber}:${s.title}`)).toEqual([
-      "01:Discover",
-      "02:Design",
-      "03:Refine",
-      "04:Transform",
+      "01:Connect",
+      "02:Design & Quote",
+      "03:Execute",
+      "04:Handover",
     ]);
+    expect(studio.stats.map((s) => `${s.value}:${s.label}`)).toEqual([
+      "13+:Years of experience",
+      "80+:Completed projects",
+      "200+:Happy customers",
+      "10+:Design experts",
+    ]);
+    expect(studio.formerBrandNote).toContain("OM Creative Works");
     expect(studio.primaryCtaHref).toBe("/studio");
     expect(studio.secondaryCtaHref).toBe("/services");
     expect(studio.classification).toBe("conceptual-studio-study");

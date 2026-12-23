@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BrandMark } from "@components/brand/BrandMark";
+import { contentRepo } from "@content/repositories";
 import {
   ActionLink,
   Button,
@@ -11,16 +12,18 @@ import {
   SPACING_SCALE,
   Section,
 } from "@design-system/index";
+import { EditorialTestimonialsPreview } from "@features/testimonials/EditorialTestimonialsPreview";
 import { contrastRatio } from "@lib/contrast";
 
 export const metadata: Metadata = {
   title: "Design System Preview (Development)",
   description:
-    "Temporary Phase 1 visual verification page for colour tokens, typography, spacing, logo variants, and layout primitives.",
+    "Temporary Phase 1 visual verification page for colour tokens, typography, spacing, logo variants, testimonial preview, and layout primitives.",
   robots: { index: false, follow: false },
 };
 
-export default function DesignSystemPreviewPage() {
+export default async function DesignSystemPreviewPage() {
+  const pendingTestimonials = await contentRepo.testimonials.listPendingPreviewTestimonials();
   const paletteEntries = Object.values(PALETTE);
   const contrastPairs = Object.values(SEMANTIC_TEXT_ACCESSIBILITY).map((pair) => ({
     ...pair,
@@ -34,8 +37,8 @@ export default function DesignSystemPreviewPage() {
           <div className="inline-flex border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em]">
             Development Verification Only · /design-system
           </div>
-          <EditorialHeading as="h1" scale="h1" eyebrow="Phase 1 Visual Verification">
-            Maheshwari Interior Works{" "}
+          <EditorialHeading as="h1" scale="h1" eyebrow="Phase 3A Visual Verification">
+            Maheshwari Interiors{" "}
             <span className="italic">Design System</span>
           </EditorialHeading>
           <p className="miw-measure text-base text-[var(--surface-fg-muted)]">
@@ -137,9 +140,9 @@ export default function DesignSystemPreviewPage() {
               <p className="mt-3 text-xs text-[var(--miw-mineral)]">Monogram Light on Charcoal</p>
             </div>
             <div className="flex flex-col items-center justify-center border border-[var(--surface-border)] bg-[var(--miw-mineral)] p-6 text-center">
-              <BrandMark variant="original" tone="dark" className="max-w-[200px]" />
+              <BrandMark variant="monogram" tone="dark" className="h-24 w-24" />
               <p className="mt-3 text-xs text-[var(--miw-muted-mineral)]">
-                Original Transparent PNG on Mineral
+                Monogram Dark on Mineral
               </p>
             </div>
           </div>
@@ -238,6 +241,21 @@ export default function DesignSystemPreviewPage() {
               />
             </div>
           </Grid>
+        </div>
+      </Section>
+
+      {/* 5. Editorial Testimonial Component Preview (Legacy Unapproved Archive) */}
+      <Section surface="mineral" spacing="default">
+        <div className="space-y-8">
+          <EditorialHeading as="h2" scale="h2" eyebrow="05 · Pending Permission Preview">
+            Editorial Testimonial Preview
+          </EditorialHeading>
+          <p className="miw-measure text-sm text-[var(--miw-muted-mineral)]">
+            Development-only preview preserving verbatim OM Creative Works client quotations
+            pending attribution and publication sign-off. Not rendered on public homepage or
+            published routes (`listPublishedTestimonials()` returns empty).
+          </p>
+          <EditorialTestimonialsPreview testimonials={pendingTestimonials} />
         </div>
       </Section>
     </>
