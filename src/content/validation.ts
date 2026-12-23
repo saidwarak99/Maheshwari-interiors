@@ -4,6 +4,7 @@ import type {
   GalleryStudy,
   HomepageAssetConfig,
   LivingStudioScene,
+  MaterialJournalStudy,
   MaterialSpec,
   MediaAsset,
   Project,
@@ -24,6 +25,7 @@ export interface ContentBundle {
   homepageAssets?: HomepageAssetConfig[];
   galleryStudies?: GalleryStudy[];
   roomExplorerItems?: RoomExplorerItem[];
+  materialStudies?: MaterialJournalStudy[];
 }
 
 export interface ValidationIssue {
@@ -233,6 +235,34 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
         issues.push({
           scope: "roomExplorerItems",
           message: `Invalid catalogueHref "${room.catalogueHref}" on room explorer "${room.slug}".`,
+        });
+      }
+    }
+  }
+
+  if (bundle.materialStudies) {
+    assertUnique(bundle.materialStudies, "materialStudies", issues);
+    const hpIds = new Set((bundle.homepageAssets ?? []).map((h) => h.id));
+    for (const study of bundle.materialStudies) {
+      if (
+        study.classification !== "conceptual-material-study" ||
+        study.isVerifiedCompletedProject
+      ) {
+        issues.push({
+          scope: "materialStudies",
+          message: `Material study "${study.slug}" must remain classified as a conceptual material study.`,
+        });
+      }
+      if (!mediaIds.has(study.mediaId)) {
+        issues.push({
+          scope: "materialStudies",
+          message: `Unknown mediaId "${study.mediaId}" on material study "${study.slug}".`,
+        });
+      }
+      if (bundle.homepageAssets && !hpIds.has(study.homepageAssetId)) {
+        issues.push({
+          scope: "materialStudies",
+          message: `Unknown homepageAssetId "${study.homepageAssetId}" on material study "${study.slug}".`,
         });
       }
     }

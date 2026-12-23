@@ -55,11 +55,17 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
 
     const updateSurface = () => {
       const headerSwitchY = window.innerWidth >= 1024 ? 80 : 64;
-      const detailsEl = document.getElementById("details-boundary");
+      const studioEl = document.getElementById("studio-boundary");
+      const detailsEl = document.getElementById("details");
       const atelierEl = document.getElementById("atelier");
       const roomsEl = document.getElementById("rooms");
       const galleryEl = document.getElementById("gallery");
       const philosophyEl = document.getElementById("philosophy");
+
+      if (studioEl && studioEl.getBoundingClientRect().top <= headerSwitchY) {
+        setHomeSurface((prev) => (prev === "charcoal" ? prev : "charcoal"));
+        return;
+      }
 
       if (detailsEl && detailsEl.getBoundingClientRect().top <= headerSwitchY) {
         setHomeSurface((prev) => (prev === "ivory" ? prev : "ivory"));

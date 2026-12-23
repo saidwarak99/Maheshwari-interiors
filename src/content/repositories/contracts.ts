@@ -8,6 +8,7 @@ import type {
   HomepageAssetConfig,
   HomepageChapterId,
   LivingStudioScene,
+  MaterialJournalStudy,
   MaterialSpec,
   MediaAsset,
   NavigationConfig,
@@ -80,6 +81,11 @@ export interface AtelierChapterRepository {
   getAtelierChapter(): Promise<AtelierChapterContent>;
 }
 
+export interface DetailsChapterRepository {
+  getDetailsChapter(): Promise<import("../types").DetailsChapterContent>;
+  listMaterialStudies(): Promise<MaterialJournalStudy[]>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -90,4 +96,5 @@ export interface ContentRepositories {
   gallery: GalleryRepository;
   rooms: RoomsExplorerRepository;
   atelier: AtelierChapterRepository;
+  details: DetailsChapterRepository;
 }

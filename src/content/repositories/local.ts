@@ -3,6 +3,7 @@ import { BUSINESS_INFO } from "../data/business";
 import { DESIGNS_DATA } from "../data/designs";
 import { GALLERY_CHAPTER_CONTENT } from "../data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "../data/homepageAssets";
+import { DETAILS_CHAPTER_CONTENT } from "../data/materials";
 import { MEDIA_ASSETS } from "../data/media";
 import { NAVIGATION_CONFIG } from "../data/navigation";
 import { PROJECTS_DATA } from "../data/projects";
@@ -138,6 +139,15 @@ export const localContentRepositories: ContentRepositories = {
   atelier: {
     async getAtelierChapter() {
       return ATELIER_CHAPTER_CONTENT;
+    },
+  },
+
+  details: {
+    async getDetailsChapter() {
+      return DETAILS_CHAPTER_CONTENT;
+    },
+    async listMaterialStudies() {
+      return DETAILS_CHAPTER_CONTENT.studies.filter((study) => study.published);
     },
   },
 };

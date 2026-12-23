@@ -384,3 +384,34 @@ export interface AtelierChapterContent {
   imageCaption: string;
   homepageAssetId: string;
 }
+
+export interface MaterialJournalStudy {
+  id: string;
+  slug: string;
+  studyNumber: string;
+  title: string;
+  statement: string;
+  description: string;
+  aspectRatio: "4/3" | "3/4";
+  disclosure: string;
+  mediaId: string;
+  homepageAssetId: string;
+  classification: "conceptual-material-study";
+  isVerifiedCompletedProject: false;
+  published: boolean;
+  status: VerificationStatus;
+}
+
+export interface DetailsChapterContent {
+  chapterLabel: string;
+  secondaryLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingStatement: string;
+  bodyParagraphs: string[];
+  closingPhrase: [string, string];
+  ctaLabel: string;
+  ctaHref: string;
+  collectionDisclosure: string;
+  studies: MaterialJournalStudy[];
+}

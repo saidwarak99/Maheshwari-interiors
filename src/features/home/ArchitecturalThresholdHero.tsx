@@ -288,18 +288,18 @@ export function ArchitecturalThresholdHero({
         }
         mobTl.to(
           aperture,
-          { scale: 1.34, yPercent: 20, borderColor: "transparent", duration: 0.85, ease: "power1.inOut" },
+          { scale: 1.72, yPercent: 10, borderColor: "transparent", duration: 0.85, ease: "power1.inOut" },
           0
         );
-        mobTl.to(img, { scale: 1.04, duration: 0.85, ease: "none" }, 0);
+        mobTl.to(img, { scale: 1.03, duration: 0.85, ease: "none" }, 0);
         if (scrim) {
           mobTl.to(scrim, { opacity: 0.58, duration: 0.75, ease: "none" }, 0.05);
         }
         mobTl.to(
           leftLine,
           {
-            x: () => measureConvergenceDelta(stage, leftLine, 0.52).x,
-            y: () => measureConvergenceDelta(stage, leftLine, 0.52).y,
+            x: () => measureConvergenceDelta(stage, leftLine, 0.47).x,
+            y: () => measureConvergenceDelta(stage, leftLine, 0.47).y,
             duration: 0.85,
             ease: "power1.inOut",
           },
@@ -308,8 +308,8 @@ export function ArchitecturalThresholdHero({
         mobTl.to(
           rightLine,
           {
-            x: () => measureConvergenceDelta(stage, rightLine, 0.61).x,
-            y: () => measureConvergenceDelta(stage, rightLine, 0.61).y,
+            x: () => measureConvergenceDelta(stage, rightLine, 0.56).x,
+            y: () => measureConvergenceDelta(stage, rightLine, 0.56).y,
             color: "#F5F3EE",
             duration: 0.85,
             ease: "power1.inOut",
@@ -359,8 +359,8 @@ export function ArchitecturalThresholdHero({
           <p className="miw-eyebrow text-[#A49B8C]">01 / The Entrance · {serviceRegion}</p>
         </div>
 
-        {/* Single Semantic H1: opposing left/right flanking at open -> centered lockup on scroll */}
-        <div className="relative z-20 lg:pointer-events-none lg:miw-container lg:grid lg:min-h-[100svh] lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-y-4 lg:pb-10 lg:pt-28">
+        {/* Single Semantic H1: aligned cleanly to --gutter-x on desktop -> centered lockup on scroll */}
+        <div className="relative z-20 lg:pointer-events-none lg:mx-auto lg:grid lg:min-h-[100svh] lg:w-full lg:max-w-[var(--container-max)] lg:grid-cols-12 lg:grid-rows-[auto_1fr_auto] lg:gap-y-4 lg:px-[var(--gutter-x)] lg:pb-10 lg:pt-28">
           <p
             ref={desktopEyebrowRef}
             className="hidden miw-eyebrow text-[#A49B8C] lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:block"
@@ -371,13 +371,13 @@ export function ArchitecturalThresholdHero({
           <h1 className="font-serif text-[clamp(2.35rem,8.8vw,3.6rem)] font-normal leading-[0.95] tracking-[-0.02em] text-[#F5F3EE] lg:contents">
             <span
               ref={leftLineRef}
-              className="block w-fit self-start will-change-transform lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:whitespace-nowrap lg:text-[clamp(2.75rem,4.2vw,4.75rem)] lg:leading-[0.95]"
+              className="block w-fit self-start will-change-transform lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:whitespace-nowrap lg:text-[clamp(2.55rem,4.05vw,4.5rem)] lg:leading-[0.95]"
             >
               Beyond spaces.
             </span>
             <span
               ref={rightLineRef}
-              className="mt-1 ml-auto block w-fit text-right italic text-[#DDD8CF] will-change-transform lg:mt-0 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:justify-self-end lg:self-end lg:pb-2 lg:whitespace-nowrap lg:text-[clamp(2.75rem,4.2vw,4.75rem)] lg:leading-[0.95]"
+              className="mt-1 ml-auto block w-fit text-right italic text-[#DDD8CF] will-change-transform lg:mt-0 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:justify-self-end lg:self-end lg:pb-2 lg:whitespace-nowrap lg:text-[clamp(2.55rem,4.05vw,4.5rem)] lg:leading-[0.95]"
             >
               Into living.
             </span>
@@ -416,7 +416,7 @@ export function ArchitecturalThresholdHero({
         {/* Single Art-Directed Hero Frame */}
         <div
           ref={apertureRef}
-          className="relative z-10 mx-auto aspect-[3/4] max-h-[47svh] w-auto max-w-full overflow-hidden border border-[#35332F] will-change-transform lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
+          className="relative z-10 mx-auto aspect-[3/4] max-h-[48svh] w-auto max-w-full overflow-hidden border border-[#35332F] will-change-transform lg:absolute lg:inset-0 lg:z-0 lg:mx-0 lg:aspect-auto lg:max-h-none lg:w-full lg:border-0 lg:[clip-path:inset(var(--miw-clip-y,11.5%)_var(--miw-clip-x,34%))]"
         >
           <picture className="block h-full w-full">
             <source

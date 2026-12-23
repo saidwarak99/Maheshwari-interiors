@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DESIGNS_DATA } from "@content/data/designs";
 import { GALLERY_CHAPTER_CONTENT } from "@content/data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "@content/data/homepageAssets";
+import { DETAILS_CHAPTER_CONTENT } from "@content/data/materials";
 import { MEDIA_ASSETS } from "@content/data/media";
 import { PROJECTS_DATA } from "@content/data/projects";
 import { ROOMS_CHAPTER_CONTENT } from "@content/data/rooms";
@@ -23,6 +24,7 @@ describe("Local Content Integrity & Validation", () => {
       homepageAssets: HOMEPAGE_ASSET_CONFIG,
       galleryStudies: GALLERY_CHAPTER_CONTENT.studies,
       roomExplorerItems: ROOMS_CHAPTER_CONTENT.rooms,
+      materialStudies: DETAILS_CHAPTER_CONTENT.studies,
     });
 
     expect(issues).toEqual([]);
@@ -99,5 +101,30 @@ describe("Local Content Integrity & Validation", () => {
     });
 
     expect(issues.filter((issue) => issue.scope === "roomExplorerItems").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("rejects material studies claiming verified client commission status or invalid asset refs", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA,
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
+      materialStudies: DETAILS_CHAPTER_CONTENT.studies.map((m, idx) =>
+        idx === 0
+          ? {
+              ...m,
+              isVerifiedCompletedProject: true as unknown as false,
+              mediaId: "missing-media-id",
+            }
+          : m
+      ),
+    });
+
+    expect(issues.filter((issue) => issue.scope === "materialStudies").length).toBeGreaterThanOrEqual(2);
   });
 });

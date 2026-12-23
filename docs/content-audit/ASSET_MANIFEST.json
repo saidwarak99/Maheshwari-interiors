@@ -11,13 +11,13 @@
     "11 cohesive temporary conceptual architectural images were generated via Nano Banana and processed into responsive WebP variants with zero upscaling; remaining 7 slots (Philosophy 2 portrait, Home theatres, Wardrobes, TV units, Studio 1 & 2) hit the 4h31m Nano Banana quota and are documented as explicit gaps."
   ],
   "summary": {
-    "rawOriginalsArchived": 15,
+    "rawOriginalsArchived": 19,
     "derivedDetailCrops": 4,
     "duplicatesRemoved": 0,
-    "optimizedAssetFiles": 64,
-    "totalRawBytes": 9027682,
-    "totalOptimizedBytes": 1978312,
-    "contactSheetsGenerated": 7
+    "optimizedAssetFiles": 76,
+    "totalRawBytes": 11498136,
+    "totalOptimizedBytes": 2674452,
+    "contactSheetsGenerated": 8
   },
   "assets": [
     {
@@ -990,6 +990,198 @@
           "bytes": 44272
         }
       ]
+    },
+    {
+      "id": "material-01-natural-stone",
+      "chapterId": "details",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2G Material Journal bespoke asset)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified physical studio photography or material photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/materials/material-01-natural-stone.jpg",
+      "rawSha256": "3c7a88e05c982df83e92b8f2be84afcedcf8d6a6432f04762695e8c0d576de35",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 633005,
+      "intendedUsage": "Chapter 06 The Details 01 — Natural Stone conceptual material study",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/materials/material-01-natural-stone-480w.webp",
+          "publicUrl": "/images/materials/material-01-natural-stone-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 25398
+        },
+        {
+          "label": "768w",
+          "path": "public/images/materials/material-01-natural-stone-768w.webp",
+          "publicUrl": "/images/materials/material-01-natural-stone-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 54326
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/materials/material-01-natural-stone-1152w.webp",
+          "publicUrl": "/images/materials/material-01-natural-stone-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 101572
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "material-02-timber-joinery",
+      "chapterId": "details",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2G Material Journal bespoke asset)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified physical studio photography or material photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/materials/material-02-timber-joinery.jpg",
+      "rawSha256": "7eca1a04d00789bbdd29f10420e2b7ee68d421ddea2188d5f09cbb2c6f0ad970",
+      "originalDimensions": {
+        "width": 864,
+        "height": 1152
+      },
+      "originalBytes": 566938,
+      "intendedUsage": "Chapter 06 The Details 02 — Timber & Joinery portrait conceptual material study",
+      "focalDesktop": "50% 48%",
+      "focalMobile": "50% 48%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/materials/material-02-timber-joinery-480w.webp",
+          "publicUrl": "/images/materials/material-02-timber-joinery-480w.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 25138
+        },
+        {
+          "label": "768w",
+          "path": "public/images/materials/material-02-timber-joinery-768w.webp",
+          "publicUrl": "/images/materials/material-02-timber-joinery-768w.webp",
+          "width": 768,
+          "height": 1024,
+          "bytes": 55120
+        },
+        {
+          "label": "864w",
+          "path": "public/images/materials/material-02-timber-joinery-864w.webp",
+          "publicUrl": "/images/materials/material-02-timber-joinery-864w.webp",
+          "width": 864,
+          "height": 1152,
+          "bytes": 69660
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "material-03-tactile-fabrics",
+      "chapterId": "details",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2G Material Journal bespoke asset)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified physical studio photography or material photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/materials/material-03-tactile-fabrics.jpg",
+      "rawSha256": "c6aad8ae4239776b2d18b8809e8bb6c0a8e2e7fbd12b1b9eb93dda03dc6f152e",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 748775,
+      "intendedUsage": "Chapter 06 The Details 03 — Tactile Fabrics conceptual material study",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/materials/material-03-tactile-fabrics-480w.webp",
+          "publicUrl": "/images/materials/material-03-tactile-fabrics-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 29508
+        },
+        {
+          "label": "768w",
+          "path": "public/images/materials/material-03-tactile-fabrics-768w.webp",
+          "publicUrl": "/images/materials/material-03-tactile-fabrics-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 74310
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/materials/material-03-tactile-fabrics-1152w.webp",
+          "publicUrl": "/images/materials/material-03-tactile-fabrics-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 163492
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "material-04-architectural-finishes",
+      "chapterId": "details",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2G Material Journal bespoke asset)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified physical studio photography or material photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/materials/material-04-architectural-finishes.jpg",
+      "rawSha256": "d3afaaa275ecc3105a27d741cafdc7a21bc342e105ca6d4a0f74f48563ede62",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 521736,
+      "intendedUsage": "Chapter 06 The Details 04 — Architectural Finishes conceptual material study",
+      "focalDesktop": "50% 50%",
+      "focalMobile": "50% 50%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/materials/material-04-architectural-finishes-480w.webp",
+          "publicUrl": "/images/materials/material-04-architectural-finishes-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 12804
+        },
+        {
+          "label": "768w",
+          "path": "public/images/materials/material-04-architectural-finishes-768w.webp",
+          "publicUrl": "/images/materials/material-04-architectural-finishes-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 27290
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/materials/material-04-architectural-finishes-1152w.webp",
+          "publicUrl": "/images/materials/material-04-architectural-finishes-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 57522
+        }
+      ],
+      "mobileVariants": []
     }
   ]
 }
