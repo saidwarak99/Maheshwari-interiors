@@ -191,15 +191,53 @@ export type ProjectCategory =
   | "kitchens"
   | "wardrobes";
 
+export interface ProjectSpatialChapter {
+  id: string;
+  chapterNumber: string;
+  title: string;
+  narrative: string;
+  roomCategoryId: string;
+  mediaIds: string[];
+  materialIds: string[];
+}
+
+export interface ProjectVerifiedMetadata {
+  completionYear: number | null;
+  areaSqFt: number | null;
+  scopeSummary: string | null;
+  locationLabel: string | null;
+  clientApprovalRef: string | null;
+  clientApprovedAt: string | null;
+}
+
+export interface PortfolioSourceProvenance {
+  origin: "client-portfolio" | "legacy-website-migration" | "internal-dev-stub";
+  sourceUrl: string | null;
+  verificationState:
+    | "verified-client-approved"
+    | "legacy-unverified"
+    | "dev-placeholder-excluded";
+  clientConfirmed: boolean;
+}
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
   summary: string;
   category: ProjectCategory;
+  featured: boolean;
+  editorialNarrative: string[];
   rooms: ProjectRoom[];
+  spatialChapters: ProjectSpatialChapter[];
+  heroMediaId: string | null;
+  galleryMediaIds: string[];
   mediaIds: string[];
+  materialIds: string[];
+  relatedProjectSlugs: string[];
   locationNote: string | null;
+  verifiedMetadata: ProjectVerifiedMetadata;
+  sourceProvenance: PortfolioSourceProvenance;
   verified: boolean;
   published: boolean;
   status: VerificationStatus;

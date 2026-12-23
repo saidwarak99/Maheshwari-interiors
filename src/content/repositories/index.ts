@@ -9,4 +9,4 @@ export type {
   StudioSceneRepository,
 } from "./contracts";
 
-export { localContentRepositories as contentRepo } from "./local";
+export { isPublicVerifiedProject, localContentRepositories as contentRepo } from "./local";

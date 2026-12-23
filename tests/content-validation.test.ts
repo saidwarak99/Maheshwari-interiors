@@ -158,4 +158,40 @@ describe("Local Content Integrity & Validation", () => {
     expect(issues.some((i) => i.scope === "studioContent")).toBe(true);
     expect(issues.some((i) => i.scope === "yourSpaceContent")).toBe(true);
   });
+
+  it("blocks legacy unverified projects and invalid spatial chapter references in Portfolio validation", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA.map((p) => ({
+        ...p,
+        verified: true,
+        published: true,
+        heroMediaId: "missing-hero-media",
+        sourceProvenance: {
+          origin: "legacy-website-migration",
+          sourceUrl: "https://omcreative.in/",
+          verificationState: "legacy-unverified",
+          clientConfirmed: false,
+        },
+        spatialChapters: [
+          {
+            ...p.spatialChapters[0]!,
+            roomCategoryId: "missing-room-id",
+            mediaIds: ["missing-chapter-media"],
+          },
+        ],
+      })),
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+    });
+
+    const projectIssues = issues.filter((i) => i.scope === "projects").map((i) => i.message);
+    expect(projectIssues.some((m) => m.includes("published without verification"))).toBe(true);
+    expect(projectIssues.some((m) => m.includes("Unknown heroMediaId"))).toBe(true);
+    expect(projectIssues.some((m) => m.includes("Unknown roomCategoryId"))).toBe(true);
+  });
 });

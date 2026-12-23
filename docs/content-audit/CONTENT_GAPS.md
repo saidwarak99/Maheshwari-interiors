@@ -1,33 +1,32 @@
-# Content & Media Gaps — Phase 1.5 Audit
+# Content, Media & Migration Gaps — Phase 3A Audit
 
-**Date:** 2026-12-22  
-**Source Site:** `https://omcreative.in/` (blocked by host `/aes.js` anti-bot challenge)
+**Audit Date:** 2026-12-23
+**Baseline Commit:** `4ad4823`
+**Source Domain Status:**
+- `https://omcreatives.in/` -> DNS `ENOTFOUND` (inactive/unregistered).
+- `https://omcreative.in/` -> WordPress edge behind InfinityFree `/aes.js` anti-bot cookie challenge; `chrome_devtools` MCP also unable to connect (`DevToolsActivePort` ENOENT).
 
 ---
 
-## 1. Critical Blockers for Phase 2 (Cinematic Homepage)
+## 1. Exact Fallback Options to Supply Authentic Content (Step 8)
 
-| Gap ID | Missing Item | Needed For | Current Status |
+Because ordinary automated/browser extraction hit `ENOTFOUND` (`omcreatives.in`) and the `/aes.js` challenge + local browser socket restriction (`omcreative.in`), the client or operator can unblock **Phase 3B (Architectural Portfolio)** using any ONE of these four safe, zero-bypass paths:
+
+| Priority | Fallback Input Option | What It Unblocks Immediately | Target Staging Path |
 | --- | --- | --- | --- |
-| `GAP-MEDIA-01` | Architectural Threshold Hero photography (landscape desktop + portrait mobile crop, high-res) | Phase 2 Chapter 01 (Entrance) | **Missing** — 0 photos collected due to `/aes.js` gate |
-| `GAP-MEDIA-02` | 3–5 completed real projects (6–12 photos each, room labels, project titles, approved descriptions) | Phase 2 Gallery & Phase 3 Portfolio | **Missing** |
-| `GAP-MEDIA-03` | Material & joinery close-up photography (stone, veneer, plaster, hardware) | Phase 2 Chapter 06 (Details) | **Missing** |
-| `GAP-MEDIA-04` | Studio / team / founder photography (with explicit consent) | Phase 2 Chapter 07 (Studio) & `/studio` | **Missing** |
-| `GAP-MEDIA-05` | OpenGraph / social sharing photograph (`1200 × 630`) | Metadata & share previews | **Missing** |
+| `1` | **Authorized WordPress Export (`Tools -> Export -> All content` `.xml`)** from hosting account `epiz_34073856` | Full legacy pages, post copy, project descriptions, testimonials, and service wording | `assets-source/omcreative/exports/` |
+| `2` | **Hosting Media Library Export (`wp-content/uploads/` ZIP)** | Highest-resolution original images already uploaded to `omcreative.in` | `assets-source/omcreative/projects/` & categorized room subfolders |
+| `3` | **Original Camera / Architect Photography Folders** | Uncompressed JPEGs/PNGs organized by real project & room with completion confirmation | `assets-source/omcreative/{projects,living-rooms,bedrooms,kitchens,wardrobes,commercial,offices,studio,materials}/` |
+| `4` | **Client-Provided Website Screenshots + Fact Sheet** | Verifiable text copy, service structure, office address, phone/WhatsApp/email, social links, testimonials | Client review doc / `docs/content-audit/` |
 
-## 2. Business & Copy Verification Gaps
+---
 
-| Gap ID | Missing Item | Required Before | Notes |
+## 2. Portfolio Content & Asset Gaps Ahead of Phase 3B
+
+| Gap ID | Missing Deliverable | Impact on Phase 3B | Governance Guardrail |
 | --- | --- | --- | --- |
-| `GAP-BIZ-01` | Verified phone number, WhatsApp Business number, email address, studio street address & hours | Phase 6 (`/contact`, `/consultation`) & Footer | Never fabricate; leave `null` until verified |
-| `GAP-BIZ-02` | Official social media URLs (Instagram, etc.) | Footer & metadata | Empty array `[]` in `src/content/data/business.ts` |
-| `GAP-BIZ-03` | Founder / leadership names, years of practice, factual company history | Phase 2 Studio teaser & `/studio` | Blocked from legacy site |
-| `GAP-BIZ-04` | Confirmed service list & exact deliverables | `/services` & `/services/[slug]` | 6 provisional categories awaiting approval |
-| `GAP-BIZ-05` | Authentic client testimonials & approval on old-brand wording | Trust elements | Do not alter authentic quotes automatically |
-
-## 3. Catalogue & Living Studio Gaps
-
-| Gap ID | Missing Item | Required Before | Notes |
-| --- | --- | --- | --- |
-| `GAP-CAT-01` | Licensed editorial / concept room images with provenance & license metadata | Phase 4 (`/designs`) | Separated strictly from real completed projects |
-| `GAP-3D-01` | Coherent licensed GLB 3D scene + static architectural still fallback | Phase 5 (`/living-studio`) | Could not inspect legacy site for existing 3D renders/floor plans |
+| `GAP-PORTFOLIO-01` | Minimum 3–5 completed real projects (with authentic project titles, scope, room tags, optional completion year & area) | `/projects` must stay honestly empty (`0` published items) until real projects are verified | Zero fabricated projects permitted; `isPublicVerifiedProject()` blocks unverified items |
+| `GAP-PORTFOLIO-02` | 6–12 high-resolution original photographs per completed project across living, dining, kitchen, bedroom, wardrobe, commercial/office spaces | `/projects/[slug]` spatial chapter galleries cannot render authentic project architecture | Conceptual homepage assets cannot be relabeled as client commissions |
+| `GAP-PORTFOLIO-03` | Explicit client written approval on legacy business stats (e.g., years in business, total projects) & customer testimonials referencing "OM Creative" | Prevents publishing unverified claims or altered customer quotes | Keep quotes strictly unedited or approved before publication |
+| `GAP-PORTFOLIO-04` | Studio & leadership photography (`studio-practice-worktable` conceptual placeholder currently active in Chapter 07) | Needed for final `/studio` & Chapter 07 authentic transition | Maintain `"Conceptual studio study"` disclosure |
+| `GAP-PORTFOLIO-05` | Verified direct endpoints (`email`, `whatsapp`, `officeAddress`, `googleMapsUrl`, social URLs) | Consultation handoff (`/consultation`) and footer contact directory remain limited to provisional `+91 9640155125` | All unverified endpoints remain explicitly `null` |

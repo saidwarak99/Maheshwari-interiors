@@ -17,7 +17,29 @@
     "optimizedAssetFiles": 80,
     "totalRawBytes": 12071418,
     "totalOptimizedBytes": 2841666,
-    "contactSheetsGenerated": 9
+    "contactSheetsGenerated": 10,
+    "phase3aExtractedLegacyImages": 0
+  },
+  "phase3aAuditNotes": {
+    "auditedDate": "2026-12-23",
+    "domainsEvaluated": [
+      { "domain": "https://omcreatives.in/", "status": "DNS ENOTFOUND (inactive)" },
+      { "domain": "https://omcreative.in/", "status": "Blocked by /aes.js anti-bot challenge; chrome_devtools DevToolsActivePort unavailable" }
+    ],
+    "extractedImagesCount": 0,
+    "sha256DuplicateScan": { "rawDuplicates": 0, "publicDuplicates": 0 },
+    "stagingDirectoriesPrepared": [
+      "projects",
+      "living-rooms",
+      "bedrooms",
+      "kitchens",
+      "wardrobes",
+      "commercial",
+      "offices",
+      "studio",
+      "materials",
+      "unclassified"
+    ]
   },
   "assets": [
     {

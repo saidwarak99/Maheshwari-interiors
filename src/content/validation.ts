@@ -89,16 +89,77 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
   const styleIds = new Set(bundle.designStyles.map((s) => s.id));
   const materialIds = new Set(bundle.materials.map((m) => m.id));
 
+  const projectSlugs = new Set(bundle.projects.map((p) => p.slug));
+
   for (const project of bundle.projects) {
-    if (project.published && !project.verified) {
+    if (
+      project.published &&
+      (!project.verified ||
+        !project.sourceProvenance.clientConfirmed ||
+        project.sourceProvenance.verificationState !== "verified-client-approved")
+    ) {
       issues.push({
         scope: "projects",
         message: `Project "${project.slug}" is published without verification.`,
       });
     }
+    if (project.heroMediaId && !mediaIds.has(project.heroMediaId)) {
+      issues.push({
+        scope: "projects",
+        message: `Unknown heroMediaId "${project.heroMediaId}" on project "${project.slug}".`,
+      });
+    }
+    for (const mId of project.galleryMediaIds) {
+      if (!mediaIds.has(mId)) {
+        issues.push({
+          scope: "projects",
+          message: `Unknown galleryMediaIds entry "${mId}" on project "${project.slug}".`,
+        });
+      }
+    }
+    for (const matId of project.materialIds) {
+      if (!materialIds.has(matId)) {
+        issues.push({
+          scope: "projects",
+          message: `Unknown material "${matId}" on project "${project.slug}".`,
+        });
+      }
+    }
+    for (const relSlug of project.relatedProjectSlugs) {
+      if (!projectSlugs.has(relSlug)) {
+        issues.push({
+          scope: "projects",
+          message: `Unknown relatedProjectSlugs entry "${relSlug}" on project "${project.slug}".`,
+        });
+      }
+    }
     for (const mId of project.mediaIds) {
       if (!mediaIds.has(mId)) {
         issues.push({ scope: "projects", message: `Unknown media "${mId}" on project "${project.slug}".` });
+      }
+    }
+    for (const chapter of project.spatialChapters) {
+      if (!roomIds.has(chapter.roomCategoryId)) {
+        issues.push({
+          scope: "projects",
+          message: `Unknown roomCategoryId "${chapter.roomCategoryId}" on chapter "${chapter.id}".`,
+        });
+      }
+      for (const mId of chapter.mediaIds) {
+        if (!mediaIds.has(mId)) {
+          issues.push({
+            scope: "projects",
+            message: `Unknown media "${mId}" on chapter "${chapter.id}".`,
+          });
+        }
+      }
+      for (const matId of chapter.materialIds) {
+        if (!materialIds.has(matId)) {
+          issues.push({
+            scope: "projects",
+            message: `Unknown material "${matId}" on chapter "${chapter.id}".`,
+          });
+        }
       }
     }
     for (const room of project.rooms) {

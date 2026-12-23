@@ -14,6 +14,7 @@ import type {
   NavigationConfig,
   Project,
   ProjectCategory,
+  ProjectSpatialChapter,
   RoomCategory,
   RoomExplorerItem,
   RoomsChapterContent,
@@ -41,7 +42,12 @@ export interface BusinessRepository {
 
 export interface PortfolioRepository {
   listPublishedProjects(category?: ProjectCategory): Promise<Project[]>;
+  listFeaturedProjects(): Promise<Project[]>;
   getPublishedProjectBySlug(slug: string): Promise<Project | null>;
+  listRelatedProjects(slug: string, limit?: number): Promise<Project[]>;
+  getProjectSpatialChapters(slug: string): Promise<ProjectSpatialChapter[]>;
+  getProjectGalleryMedia(slug: string): Promise<MediaAsset[]>;
+  getProjectMaterials(slug: string): Promise<MaterialSpec[]>;
 }
 
 export interface CatalogueRepository {

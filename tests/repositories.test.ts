@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getVisibleContacts } from "@content/data/business";
-import { contentRepo } from "@content/repositories";
+import { PROJECTS_DATA } from "@content/data/projects";
+import { contentRepo, isPublicVerifiedProject } from "@content/repositories";
 
 describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
   it("excludes unverified projects from public portfolio queries", async () => {
@@ -99,5 +100,51 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
     const searched = await contentRepo.catalogue.listDesigns({ search: "travertine" });
     expect(searched).toHaveLength(1);
     expect(searched[0]?.slug).toBe("ivory-travertine-living-concept");
+  });
+
+  it("enforces Phase 3A strict provenance filtering across all extended PortfolioRepository methods", async () => {
+    const [
+      featured,
+      related,
+      chapters,
+      galleryMedia,
+      materials,
+    ] = await Promise.all([
+      contentRepo.portfolio.listFeaturedProjects(),
+      contentRepo.portfolio.listRelatedProjects("dev-placeholder-residence", 2),
+      contentRepo.portfolio.getProjectSpatialChapters("dev-placeholder-residence"),
+      contentRepo.portfolio.getProjectGalleryMedia("dev-placeholder-residence"),
+      contentRepo.portfolio.getProjectMaterials("dev-placeholder-residence"),
+    ]);
+
+    expect(featured).toEqual([]);
+    expect(related).toEqual([]);
+    expect(chapters).toEqual([]);
+    expect(galleryMedia).toEqual([]);
+    expect(materials).toEqual([]);
+
+    const legacyUnconfirmed = {
+      ...PROJECTS_DATA[0]!,
+      verified: true,
+      published: true,
+      sourceProvenance: {
+        origin: "legacy-website-migration" as const,
+        sourceUrl: "https://omcreative.in/",
+        verificationState: "legacy-unverified" as const,
+        clientConfirmed: false,
+      },
+    };
+    expect(isPublicVerifiedProject(legacyUnconfirmed)).toBe(false);
+
+    const verifiedClientApproved = {
+      ...legacyUnconfirmed,
+      sourceProvenance: {
+        origin: "client-portfolio" as const,
+        sourceUrl: null,
+        verificationState: "verified-client-approved" as const,
+        clientConfirmed: true,
+      },
+    };
+    expect(isPublicVerifiedProject(verifiedClientApproved)).toBe(true);
   });
 });

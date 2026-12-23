@@ -12,8 +12,17 @@ import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
 import { STUDIO_CHAPTER_CONTENT } from "../data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
 import { YOUR_SPACE_CHAPTER_CONTENT } from "../data/yourSpace";
-import type { HomepageChapterId, ProjectCategory } from "../types";
+import type { HomepageChapterId, Project, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
+
+export function isPublicVerifiedProject(project: Project): boolean {
+  return (
+    project.verified === true &&
+    project.published === true &&
+    project.sourceProvenance.clientConfirmed === true &&
+    project.sourceProvenance.verificationState === "verified-client-approved"
+  );
+}
 
 function normalize(value: string): string {
   return value.trim().toLowerCase();
@@ -32,17 +41,71 @@ export const localContentRepositories: ContentRepositories = {
   portfolio: {
     async listPublishedProjects(category?: ProjectCategory) {
       return PROJECTS_DATA.filter((project) => {
-        if (!project.verified || !project.published) {
+        if (!isPublicVerifiedProject(project)) {
           return false;
         }
         return category ? project.category === category : true;
       });
     },
+    async listFeaturedProjects() {
+      return PROJECTS_DATA.filter(
+        (project) => isPublicVerifiedProject(project) && project.featured === true
+      );
+    },
     async getPublishedProjectBySlug(slug: string) {
       const match = PROJECTS_DATA.find(
-        (project) => project.slug === slug && project.verified && project.published
+        (project) => project.slug === slug && isPublicVerifiedProject(project)
       );
       return match ?? null;
+    },
+    async listRelatedProjects(slug: string, limit = 2) {
+      const target = PROJECTS_DATA.find(
+        (project) => project.slug === slug && isPublicVerifiedProject(project)
+      );
+      if (!target) return [];
+
+      const verifiedPool = PROJECTS_DATA.filter(
+        (candidate) => candidate.slug !== slug && isPublicVerifiedProject(candidate)
+      );
+
+      const explicitOrder = target.relatedProjectSlugs
+        .map((relSlug) => verifiedPool.find((c) => c.slug === relSlug))
+        .filter((item): item is Project => Boolean(item));
+
+      if (explicitOrder.length >= limit) {
+        return explicitOrder.slice(0, limit);
+      }
+
+      const fallback = verifiedPool
+        .filter((c) => !explicitOrder.some((e) => e.slug === c.slug))
+        .sort((a, b) => Number(b.category === target.category) - Number(a.category === target.category));
+
+      return [...explicitOrder, ...fallback].slice(0, limit);
+    },
+    async getProjectSpatialChapters(slug: string) {
+      const project = PROJECTS_DATA.find(
+        (p) => p.slug === slug && isPublicVerifiedProject(p)
+      );
+      return project ? project.spatialChapters : [];
+    },
+    async getProjectGalleryMedia(slug: string) {
+      const project = PROJECTS_DATA.find(
+        (p) => p.slug === slug && isPublicVerifiedProject(p)
+      );
+      if (!project) return [];
+      const ids = project.galleryMediaIds.length > 0 ? project.galleryMediaIds : project.mediaIds;
+      return ids
+        .map((id) => MEDIA_ASSETS.find((m) => m.id === id))
+        .filter((m): m is (typeof MEDIA_ASSETS)[number] => Boolean(m));
+    },
+    async getProjectMaterials(slug: string) {
+      const project = PROJECTS_DATA.find(
+        (p) => p.slug === slug && isPublicVerifiedProject(p)
+      );
+      if (!project) return [];
+      return project.materialIds
+        .map((id) => MATERIAL_SPECS.find((m) => m.id === id))
+        .filter((m): m is (typeof MATERIAL_SPECS)[number] => Boolean(m));
     },
   },
 

@@ -1,44 +1,46 @@
-# Source Content Audit — `https://omcreative.in/`
+# Source Content Audit — OM Creative Migration (`omcreatives.in` / `omcreative.in`)
 
-**Extraction Attempt Date:** 2026-12-22  
-**Target Source:** `https://omcreative.in/` (and `www.omcreative.in`)  
-**Access Status:** Blocked by host anti-bot JavaScript cookie challenge (`/aes.js` `slowAES.decrypt` -> `?i=1`) on all HTML, sitemap, and `wp-json` endpoints.
+**Audit Dates:** 2026-12-22 (Phase 1.5) & 2026-12-23 (Phase 3A)
+**Domains Evaluated:** `https://omcreatives.in/` (`ENOTFOUND`), `https://omcreative.in/` (Active hosting edge gated by `/aes.js` anti-bot challenge)
+**Target Rebrand Identity:** Maheshwari Interior Works
 
 ---
 
-## Verified Technical Observations Only
+## 1. Domain & Technical Attribution Summary
 
-| Field | Source URL | Observed Value | Verification Status | Client Confirmation Required |
+| Field | Source | Observed Fact | Verification Status | Client Confirmation Needed |
 | --- | --- | --- | --- | --- |
-| Authorized Legacy Domain | User / Phase 1.5 brief | `https://omcreative.in/` | Confirmed by client brief | No |
-| New Target Brand Name | Phase 1 & 1.5 brief | `Maheshwari Interior Works` | Verified | No |
-| Legacy CMS Platform | `https://omcreative.in/robots.txt` | WordPress (`wp-admin`, `wp-sitemap.xml`, `wp-content/plugins/google-site-kit`) | Observed in public `robots.txt` output | No |
-| Legacy Hosting Edge | `https://omcreative.in/` & `robots.txt` | OpenResty edge (`epizy.com` / InfinityFree account `epiz_34073856`) with `/aes.js` bot-protection gate | Observed in HTTP response | Yes (for server export/access) |
+| Active Legacy Domain | HTTP/DNS check (`2026-12-23`) | `https://omcreative.in/` (resolves cleanly; `omcreatives.in` is `ENOTFOUND`) | Verified DNS/HTTP | Confirm primary legacy domain |
+| Legacy CMS Edge | `https://omcreative.in/robots.txt` | WordPress (`wp-admin`, `wp-sitemap.xml`, `epizy.com` / `epiz_34073856`) | Observed directly | Yes (hosting panel export) |
+| Target Brand Name | Client Brief | Maheshwari Interior Works | Client confirmed | Approved |
+| Service Region | Phase 2A Client Directive | Hyderabad | Client confirmed | Approved |
+| Primary Industry | Phase 2A Client Directive | Interior Design & Execution | Client confirmed | Approved |
+| Telephone (Legacy Provisional) | Phase 2A Client Directive | `+91 9640155125` | Provisional legacy contact | Confirm before production launch |
+| Unverified Contact Fields | Phase 2A Policy | `email`, `officeAddress`, `whatsapp`, `googleMapsUrl`, social URLs, `founderName` = `null` | Intentionally nulled | Yes |
 
 ---
 
-## Requested Business & Content Claims (Status: Blocked / Pending Client Export)
+## 2. Blocked Legacy Website Fields (Zero Extraction Possible)
 
-Because all HTML pages, sitemaps (`wp-sitemap.xml`), and WordPress REST endpoints returned the anti-bot challenge page instead of website content, **none** of the following fields could be extracted without bypassing the access gate. Zero facts were guessed or fabricated:
+All HTML, sitemap, and `wp-json` endpoints on `https://omcreative.in/` remain behind the `/aes.js` `slowAES` gate, and `omcreatives.in` returned `ENOTFOUND`. Per strict zero-fabrication rules, **zero** values were invented for the fields below:
 
-| Content Category | Source URL | Extracted Information | Extraction Date | Verification Status | Client Confirmation Required |
-| --- | --- | --- | --- | --- | --- |
-| Original Company Name (exact wording) | `https://omcreative.in/` | *Blocked (`/aes.js` anti-bot gate)* — referred to as "OM Creative" in Phase 1.5 brief | 2026-12-22 | Unverified / Blocked | Yes |
-| Company Introduction / Story | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Founder & Team Information | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Business History & Years of Experience | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Completed Project & Client Statistics | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Services & Descriptions | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Project Names, Categories, Locations, Descriptions | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Testimonials (authentic customer quotes) | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes (explicit review required for legacy brand mentions) |
-| Phone & WhatsApp Numbers | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Email Address | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Business Address & Hours | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
-| Official Social Media Links | `https://omcreative.in/` | *Not accessible* | 2026-12-22 | Blocked | Yes |
+| Content Category | Source URL | Extraction Status | Client Fallback Required |
+| --- | --- | --- | --- |
+| Company history & introduction | `https://omcreative.in/` | **Blocked (`/aes.js` gate)** | WordPress XML export / approved company profile |
+| Founder & team details | `https://omcreative.in/about` | **Blocked (`/aes.js` gate)** | Client written bio & consented studio photos |
+| Years of experience & project stats | `https://omcreative.in/` | **Blocked (`/aes.js` gate)** | Written factual verification before displaying numbers |
+| Legacy service pages & copy | `https://omcreative.in/services` | **Blocked (`/aes.js` gate)** | Client service deliverables sheet |
+| Design & execution process (legacy wording) | `https://omcreative.in/` | **Blocked (`/aes.js` gate)** | Client sign-off on Phase 2H proposed 4-stage copy |
+| Completed project names, locations & descriptions | `https://omcreative.in/portfolio` | **Blocked (`/aes.js` gate)** | Folder/ZIP of real completed projects + client sign-off |
+| Client testimonials | `https://omcreative.in/` | **Blocked (`/aes.js` gate)** | Original unaltered quotes + client sign-off on OM Creative wording |
+| Email addresses, WhatsApp, studio street address, social links | `https://omcreative.in/contact` | **Blocked (`/aes.js` gate)** | Verified business directory sheet |
 
 ---
 
-## How to Unblock Extraction Safely
+## 3. Authorized Approved Editorial Copy Retained (Maheshwari Interior Works)
 
-1. **Recommended:** Export a WordPress XML (`Tools → Export → All content`) plus a zip of `wp-content/uploads/` (or raw original project photo folders) directly from the hosting control panel (`epiz_34073856`) and place them in `predev/` or `assets-source/`.
-2. **Alternative:** Move or mirror the legacy WordPress files to a temporary un-gated URL/folder without the InfinityFree `/aes.js` challenge.
+Existing client-approved Phase 2A–2H brand copy inside `src/content/data/` remains active for the homepage narrative, clearly marked as `"provisional-pending-client"` / conceptual wherever appropriate:
+- **Tagline:** *Spaces designed around life.*
+- **Hero:** *Beyond spaces. Into living.*
+- **Primary Services (3 Core Areas):** Residential Interiors, Commercial Interiors, Workplace Interiors
+- **Design Showroom Categories (8 Categories):** Living rooms, Modular kitchens, Home theatres, Wardrobes, TV units, Entrance doors, Architectural lighting, Glass profiles
