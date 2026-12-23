@@ -104,7 +104,8 @@ describe("Chapter 06 — The Details Material Journal Content & Assets", () => {
       "<RoomsSection",
       "<AtelierSection",
       "<DetailsSection",
-      "<StudioBoundary",
+      "<StudioSection",
+      "<YourSpaceSection",
     ];
 
     let lastIndex = -1;

@@ -18,6 +18,8 @@ import type {
   RoomExplorerItem,
   RoomsChapterContent,
   ServiceItem,
+  StudioChapterContent,
+  YourSpaceChapterContent,
 } from "../types";
 
 export interface DesignQuery {
@@ -86,6 +88,14 @@ export interface DetailsChapterRepository {
   listMaterialStudies(): Promise<MaterialJournalStudy[]>;
 }
 
+export interface StudioChapterRepository {
+  getStudioChapter(): Promise<StudioChapterContent>;
+}
+
+export interface YourSpaceChapterRepository {
+  getYourSpaceChapter(): Promise<YourSpaceChapterContent>;
+}
+
 export interface ContentRepositories {
   business: BusinessRepository;
   portfolio: PortfolioRepository;
@@ -97,4 +107,6 @@ export interface ContentRepositories {
   rooms: RoomsExplorerRepository;
   atelier: AtelierChapterRepository;
   details: DetailsChapterRepository;
+  studio: StudioChapterRepository;
+  yourSpace: YourSpaceChapterRepository;
 }

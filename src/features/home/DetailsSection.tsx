@@ -258,9 +258,9 @@ export function DetailsSection({ content, studies }: DetailsSectionProps) {
       data-chapter="details"
       data-surface="ivory"
       aria-labelledby="details-heading"
-      className="w-full border-t border-[#CFC8BC] bg-[#F5F3EE] py-16 text-[#151513] md:py-24 lg:py-28"
+      className="w-full border-t border-[#CFC8BC] bg-[#F5F3EE] py-14 text-[#151513] md:py-24 lg:py-28"
     >
-      <div className="miw-container space-y-12 md:space-y-16 lg:space-y-20">
+      <div className="miw-container space-y-10 md:space-y-16 lg:space-y-20">
         {/* Chapter Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#CFC8BC] pt-4">
           <p className="miw-eyebrow text-[#57554E]">{content.chapterLabel}</p>
@@ -308,7 +308,7 @@ export function DetailsSection({ content, studies }: DetailsSectionProps) {
         </div>
 
         {/* Staggered Two-Column Desktop / Linear Single-Column Mobile Material Journal */}
-        <div className="miw-grid items-start gap-y-12 md:gap-y-16 lg:gap-y-12">
+        <div className="miw-grid items-start gap-y-10 md:gap-y-14 lg:gap-y-12">
           {studies.map((study) => (
             <MaterialStudy
               key={study.id}

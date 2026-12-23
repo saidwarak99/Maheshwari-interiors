@@ -11,13 +11,13 @@
     "11 cohesive temporary conceptual architectural images were generated via Nano Banana and processed into responsive WebP variants with zero upscaling; remaining 7 slots (Philosophy 2 portrait, Home theatres, Wardrobes, TV units, Studio 1 & 2) hit the 4h31m Nano Banana quota and are documented as explicit gaps."
   ],
   "summary": {
-    "rawOriginalsArchived": 19,
+    "rawOriginalsArchived": 20,
     "derivedDetailCrops": 4,
     "duplicatesRemoved": 0,
-    "optimizedAssetFiles": 76,
-    "totalRawBytes": 11498136,
-    "totalOptimizedBytes": 2674452,
-    "contactSheetsGenerated": 8
+    "optimizedAssetFiles": 80,
+    "totalRawBytes": 12071418,
+    "totalOptimizedBytes": 2845488,
+    "contactSheetsGenerated": 9
   },
   "assets": [
     {
@@ -637,7 +637,16 @@
           "bytes": 90856
         }
       ],
-      "mobileVariants": []
+      "mobileVariants": [
+        {
+          "label": "mobile-567w",
+          "path": "public/images/editorial/your-space-twilight-sanctuary-mobile-567w.webp",
+          "publicUrl": "/images/editorial/your-space-twilight-sanctuary-mobile-567w.webp",
+          "width": 567,
+          "height": 756,
+          "bytes": 46190
+        }
+      ]
     },
     {
       "id": "detail-travertine-bench",
@@ -1179,6 +1188,54 @@
           "width": 1152,
           "height": 864,
           "bytes": 57522
+        }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "studio-practice-worktable",
+      "chapterId": "studio",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 2H Studio Worktable bespoke asset)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project temporary conceptual placeholder — replace with verified studio photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/omcreative/studio/studio-practice-worktable.jpg",
+      "rawSha256": "5e328efdb68c5946f5adaa0c9646746f1bc26e932794830a3688566c7472f2b3",
+      "originalDimensions": {
+        "width": 1152,
+        "height": 864
+      },
+      "originalBytes": 573282,
+      "intendedUsage": "Chapter 07 The Studio — Conceptual architectural studio worktable & material planning",
+      "focalDesktop": "50% 54%",
+      "focalMobile": "50% 55%",
+      "variants": [
+        {
+          "label": "480w",
+          "path": "public/images/studio/studio-practice-worktable-480w.webp",
+          "publicUrl": "/images/studio/studio-practice-worktable-480w.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 17686
+        },
+        {
+          "label": "768w",
+          "path": "public/images/studio/studio-practice-worktable-768w.webp",
+          "publicUrl": "/images/studio/studio-practice-worktable-768w.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 36602
+        },
+        {
+          "label": "1152w",
+          "path": "public/images/studio/studio-practice-worktable-1152w.webp",
+          "publicUrl": "/images/studio/studio-practice-worktable-1152w.webp",
+          "width": 1152,
+          "height": 864,
+          "bytes": 70558
         }
       ],
       "mobileVariants": []

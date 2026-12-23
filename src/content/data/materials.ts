@@ -12,8 +12,8 @@ export const DETAILS_CHAPTER_CONTENT: DetailsChapterContent = {
   headingLine2: "details.",
   supportingStatement: "Every texture tells a story.",
   bodyParagraphs: [
-    "The character of a space is often found in its smallest details. The warmth of timber, the quiet texture of natural stone and the softness of carefully considered fabrics come together to shape how an interior feels.",
-    "Explore a collection of material inspirations that celebrate texture, proportion and thoughtful design.",
+    "The character of a space lives in its smallest details—the warmth of timber, the quiet texture of natural stone, and the softness of considered fabrics.",
+    "Explore material inspirations shaped by proportion and craft.",
   ],
   closingPhrase: ["Thoughtful materials.", "Meaningful spaces."],
   ctaLabel: "Discover our approach",

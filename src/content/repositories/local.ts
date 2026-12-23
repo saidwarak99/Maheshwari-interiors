@@ -9,7 +9,9 @@ import { NAVIGATION_CONFIG } from "../data/navigation";
 import { PROJECTS_DATA } from "../data/projects";
 import { ROOMS_CHAPTER_CONTENT } from "../data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "../data/services";
+import { STUDIO_CHAPTER_CONTENT } from "../data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
+import { YOUR_SPACE_CHAPTER_CONTENT } from "../data/yourSpace";
 import type { HomepageChapterId, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
 
@@ -148,6 +150,18 @@ export const localContentRepositories: ContentRepositories = {
     },
     async listMaterialStudies() {
       return DETAILS_CHAPTER_CONTENT.studies.filter((study) => study.published);
+    },
+  },
+
+  studio: {
+    async getStudioChapter() {
+      return STUDIO_CHAPTER_CONTENT;
+    },
+  },
+
+  yourSpace: {
+    async getYourSpaceChapter() {
+      return YOUR_SPACE_CHAPTER_CONTENT;
     },
   },
 };

@@ -7,7 +7,9 @@ import { MEDIA_ASSETS } from "@content/data/media";
 import { PROJECTS_DATA } from "@content/data/projects";
 import { ROOMS_CHAPTER_CONTENT } from "@content/data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "@content/data/services";
+import { STUDIO_CHAPTER_CONTENT } from "@content/data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "@content/data/taxonomy";
+import { YOUR_SPACE_CHAPTER_CONTENT } from "@content/data/yourSpace";
 import { validateContentBundle } from "@content/validation";
 
 describe("Local Content Integrity & Validation", () => {
@@ -25,6 +27,8 @@ describe("Local Content Integrity & Validation", () => {
       galleryStudies: GALLERY_CHAPTER_CONTENT.studies,
       roomExplorerItems: ROOMS_CHAPTER_CONTENT.rooms,
       materialStudies: DETAILS_CHAPTER_CONTENT.studies,
+      studioContent: STUDIO_CHAPTER_CONTENT,
+      yourSpaceContent: YOUR_SPACE_CHAPTER_CONTENT,
     });
 
     expect(issues).toEqual([]);
@@ -126,5 +130,32 @@ describe("Local Content Integrity & Validation", () => {
     });
 
     expect(issues.filter((issue) => issue.scope === "materialStudies").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("rejects studio or closing chapters claiming verified completed project status or invalid asset refs", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA,
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+      homepageAssets: HOMEPAGE_ASSET_CONFIG,
+      studioContent: {
+        ...STUDIO_CHAPTER_CONTENT,
+        isVerifiedCompletedProject: true as unknown as false,
+        mediaId: "missing-studio-media",
+      },
+      yourSpaceContent: {
+        ...YOUR_SPACE_CHAPTER_CONTENT,
+        isVerifiedCompletedProject: true as unknown as false,
+        homepageAssetId: "missing-closing-slot",
+      },
+    });
+
+    expect(issues.some((i) => i.scope === "studioContent")).toBe(true);
+    expect(issues.some((i) => i.scope === "yourSpaceContent")).toBe(true);
   });
 });

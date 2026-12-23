@@ -6,7 +6,8 @@ import { GallerySection, type ResolvedGalleryStudy } from "@features/home/Galler
 import { PhilosophySection } from "@features/home/PhilosophySection";
 import type { ResolvedExplorerRoom } from "@features/home/roomSelection";
 import { RoomsSection } from "@features/home/RoomsSection";
-import { StudioBoundary } from "@features/home/StudioBoundary";
+import { StudioSection } from "@features/home/StudioSection";
+import { YourSpaceSection } from "@features/home/YourSpaceSection";
 
 export default async function HomePage() {
   const [
@@ -21,6 +22,10 @@ export default async function HomePage() {
     atelierAssets,
     detailsChapter,
     detailsAssets,
+    studioChapter,
+    studioAssets,
+    yourSpaceChapter,
+    yourSpaceAssets,
   ] = await Promise.all([
     contentRepo.business.getBusinessInfo(),
     contentRepo.media.getSelectedHeroAsset(),
@@ -33,15 +38,25 @@ export default async function HomePage() {
     contentRepo.media.listHomepageAssets("atelier"),
     contentRepo.details.getDetailsChapter(),
     contentRepo.media.listHomepageAssets("details"),
+    contentRepo.studio.getStudioChapter(),
+    contentRepo.media.listHomepageAssets("studio"),
+    contentRepo.yourSpace.getYourSpaceChapter(),
+    contentRepo.media.listHomepageAssets("your-space"),
   ]);
 
   const philosophyPrimary = philosophyAssets[0];
   const atelierAsset = atelierAssets.find(
     (item) => item.id === atelierChapter.homepageAssetId
   );
+  const studioAsset = studioAssets.find(
+    (item) => item.id === studioChapter.homepageAssetId
+  );
+  const yourSpaceAsset = yourSpaceAssets.find(
+    (item) => item.id === yourSpaceChapter.homepageAssetId
+  );
 
-  if (!selectedHero || !philosophyPrimary || !atelierAsset) {
-    throw new Error("Required homepage hero, philosophy, or atelier assets are missing.");
+  if (!selectedHero || !philosophyPrimary || !atelierAsset || !studioAsset || !yourSpaceAsset) {
+    throw new Error("Required homepage hero, philosophy, atelier, studio, or closing assets are missing.");
   }
 
   const galleryAssetById = new Map(galleryAssets.map((item) => [item.id, item]));
@@ -83,7 +98,8 @@ export default async function HomePage() {
       <RoomsSection content={roomsChapter} rooms={resolvedRooms} />
       <AtelierSection content={atelierChapter} asset={atelierAsset} />
       <DetailsSection content={detailsChapter} studies={resolvedMaterials} />
-      <StudioBoundary />
+      <StudioSection content={studioChapter} asset={studioAsset} />
+      <YourSpaceSection content={yourSpaceChapter} asset={yourSpaceAsset} />
     </>
   );
 }

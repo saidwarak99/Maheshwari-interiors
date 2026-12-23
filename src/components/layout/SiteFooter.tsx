@@ -13,8 +13,9 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
 
   return (
     <footer
+      id="site-footer"
       data-surface="ink"
-      className="border-t border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--surface-fg)]"
+      className="border-t border-[#F5F3EE]/12 bg-[var(--surface-bg)] text-[var(--surface-fg)]"
     >
       <div className="miw-container py-16 md:py-20">
         <div className="miw-grid items-start">

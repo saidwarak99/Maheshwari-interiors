@@ -52,7 +52,7 @@ export const MaterialStudy = forwardRef<HTMLElement, MaterialStudyProps>(
           </div>
 
           <figcaption className="space-y-2 border-t border-[#CFC8BC] pt-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-2">
               <div className="flex items-baseline gap-3">
                 <span className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-[#57554E] tabular-nums">
                   {study.studyNumber}

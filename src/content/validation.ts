@@ -11,6 +11,8 @@ import type {
   RoomCategory,
   RoomExplorerItem,
   ServiceItem,
+  StudioChapterContent,
+  YourSpaceChapterContent,
 } from "./types";
 
 export interface ContentBundle {
@@ -26,6 +28,8 @@ export interface ContentBundle {
   galleryStudies?: GalleryStudy[];
   roomExplorerItems?: RoomExplorerItem[];
   materialStudies?: MaterialJournalStudy[];
+  studioContent?: StudioChapterContent;
+  yourSpaceContent?: YourSpaceChapterContent;
 }
 
 export interface ValidationIssue {
@@ -265,6 +269,49 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
           message: `Unknown homepageAssetId "${study.homepageAssetId}" on material study "${study.slug}".`,
         });
       }
+    }
+  }
+
+  if (bundle.studioContent) {
+    const s = bundle.studioContent;
+    const hpIds = new Set((bundle.homepageAssets ?? []).map((h) => h.id));
+    if (s.classification !== "conceptual-studio-study" || s.isVerifiedCompletedProject) {
+      issues.push({
+        scope: "studioContent",
+        message: "Studio chapter imagery must remain classified as a conceptual studio study.",
+      });
+    }
+    if (!mediaIds.has(s.mediaId)) {
+      issues.push({ scope: "studioContent", message: `Unknown mediaId "${s.mediaId}" on studio chapter.` });
+    }
+    if (bundle.homepageAssets && !hpIds.has(s.homepageAssetId)) {
+      issues.push({
+        scope: "studioContent",
+        message: `Unknown homepageAssetId "${s.homepageAssetId}" on studio chapter.`,
+      });
+    }
+    if (s.processStages.length !== 4) {
+      issues.push({ scope: "studioContent", message: "Studio chapter must define four proposed process stages." });
+    }
+  }
+
+  if (bundle.yourSpaceContent) {
+    const y = bundle.yourSpaceContent;
+    const hpIds = new Set((bundle.homepageAssets ?? []).map((h) => h.id));
+    if (y.classification !== "conceptual-closing-study" || y.isVerifiedCompletedProject) {
+      issues.push({
+        scope: "yourSpaceContent",
+        message: "Your Space chapter imagery must remain classified as a conceptual closing study.",
+      });
+    }
+    if (!mediaIds.has(y.mediaId)) {
+      issues.push({ scope: "yourSpaceContent", message: `Unknown mediaId "${y.mediaId}" on Your Space chapter.` });
+    }
+    if (bundle.homepageAssets && !hpIds.has(y.homepageAssetId)) {
+      issues.push({
+        scope: "yourSpaceContent",
+        message: `Unknown homepageAssetId "${y.homepageAssetId}" on Your Space chapter.`,
+      });
     }
   }
 

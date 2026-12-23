@@ -415,3 +415,50 @@ export interface DetailsChapterContent {
   collectionDisclosure: string;
   studies: MaterialJournalStudy[];
 }
+
+export interface StudioProcessStage {
+  id: string;
+  stepNumber: string;
+  title: string;
+  description: string;
+  status: VerificationStatus;
+}
+
+export interface StudioChapterContent {
+  chapterLabel: string;
+  secondaryLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingCopy: string;
+  imageCaption: string;
+  homepageAssetId: string;
+  mediaId: string;
+  processTitle: string;
+  processDisclosure: string;
+  processStages: StudioProcessStage[];
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+  classification: "conceptual-studio-study";
+  isVerifiedCompletedProject: false;
+  status: VerificationStatus;
+}
+
+export interface YourSpaceChapterContent {
+  chapterLabel: string;
+  secondaryLabel: string;
+  headingLine1: string;
+  headingLine2: string;
+  supportingCopy: string;
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  secondaryCtaLabel: string;
+  secondaryCtaHref: string;
+  imageCaption: string;
+  homepageAssetId: string;
+  mediaId: string;
+  classification: "conceptual-closing-study";
+  isVerifiedCompletedProject: false;
+  status: VerificationStatus;
+}
