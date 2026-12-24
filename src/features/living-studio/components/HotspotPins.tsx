@@ -141,13 +141,13 @@ export function HotspotOverlayPins({
             aria-expanded={isActive}
             onClick={() => onSelectHotspot(spot)}
             style={{ display: "none", left: 0, top: 0 }}
-            className="group pointer-events-auto absolute min-h-[44px] min-w-[44px] items-center justify-center focus:outline-none data-[featured=false]:opacity-55 hover:data-[featured=false]:opacity-100"
+            className="group pointer-events-auto absolute min-h-[44px] min-w-[44px] items-center justify-center focus:outline-none data-[featured=false]:opacity-75 hover:data-[featured=false]:opacity-100"
           >
             <span
-              className={`flex h-7 w-7 items-center justify-center rounded-full border transition-transform duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#F5F3EE] ${
+              className={`flex h-7 w-7 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.45)] transition-transform duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#F5F3EE] ${
                 isActive
                   ? "scale-110 border-[#F5F3EE] bg-[#F5F3EE] text-[#151513]"
-                  : "border-[#F5F3EE]/85 bg-[#151513]/75 text-[#F5F3EE] group-hover:scale-110 group-hover:border-[#F5F3EE]"
+                  : "border-[#F5F3EE]/95 bg-[#151513]/85 text-[#F5F3EE] group-hover:scale-110 group-hover:border-[#F5F3EE]"
               }`}
             >
               <span

@@ -44,7 +44,7 @@ export function PhotographicFallbackView({
 
   return (
     <section
-      aria-label="Living Studio Photographic Walkthrough"
+      aria-label="Living Studio Architectural Render Walkthrough"
       data-photographic-tour="true"
       className="min-h-[82svh] w-full bg-[#151513] px-5 py-8 text-[#F5F3EE] sm:px-8 lg:px-14 lg:py-12"
     >
@@ -52,7 +52,7 @@ export function PhotographicFallbackView({
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#35332F] pb-4">
           <div className="space-y-1">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A49B8C]">
-              Architectural Study · Photographic Walkthrough ({current.stepNumber} / 0
+              Architectural Render Walkthrough · Conceptual Visual Tour ({current.stepNumber} / 0
               {GUIDED_CAMERA_STOPS.length})
             </p>
             {notice && <p className="text-xs text-[#DDD8CF]">{notice}</p>}
@@ -92,7 +92,7 @@ export function PhotographicFallbackView({
                 />
               </div>
               <figcaption className="text-[11px] tracking-[0.08em] text-[#A49B8C]">
-                Conceptual spatial viewpoint {current.stepNumber} of 0
+                Conceptual 3D architectural render — Viewpoint {current.stepNumber} of 0
                 {GUIDED_CAMERA_STOPS.length}
               </figcaption>
             </figure>

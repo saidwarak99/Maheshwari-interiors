@@ -73,8 +73,8 @@ export const EDITABLE_STUDIO_ELEMENTS: EditableElementSpec[] = [
     colorLabel: "Upholstery Tone",
     bounds: { minX: -4.2, maxX: 4.1, minZ: -2.8, maxZ: 2.9 },
     defaultOverride: {
-      color: "#EAE2D6",
-      secondaryColor: "#C9C2B4",
+      color: "#D8CFC3",
+      secondaryColor: "#8E8A7A",
       position: [-1.25, 0, 0.85],
       rotationYDeg: 90,
       scale: 1,
@@ -207,7 +207,7 @@ export const EDITABLE_STUDIO_ELEMENTS: EditableElementSpec[] = [
     scalable: false,
     colorLabel: "Stone Tone",
     defaultOverride: {
-      color: "#ECE5D8",
+      color: "#F0EBE1",
       position: [0, 0, 0],
       rotationYDeg: 0,
       scale: 1,

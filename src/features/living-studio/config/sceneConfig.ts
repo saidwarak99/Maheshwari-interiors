@@ -41,19 +41,26 @@ export const DRACO_DECODER_PATH = "/draco/";
 export const STUDIO_RUNTIME_ASSETS = {
   environmentHdr: "/living-studio/environments/glasshouse_interior_1k.hdr",
   models: {
-    armChair: "/living-studio/models/modern-arm-chair-01.glb",
+    armChair: "/living-studio/models/mid-century-lounge-chair.glb",
     coffeeTable: "/living-studio/models/modern-coffee-table-01.glb",
     woodenCabinet: "/living-studio/models/modern-wooden-cabinet.glb",
     diningChair: "/living-studio/models/dining-chair-02.glb",
     pendantLamp: "/living-studio/models/modern-ceiling-lamp-01.glb",
     ceramicVase: "/living-studio/models/ceramic-vase-02.glb",
     pottedPlant: "/living-studio/models/potted-plant-02.glb",
+    courtyardTree: "/living-studio/models/courtyard-pachira-01.glb",
+    courtyardShrub: "/living-studio/models/courtyard-shrub-02.glb",
   },
   textures: {
     travertine: {
       color: "/living-studio/textures/travertine-honed-color.webp",
       normal: "/living-studio/textures/travertine-honed-normal.webp",
       roughness: "/living-studio/textures/travertine-honed-roughness.webp",
+    },
+    travertineWall: {
+      color: "/living-studio/textures/travertine-wall-color.webp",
+      normal: "/living-studio/textures/travertine-wall-normal.webp",
+      roughness: "/living-studio/textures/travertine-wall-roughness.webp",
     },
     plaster: {
       color: "/living-studio/textures/mineral-plaster-color.webp",
@@ -164,6 +171,8 @@ export interface StudioGuidedStop {
   description: string;
   position: [number, number, number];
   target: [number, number, number];
+  mobilePosition?: [number, number, number];
+  mobileTarget?: [number, number, number];
   fovDesktop: number;
   fovMobile: number;
   transitionSeconds: number;
@@ -190,11 +199,13 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
     label: "Architectural Entrance",
     zoneLabel: "Zone 01 · Arrival Threshold",
     description:
-      "Walnut pivot door and travertine surround opening into the sunlit pavilion.",
+      "Walnut pivot door and honed travertine jambs opening onto the living pavilion.",
     position: [-2.88, 1.54, 5.62],
     target: [-1.85, 1.22, -0.55],
+    mobilePosition: [-3.02, 1.54, 5.45],
+    mobileTarget: [-2.05, 1.20, -0.80],
     fovDesktop: 48,
-    fovMobile: 56,
+    fovMobile: 58,
     transitionSeconds: 1.5,
     fallbackImageSrc: "/images/studio/atelier-studio-01-entrance-1344w.webp",
     hotspotIds: ["hotspot-walnut-joinery", "hotspot-travertine-floor"],
@@ -205,11 +216,13 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
     label: "Living Pavilion",
     zoneLabel: "Zone 02 · Open Residence",
     description:
-      "Tailored oatmeal-linen seating bathed in north daylight and garden views.",
+      "Tailored oatmeal-linen seating framed by travertine stonework and garden views.",
     position: [-3.25, 1.50, 2.75],
     target: [1.15, 0.98, -0.85],
+    mobilePosition: [-3.45, 1.56, 2.95],
+    mobileTarget: [0.65, 0.90, -0.25],
     fovDesktop: 44,
-    fovMobile: 52,
+    fovMobile: 56,
     transitionSeconds: 1.55,
     fallbackImageSrc: "/images/studio/atelier-studio-02-living-1344w.webp",
     hotspotIds: ["hotspot-travertine-floor", "hotspot-linen-upholstery", "hotspot-glass-profiles"],
@@ -220,11 +233,13 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
     label: "Material Experience",
     zoneLabel: "Zone 02 · Tactile Craft",
     description:
-      "Piped linen weave, honed stone grain, and smoked oak joinery in close detail.",
+      "Soft linen upholstery, ashlar honed travertine pavers, and oak table detail.",
     position: [1.05, 1.06, 2.52],
     target: [-0.52, 0.50, 0.72],
+    mobilePosition: [1.28, 1.18, 2.75],
+    mobileTarget: [-0.55, 0.48, 0.75],
     fovDesktop: 38,
-    fovMobile: 46,
+    fovMobile: 50,
     transitionSeconds: 1.4,
     fallbackImageSrc: "/images/materials/material-03-tactile-fabrics-1152w.webp",
     hotspotIds: ["hotspot-linen-upholstery", "hotspot-travertine-floor"],
@@ -238,8 +253,10 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
       "Chamfered oak pedestal dining beneath an opal luminaire facing the courtyard.",
     position: [0.42, 1.48, -0.22],
     target: [-2.85, 1.08, -2.50],
+    mobilePosition: [0.65, 1.56, 0.65],
+    mobileTarget: [-2.85, 1.02, -2.50],
     fovDesktop: 44,
-    fovMobile: 52,
+    fovMobile: 55,
     transitionSeconds: 1.55,
     fallbackImageSrc: "/images/studio/atelier-studio-03-dining-1344w.webp",
     hotspotIds: ["hotspot-oak-dining", "hotspot-architectural-lighting", "hotspot-glass-profiles"],
@@ -250,11 +267,13 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
     label: "Architectural Craftsmanship",
     zoneLabel: "Zone 04 · Joinery & Light",
     description:
-      "Fluted smoked-walnut slats, recessed warm LED light coves, and honed stone.",
+      "Fluted smoked-walnut slats, warm LED light coves, and vein-cut travertine stone.",
     position: [2.45, 1.42, 1.48],
     target: [5.38, 1.24, -0.58],
+    mobilePosition: [1.85, 1.44, 1.35],
+    mobileTarget: [5.35, 1.18, -0.50],
     fovDesktop: 38,
-    fovMobile: 46,
+    fovMobile: 52,
     transitionSeconds: 1.45,
     fallbackImageSrc: "/images/materials/material-02-timber-joinery-864w.webp",
     hotspotIds: ["hotspot-walnut-joinery", "hotspot-architectural-lighting"],
@@ -265,11 +284,13 @@ export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
     label: "Closing Overview",
     zoneLabel: "Zones 01–04 · Unified Flow",
     description:
-      "Continuous spatial progression uniting threshold, living lounge, dining, and courtyard.",
+      "Continuous architectural vista uniting entrance, lounge, dining, and courtyard.",
     position: [4.85, 1.74, 3.45],
     target: [-1.45, 0.96, -0.75],
+    mobilePosition: [4.95, 1.82, 3.55],
+    mobileTarget: [-1.25, 0.95, -0.65],
     fovDesktop: 49,
-    fovMobile: 56,
+    fovMobile: 60,
     transitionSeconds: 1.65,
     fallbackImageSrc: "/images/studio/atelier-studio-04-overview-1344w.webp",
     hotspotIds: ["hotspot-travertine-floor", "hotspot-oak-dining", "hotspot-glass-profiles"],
@@ -282,7 +303,7 @@ export const ARCHITECTURAL_HOTSPOTS: StudioHotspotItem[] = [
     title: "Honed Travertine Flooring",
     category: "Natural Stone",
     detail:
-      "Matte-honed limestone flooring runs seamlessly across every zone, absorbing glare while anchoring warm walnut joinery.",
+      "Pale matte-honed ashlar travertine stone pavers run seamlessly across the pavilion, softening glare while anchoring warm walnut joinery.",
     anchor: [2.15, 0.04, -1.65],
     stopId: "stop-living",
     photoSrc: "/images/materials/material-01-natural-stone-1152w.webp",

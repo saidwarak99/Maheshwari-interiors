@@ -149,7 +149,7 @@ export function StudioHud({
                   }}
                   className="flex min-h-[40px] w-full items-center justify-between px-3 text-left text-[11px] uppercase tracking-[0.11em] text-[#DDD8CF] hover:bg-[#23211E] hover:text-[#F5F3EE]"
                 >
-                  Photographic Tour
+                  Render Walkthrough
                 </button>
                 {fullscreenSupported && (
                   <button
@@ -417,7 +417,7 @@ export function StudioHud({
                 }}
                 className="min-h-[42px] flex-1 border border-[#35332F] px-2.5 text-[10px] uppercase tracking-[0.1em] text-[#DDD8CF]"
               >
-                Photo Mode
+                Visual Tour
               </button>
             </div>
           </div>

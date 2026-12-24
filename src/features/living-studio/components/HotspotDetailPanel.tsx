@@ -46,7 +46,7 @@ export function HotspotDetailPanel({
       aria-modal="false"
       aria-label={hotspot.title}
       data-hotspot-drawer="true"
-      className="fixed inset-x-0 bottom-0 z-40 max-h-[62svh] overflow-y-auto border-t border-[#45423D] bg-[#151513] p-5 text-[#F5F3EE] lg:inset-y-20 lg:left-auto lg:right-6 lg:bottom-24 lg:max-h-none lg:w-[360px] lg:border"
+      className="fixed inset-x-0 bottom-0 z-40 max-h-[52svh] overflow-y-auto border-t border-[#45423D] bg-[#151513]/98 p-4 text-[#F5F3EE] shadow-2xl sm:p-5 lg:inset-y-20 lg:left-auto lg:right-6 lg:bottom-24 lg:max-h-none lg:w-[356px] lg:border"
     >
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3 border-b border-[#35332F] pb-3">

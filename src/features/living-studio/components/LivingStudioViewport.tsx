@@ -378,7 +378,7 @@ export default function LivingStudioViewport({
         ) : (
           <Canvas
             frameloop="demand"
-            shadows="percentage"
+            shadows="soft"
             dpr={[1, capability.recommendedDpr]}
             camera={{
               position: INITIAL_STUDIO_CAMERA.position,

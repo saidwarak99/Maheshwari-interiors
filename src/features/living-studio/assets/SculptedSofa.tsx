@@ -6,39 +6,86 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { StudioPbrSet } from "./useStudioTextures";
 
-function buildPart(
+interface SculptOptions {
+  crownHeight?: number;
+  pinchEdge?: number;
+  tiltSlope?: number;
+}
+
+/**
+ * Builds organically sculpted upholstery from segmented RoundedBoxGeometry with subtle
+ * pillow crowning, edge pinching, and tailored natural cushion sag so geometry never reads like stiff blocks.
+ */
+function buildSculptedCushion(
   args: [number, number, number, number, number],
   position: [number, number, number],
-  rotation: [number, number, number] = [0, 0, 0]
+  rotation: [number, number, number] = [0, 0, 0],
+  sculpt: SculptOptions = {}
 ): THREE.BufferGeometry {
-  const geo = new RoundedBoxGeometry(args[0], args[1], args[2], args[3], args[4]);
+  const [w, h, d, segs, radius] = args;
+  const { crownHeight = 0.018, pinchEdge = 0.012, tiltSlope = 0 } = sculpt;
+
+  const geo = new RoundedBoxGeometry(w, h, d, segs, radius);
   const nonIndexed = geo.index ? geo.toNonIndexed() : geo;
   if (geo !== nonIndexed) geo.dispose();
 
-  // Compute metric UVs so fabric weave renders crisply without stretching across cushions
   const posAttr = nonIndexed.getAttribute("position");
   const normAttr = nonIndexed.getAttribute("normal");
   const uvAttr = nonIndexed.getAttribute("uv");
-  const scale = 2.45;
+
+  const halfW = Math.max(0.01, w / 2);
+  const halfH = Math.max(0.01, h / 2);
+  const halfD = Math.max(0.01, d / 2);
+  const uvScale = 2.6;
+
   for (let i = 0; i < posAttr.count; i++) {
-    const px = posAttr.getX(i);
-    const py = posAttr.getY(i);
-    const pz = posAttr.getZ(i);
+    let px = posAttr.getX(i);
+    let py = posAttr.getY(i);
+    let pz = posAttr.getZ(i);
+
+    const ux = Math.min(1, Math.abs(px) / halfW);
+    const uy = Math.min(1, Math.abs(py) / halfH);
+    const uz = Math.min(1, Math.abs(pz) / halfD);
+
+    // Subtle pillow crown toward face center & slight organic pinch near perimeter
+    const centerBell = Math.cos(ux * Math.PI * 0.5) * Math.cos(uz * Math.PI * 0.5);
+    const signY = py >= 0 ? 1 : -0.45;
+    py += signY * crownHeight * centerBell;
+
+    // Gentle cushion belly softening along Z front/back
+    if (uy < 0.7) {
+      const belly = (1 - uy) * pinchEdge;
+      px *= 1 + belly * 0.12;
+      pz *= 1 + belly * 0.12;
+    }
+
+    // Optional ergonomic slope from back to front
+    if (tiltSlope !== 0) {
+      py += (pz / halfD) * tiltSlope;
+    }
+
+    posAttr.setXYZ(i, px, py, pz);
+
     const nx = Math.abs(normAttr.getX(i));
     const ny = Math.abs(normAttr.getY(i));
     if (ny > 0.6) {
-      uvAttr.setXY(i, px * scale, pz * scale);
+      uvAttr.setXY(i, px * uvScale, pz * uvScale);
     } else if (nx > 0.6) {
-      uvAttr.setXY(i, pz * scale, py * scale);
+      uvAttr.setXY(i, pz * uvScale, py * uvScale);
     } else {
-      uvAttr.setXY(i, px * scale, py * scale);
+      uvAttr.setXY(i, px * uvScale, py * uvScale);
     }
   }
-  uvAttr.needsUpdate = true;
 
-  const matrix = new THREE.Matrix4();
-  const quat = new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation));
-  matrix.compose(new THREE.Vector3(...position), quat, new THREE.Vector3(1, 1, 1));
+  posAttr.needsUpdate = true;
+  uvAttr.needsUpdate = true;
+  nonIndexed.computeVertexNormals();
+
+  const matrix = new THREE.Matrix4().compose(
+    new THREE.Vector3(...position),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation)),
+    new THREE.Vector3(1, 1, 1)
+  );
   nonIndexed.applyMatrix4(matrix);
   return nonIndexed;
 }
@@ -50,62 +97,130 @@ export interface SculptedSofaProps {
 }
 
 /**
- * Tailored contemporary Italian sofa crafted with separated plush cushions,
- * stitched shadow-gap piping grooves, angled lumbar pillows, and floating walnut plinth.
+ * Tailored contemporary Italian low-profile sofa featuring crown-sculpted cushions,
+ * soft rolled armrests, natural linen weave relief, tucked shadow-line piping, and splayed walnut feet.
  */
 export function SculptedSofa({
   textures,
-  upholsteryColor = "#D4C9BA",
-  bolsterColor = "#8B8878",
+  upholsteryColor = "#D8CFC3",
+  bolsterColor = "#8E8A7A",
 }: SculptedSofaProps) {
-  const normalScale = useMemo(() => new THREE.Vector2(0.95, 0.95), []);
+  const normalScale = useMemo(() => new THREE.Vector2(1.05, 1.05), []);
 
   const { plinthGeo, upholsteryGeo, seamTrimGeo, accentBolsterGeo } = useMemo(() => {
-    const plinth = buildPart([2.58, 0.10, 0.94, 2, 0.015], [0, 0.06, 0.01]);
+    // Floating recessed smoked-walnut architectural rail + 4 tapered round feet resting flush at Y=0
+    const plinthParts: THREE.BufferGeometry[] = [
+      buildSculptedCushion([2.54, 0.055, 0.90, 2, 0.014], [0, 0.095, 0.01], [0, 0, 0], {
+        crownHeight: 0,
+        pinchEdge: 0,
+      }),
+    ];
+    const footCoords: Array<[number, number]> = [
+      [-1.12, -0.34],
+      [1.12, -0.34],
+      [-1.12, 0.36],
+      [1.12, 0.36],
+    ];
+    for (const [fx, fz] of footCoords) {
+      const leg = new THREE.CylinderGeometry(0.026, 0.018, 0.075, 12).toNonIndexed();
+      leg.translate(fx, 0.0375, fz);
+      plinthParts.push(leg);
+    }
+    const plinth = mergeGeometries(plinthParts, false);
+    plinthParts.forEach((p) => p.dispose());
 
-    // Tailored structural shell + distinct separated seat & tilted backrest cushions
+    // Organic sculpted upholstery deck, rolled soft arms, crowned seat cushions, & pitched pillows
     const upholsteryParts: THREE.BufferGeometry[] = [
-      // Upholstered lower deck
-      buildPart([2.64, 0.16, 1.00, 3, 0.035], [0, 0.19, 0.02]),
-      // 3 Modular sculpted backrest shells with natural architectural gap separation (no proud strips)
-      buildPart([0.72, 0.48, 0.21, 3, 0.04], [-0.73, 0.46, -0.375]),
-      buildPart([0.72, 0.48, 0.21, 3, 0.04], [0.00, 0.46, -0.375]),
-      buildPart([0.72, 0.48, 0.21, 3, 0.04], [0.73, 0.46, -0.375]),
-      // Tailored corner wrap ends meeting armrests seamlessly
-      buildPart([0.23, 0.48, 0.21, 3, 0.04], [-1.205, 0.46, -0.375]),
-      buildPart([0.23, 0.48, 0.21, 3, 0.04], [1.205, 0.46, -0.375]),
-      // Tailored armrests with soft radius chamfer
-      buildPart([0.23, 0.36, 1.00, 3, 0.045], [-1.205, 0.41, 0.02]),
-      buildPart([0.23, 0.36, 1.00, 3, 0.045], [1.205, 0.41, 0.02]),
-      // 3 Deep plush seat cushions with visible spacing seams
-      buildPart([0.70, 0.155, 0.81, 4, 0.058], [-0.73, 0.348, 0.095]),
-      buildPart([0.70, 0.155, 0.81, 4, 0.058], [0.00, 0.348, 0.095]),
-      buildPart([0.70, 0.155, 0.81, 4, 0.058], [0.73, 0.348, 0.095]),
-      // 3 Soft pitched back pillows
-      buildPart([0.69, 0.37, 0.175, 4, 0.06], [-0.73, 0.56, -0.19], [-0.19, 0, 0]),
-      buildPart([0.69, 0.37, 0.175, 4, 0.06], [0.00, 0.56, -0.19], [-0.19, 0, 0]),
-      buildPart([0.69, 0.37, 0.175, 4, 0.06], [0.73, 0.56, -0.19], [-0.19, 0, 0]),
+      // Softly beveled lower upholstered deck
+      buildSculptedCushion([2.62, 0.145, 0.98, 3, 0.048], [0, 0.185, 0.02], [0, 0, 0], {
+        crownHeight: 0.008,
+        pinchEdge: 0.02,
+      }),
+      // Softly crowned tapered armrests
+      buildSculptedCushion([0.22, 0.34, 0.97, 3, 0.075], [-1.20, 0.40, 0.02], [0, 0, -0.04], {
+        crownHeight: 0.014,
+        pinchEdge: 0.04,
+      }),
+      buildSculptedCushion([0.22, 0.34, 0.97, 3, 0.075], [1.20, 0.40, 0.02], [0, 0, 0.04], {
+        crownHeight: 0.014,
+        pinchEdge: 0.04,
+      }),
+      // Sculpted segmented low-profile back shell (curved corners, never sharp rectangular bars)
+      buildSculptedCushion([0.74, 0.44, 0.21, 3, 0.068], [-0.73, 0.44, -0.37], [-0.05, 0, 0], {
+        crownHeight: 0.014,
+        pinchEdge: 0.03,
+      }),
+      buildSculptedCushion([0.74, 0.44, 0.21, 3, 0.068], [0.00, 0.44, -0.37], [-0.05, 0, 0], {
+        crownHeight: 0.014,
+        pinchEdge: 0.03,
+      }),
+      buildSculptedCushion([0.74, 0.44, 0.21, 3, 0.068], [0.73, 0.44, -0.37], [-0.05, 0, 0], {
+        crownHeight: 0.014,
+        pinchEdge: 0.03,
+      }),
+      buildSculptedCushion([0.24, 0.44, 0.22, 3, 0.075], [-1.19, 0.44, -0.36], [-0.05, 0.04, -0.03], {
+        crownHeight: 0.012,
+      }),
+      buildSculptedCushion([0.24, 0.44, 0.22, 3, 0.075], [1.19, 0.44, -0.36], [-0.05, -0.04, 0.03], {
+        crownHeight: 0.012,
+      }),
+      // 3 Plush deeply crowned seat cushions with subtle forward knee pitch
+      buildSculptedCushion([0.70, 0.145, 0.82, 4, 0.062], [-0.73, 0.34, 0.10], [0, 0, 0], {
+        crownHeight: 0.024,
+        pinchEdge: 0.05,
+        tiltSlope: 0.012,
+      }),
+      buildSculptedCushion([0.70, 0.145, 0.82, 4, 0.062], [0.00, 0.34, 0.10], [0, 0, 0], {
+        crownHeight: 0.024,
+        pinchEdge: 0.05,
+        tiltSlope: 0.012,
+      }),
+      buildSculptedCushion([0.70, 0.145, 0.82, 4, 0.062], [0.73, 0.34, 0.10], [0, 0, 0], {
+        crownHeight: 0.024,
+        pinchEdge: 0.05,
+        tiltSlope: 0.012,
+      }),
+      // 3 Pillowy tufted-feel loose back cushions with rolled crown centers
+      buildSculptedCushion([0.69, 0.36, 0.18, 4, 0.072], [-0.73, 0.54, -0.18], [-0.21, 0, 0], {
+        crownHeight: 0.028,
+        pinchEdge: 0.06,
+      }),
+      buildSculptedCushion([0.69, 0.36, 0.18, 4, 0.072], [0.00, 0.54, -0.18], [-0.21, 0, 0], {
+        crownHeight: 0.028,
+        pinchEdge: 0.06,
+      }),
+      buildSculptedCushion([0.69, 0.36, 0.18, 4, 0.072], [0.73, 0.54, -0.18], [-0.21, 0, 0], {
+        crownHeight: 0.028,
+        pinchEdge: 0.06,
+      }),
     ];
 
     const upholstery = mergeGeometries(upholsteryParts, false);
-    for (const p of upholsteryParts) p.dispose();
+    upholsteryParts.forEach((p) => p.dispose());
 
-    // Subtle recessed tailoring seams strictly along horizontal deck & seat cushion gaps
+    // Subtle tucked welt piping under seat cushions
     const seamParts: THREE.BufferGeometry[] = [
-      buildPart([2.20, 0.012, 0.96, 1, 0.004], [0, 0.268, 0.02]),
-      buildPart([0.012, 0.08, 0.76, 1, 0.004], [-0.365, 0.33, 0.09]),
-      buildPart([0.012, 0.08, 0.76, 1, 0.004], [0.365, 0.33, 0.09]),
+      buildSculptedCushion([2.18, 0.012, 0.94, 2, 0.005], [0, 0.258, 0.02], [0, 0, 0], {
+        crownHeight: 0,
+        pinchEdge: 0,
+      }),
     ];
     const seams = mergeGeometries(seamParts, false);
-    for (const s of seamParts) s.dispose();
+    seamParts.forEach((s) => s.dispose());
 
-    // Layered moss-taupe bolster pillows
+    // Two soft crowned accent throw pillows
     const bolsterParts = [
-      buildPart([0.44, 0.26, 0.125, 3, 0.048], [-0.91, 0.49, -0.05], [-0.16, 0.44, 0.08]),
-      buildPart([0.44, 0.26, 0.125, 3, 0.048], [0.91, 0.49, -0.05], [-0.16, -0.44, -0.08]),
+      buildSculptedCushion([0.44, 0.28, 0.135, 3, 0.062], [-0.90, 0.48, -0.04], [-0.18, 0.48, 0.08], {
+        crownHeight: 0.026,
+        pinchEdge: 0.05,
+      }),
+      buildSculptedCushion([0.44, 0.28, 0.135, 3, 0.062], [0.90, 0.48, -0.04], [-0.18, -0.48, -0.08], {
+        crownHeight: 0.026,
+        pinchEdge: 0.05,
+      }),
     ];
     const bolster = mergeGeometries(bolsterParts, false);
-    for (const p of bolsterParts) p.dispose();
+    bolsterParts.forEach((p) => p.dispose());
 
     return {
       plinthGeo: plinth,
@@ -126,7 +241,7 @@ export function SculptedSofa({
 
   return (
     <group name="conceptual-sculpted-sofa">
-      {/* Recessed smoked walnut floating plinth */}
+      {/* Recessed smoked walnut floating plinth & splayed feet */}
       <mesh geometry={plinthGeo} receiveShadow castShadow>
         <meshStandardMaterial
           map={textures.smokedWalnut.map}
@@ -134,11 +249,11 @@ export function SculptedSofa({
           roughnessMap={textures.smokedWalnut.roughnessMap}
           roughness={0.78}
           metalness={0.04}
-          envMapIntensity={0.35}
+          envMapIntensity={0.32}
         />
       </mesh>
 
-      {/* Main textured oatmeal-linen upholstery with heightened weave normals */}
+      {/* Main organically sculpted textured linen upholstery */}
       <mesh geometry={upholsteryGeo} castShadow receiveShadow>
         <meshStandardMaterial
           color={upholsteryColor}
@@ -147,16 +262,16 @@ export function SculptedSofa({
           normalScale={normalScale}
           roughnessMap={textures.oatmealLinen.roughnessMap}
           roughness={0.96}
-          envMapIntensity={0.28}
+          envMapIntensity={0.25}
         />
       </mesh>
 
-      {/* Tailored shadow-gap French piping trim */}
+      {/* Tailored recessed deck piping reveal */}
       <mesh geometry={seamTrimGeo} receiveShadow>
         <meshStandardMaterial color="#8A8277" roughness={0.95} envMapIntensity={0.2} />
       </mesh>
 
-      {/* Muted sage-taupe accent pillows */}
+      {/* Muted sage-taupe throw pillows */}
       <mesh geometry={accentBolsterGeo} castShadow receiveShadow>
         <meshStandardMaterial
           color={bolsterColor}
@@ -165,7 +280,7 @@ export function SculptedSofa({
           normalScale={normalScale}
           roughnessMap={textures.oatmealLinen.roughnessMap}
           roughness={0.96}
-          envMapIntensity={0.26}
+          envMapIntensity={0.24}
         />
       </mesh>
     </group>

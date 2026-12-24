@@ -76,17 +76,14 @@ export function CameraChoreographer({
     if (devPreset) return; // Dev preset takes precedence when active
 
     const controls = controlsRef.current;
-    const basePos = new THREE.Vector3(...activeStop.position);
-    const baseTarget = new THREE.Vector3(...activeStop.target);
-    const targetFov = isMobileViewport ? activeStop.fovMobile : activeStop.fovDesktop;
+    const stopPos =
+      isMobileViewport && activeStop.mobilePosition ? activeStop.mobilePosition : activeStop.position;
+    const stopTarget =
+      isMobileViewport && activeStop.mobileTarget ? activeStop.mobileTarget : activeStop.target;
 
-    // Subtle pull-back on portrait mobile so tall edges fit cleanly inside HUD bounds
-    if (isMobileViewport) {
-      const pullDir = basePos.clone().sub(baseTarget).normalize();
-      basePos.addScaledVector(pullDir, 0.35);
-      basePos.x = THREE.MathUtils.clamp(basePos.x, -5.05, 5.05);
-      basePos.z = THREE.MathUtils.clamp(basePos.z, -3.85, 3.85);
-    }
+    const basePos = new THREE.Vector3(...stopPos);
+    const baseTarget = new THREE.Vector3(...stopTarget);
+    const targetFov = isMobileViewport ? activeStop.fovMobile : activeStop.fovDesktop;
 
     const snapImmediately = isFirstStopSyncRef.current || prefersReducedMotion;
     isFirstStopSyncRef.current = false;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment } from "@react-three/drei";
+import { ContactShadows, Environment } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
@@ -75,6 +75,10 @@ function ShadowMapStabilizer({ sceneRevision }: { sceneRevision: number }) {
       if (settledFrames.current === 4) {
         state.gl.shadowMap.autoUpdate = false;
       }
+    } else if (settledFrames.current === 4) {
+      settledFrames.current = 5;
+      state.gl.shadowMap.autoUpdate = false;
+      state.invalidate();
     }
   });
 
@@ -82,19 +86,54 @@ function ShadowMapStabilizer({ sceneRevision }: { sceneRevision: number }) {
 }
 
 function TelemetryProbe({ onTelemetry }: { onTelemetry?: (stats: RenderTelemetry) => void }) {
-  const lastReportRef = useRef(0);
+  const lastReportAtRef = useRef(0);
+  const prevShadowActiveRef = useRef(true);
+  const latestRef = useRef<RenderTelemetry | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   useFrame((state) => {
-    if (!onTelemetry) return;
-    const now = state.clock.getElapsedTime();
-    if (now - lastReportRef.current < 0.35 && lastReportRef.current > 0) return;
-    lastReportRef.current = now;
-    onTelemetry({
+    const shadowActive = Boolean(state.gl.shadowMap.autoUpdate);
+    // R3F useFrame runs before WebGLRenderer.render(); skip whenever the previous tick baked shadows
+    const skipForShadowTick = shadowActive || prevShadowActiveRef.current;
+    prevShadowActiveRef.current = shadowActive;
+    if (!onTelemetry || skipForShadowTick || state.gl.info.render.calls < 10) return;
+
+    const sample: RenderTelemetry = {
       drawCalls: state.gl.info.render.calls,
       triangles: state.gl.info.render.triangles,
       geometries: state.gl.info.memory.geometries,
       textures: state.gl.info.memory.textures,
-    });
+    };
+    latestRef.current = sample;
+
+    const nowMs = performance.now();
+    if (nowMs - lastReportAtRef.current >= 220) {
+      lastReportAtRef.current = nowMs;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      onTelemetry(sample);
+      return;
+    }
+
+    if (timerRef.current === null) {
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null;
+        if (latestRef.current) {
+          lastReportAtRef.current = performance.now();
+          onTelemetry(latestRef.current);
+        }
+      }, 240);
+    }
   });
 
   return null;
@@ -203,16 +242,17 @@ function SceneContent({
 
   return (
     <group ref={rootGroupRef}>
-      {/* Calibrated CC0 Poly Haven Daylight Interior HDRI IBL (prevents washed-out blowout) */}
-      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.36} />
+      {/* Calibrated CC0 Poly Haven Daylight Interior HDRI IBL */}
+      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.34} />
 
-      {/* Crisp grazing warm daylight casting pergola & mullion shadows across honed stone */}
+      {/* Soft-edged architectural grazing daylight through courtyard pergola */}
       <directionalLight
         position={[-2.6, 4.4, -7.2]}
-        intensity={2.45}
-        color="#FFF1DC"
+        intensity={2.35}
+        color="#FFF3E0"
         castShadow
         shadow-mapSize={[2048, 2048]}
+        shadow-radius={3.5}
         shadow-bias={-0.0003}
         shadow-normalBias={0.02}
         shadow-camera-left={-6.8}
@@ -223,8 +263,21 @@ function SceneContent({
         shadow-camera-far={20.0}
       />
 
-      {/* Restrained architectural bounce preserve natural light-to-shadow falloff */}
-      <hemisphereLight args={["#F5F2EB", "#9E9587", 0.34]} />
+      {/* Restrained architectural bounce preserving light-to-shadow depth */}
+      <hemisphereLight args={["#F5F2EB", "#9A9183", 0.34]} />
+
+      {/* Static single-frame ContactShadows grounding all furniture legs & plinths onto stone */}
+      <ContactShadows
+        key={`contact-${sceneRevision}`}
+        frames={1}
+        resolution={512}
+        opacity={0.34}
+        blur={2.4}
+        far={1.25}
+        scale={[12, 9]}
+        position={[0, 0.002, 0]}
+        color="#231F19"
+      />
 
       {/* Warm opal pendant downlight & indirect Zone 04 recessed glow */}
       <pointLight

@@ -1,8 +1,8 @@
-# Living Studio Asset Optimization Report — Phase 5B.1 / 5B.2
+# Living Studio Asset Optimization Report — Phase 5D
 
 **Audit Date:** 2026-12-24  
-**Scope:** Raw CC0 3D furniture models, PBR material textures, HDRI lighting map, Draco decoder hosting, Phase 5B.2 draw-call merging, and rendered Atelier preview frames  
-**Manifest:** `docs/living-studio/LIVING_STUDIO_ASSET_MANIFEST.json`
+**Scope:** CC0 3D furniture & courtyard flora models, honed/vein-cut travertine & architectural PBR textures, HDRI IBL lighting map, Draco decoder hosting, `InstancedMesh` + `BufferGeometryUtils.mergeGeometries` draw-call reduction, static contact shadow baking, and rendered Atelier stills  
+**Manifest:** [LIVING_STUDIO_ASSET_MANIFEST.json](file:///C:/Users/sravy/OneDrive/Desktop/Interiors/docs/living-studio/LIVING_STUDIO_ASSET_MANIFEST.json)
 
 ---
 
@@ -10,37 +10,39 @@
 
 | Category | Raw Source Size | Runtime Format | Optimized Disk Size | Budget Compliance |
 | --- | --- | --- | --- | --- |
-| **7 CC0 Hero Models** | `11.58 MB` (`11,626,852` B across glTF+bin+JPGs) | Binary `.glb` (`Draco` + `WebP <=512px`) | **`609,800` B** (`~595.5 KB`) | **-94.8% reduction** |
-| **5 PBR Texture Sets (15 Maps)** | `14.94 MB` (`14,936,848` B raw JPG/ZIPs) | `WebP` (`1024px` wood/stone albedo; `512px` normal/roughness/plaster/linen) | **`398,654` B** (`~389.3 KB`) | **-97.3% reduction** |
-| **1 Interior Daylight HDRI** | `1.56 MB` (`1,636,636` B) | `1K` RGBE Radiance `.hdr` | **`1,636,636` B** (`~1.56 MB`) | Verified on disk |
-| **Total Scene Assets** | `28.20 MB` | Runtime disk sum | **`2,645,090` B** (`~2.52 MB`) | Inside `< 3.8 MB` target |
-| **Live Browser Transfer (`next start`)** | Including local `/draco/*.wasm` & headers | Verified CDP `Network.loadingFinished` | **`2,696,036` B** (`~2.57 MB`) | **Under `3.8 MB` target & `4.5 MB` cap** |
+| **9 CC0 3D Models (`2` instanced flora + `7` interior)** | `18,121,093` B (`~17.28 MB` across glTF+bin+JPGs) | Binary `.glb` (`Draco` + `WebP <=512px`) | **`795,868` B** (`~777.2 KB`) | **-95.6% reduction** |
+| **6 PBR Texture Sets (`18` Maps from `5` CC0 sources)** | `15,159,571` B (`~14.46 MB` raw JPG/ZIPs) | `WebP` (`1024px` wood/stone albedo; `512px` normal/roughness/plaster/linen) | **`397,354` B** (`~388.0 KB`) | **-97.4% reduction** |
+| **1 Interior Daylight HDRI** | `1,636,636` B (`~1.56 MB`) | `1K` RGBE Radiance `.hdr` | **`1,636,636` B** (`~1.56 MB`) | Verified on disk |
+| **Total Scene Assets** | `34,917,300` B (`~33.30 MB`) | Runtime disk sum | **`2,829,858` B** (`~2.70 MB`) | **Well inside `< 3.8 MB` target** |
 
 ---
 
-## 2. Geometry & Draw-Call Optimization Techniques
+## 2. Phase 5D Geometry & Asset Replacements
 
-1. **`gltf-transform` + `meshoptimizer` Simplification (`weld` + `simplify` + `draco`):**
-   - `potted_plant_02`: `69,806` -> **`5,570` triangles** (`2.63 MB` -> `151.6 KB`).
-   - `dining_chair_02`: `22,013` -> **`2,421` triangles** (`921.1 KB` -> `66.0 KB`); rendered as **4 instances via `THREE.InstancedMesh`** (`1` draw call).
-   - `modern_wooden_cabinet`: `24,976` -> **`12,008` triangles** (`2.86 MB` -> `118.0 KB`).
-   - `ceramic_vase_02`: `11,128` -> **`2,782` triangles** (`750.2 KB` -> `62.7 KB`).
-   - `modern_ceiling_lamp_01`: `5,602` -> **`3,450` triangles** (`436.1 KB` -> `56.0 KB`).
-   - `modern_arm_chair_01`: **`8,916` triangles** (`2.70 MB` -> `109.0 KB`).
-   - `modern_coffee_table_01`: **`4,504` triangles** (`1.33 MB` -> `46.4 KB`).
-2. **Architectural Instancing & Selective Shadow Casting (`ArchitecturalShell.tsx`, `HeroAssets.tsx`):**
-   - East fluted walnut wall slats (`19` slats -> **`1` `InstancedMesh`** draw call) and North curtain-wall mullions (`6` mullions -> **`1` `InstancedMesh`** draw call).
-   - Non-critical floor/ceiling/back-walls and tiny table decor set `castShadow={false}` so real-time shadow mapping renders only key silhouette blockers.
-4. **Phase 5B.2 Geometry Merging & Shadow Map Stabilization (`SculptedSofa.tsx`, `ArchitecturalShell.tsx`, `LivingStudioSceneGraph.tsx`):**
-   - `SculptedSofa.tsx`: Combined contoured seat cushions, angled backrest pillows, cylindrical lumbar bolsters, tapered arms, and walnut plinth via `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` into **3 draw calls** instead of 15+ separate primitive meshes.
-   - `ArchitecturalShell.tsx`: Merged mineral plaster envelope (`1` draw call), travertine jambs & East slab (`1` draw call), instanced fluted walnut slats (`1` call), and instanced north mullions (`1` call).
-   - `ShadowMapStabilizer`: Renders directional sun shadow map for the first 4 frames on mount, then sets `gl.shadowMap.autoUpdate = false` so pointer dragging & demand-rendered camera movement keep total scene draw calls between **`13` and `28`** across all 6 stops (vs `<= 45` target) and `9,914–43,900` triangles (`<= 85,000` target).
-5. **Phase 5B.2 Homepage Rendered Stills (`public/images/studio/atelier-studio-*.webp`):**
-   - Captured 4 clean UI-free views directly from `/living-studio?capture=1` and exported responsive WebP variants (`480w`, `768w`, `1080w`, `1344w`, `12.9–48.7 KB` per `1344w` frame) so Homepage Chapter 05 showcases genuine 3D studio renders with zero homepage WebGL/GLB requests.
+1. **Courtyard Botanical Flora (`CourtyardExterior.tsx` — Poly Haven CC0):**
+   - `courtyard-pachira-01.glb` (`pachira_aquatica_01`, `5,138,831` B raw -> **`144,488` B**, **`11,860` tris** via Draco + `256px` WebP + `simplify 0.16`): Rendered as **2 instanced instances via `THREE.InstancedMesh`** (`alphaTest: 0.42`, `DoubleSide`).
+   - `courtyard-shrub-02.glb` (`shrub_02`, `1,966,425` B raw -> **`62,476` B**, **`3,636` tris** via Draco + `256px` WebP + `simplify 0.14`): Rendered as **4 instanced border clusters in 1 GPU draw call** via `THREE.InstancedMesh`.
+   - Rejected `tree_small_02` (`95.1 MB` `.bin` / `2M+` vertices) due to budget overflow.
+2. **Lounge Chair Upgrade (`HeroAssets.tsx` — Poly Haven CC0):**
+   - Replaced `modern_arm_chair_01` (`109,020` B · `8,916` tris) with **`mid-century-lounge-chair.glb`** (`2,087,019` B raw -> **`88,124` B** · **`3,996` tris**), reducing asset weight by `20,896` B and triangle load by `4,920` triangles while adding walnut shell & cognac leather realism.
+3. **Retained Interior Models (`HeroAssets.tsx` — Poly Haven CC0):**
+   - `modern-wooden-cabinet.glb` (`118,048` B · `12,008` tris)
+   - `dining-chair-02.glb` (`66,032` B · `2,421` tris; **4 instanced via `InstancedMesh`** = `1` draw call)
+   - `modern-ceiling-lamp-01.glb` (`56,016` B · `3,450` tris)
+   - `ceramic-vase-02.glb` (`62,692` B · `2,782` tris)
+   - `modern-coffee-table-01.glb` (`46,424` B · `4,504` tris)
+   - `potted-plant-02.glb` (`151,568` B · `5,570` tris)
 
 ---
 
-## 3. Material & Creative Inspection Corrections Applied
+## 3. Texture & Procedural Architecture Refinements
 
-- Rejected initially tested ambientCG `Fabric061` (checkered plaid tweed pattern) and `PaintedPlaster017` (cracked cool grey) after individual visual inspection; replaced cleanly with verified CC0 Poly Haven **`rough_linen`** (warm oatmeal weave) and **`beige_wall_001`** (warm mineral plaster lifted `1.52×` to match `Warm Ivory #F5F3EE`).
-- Set matte architectural roughness (`0.92–0.95`, `metalness: 0.0`) on travertine flooring and feature slabs and removed point light hotspots facing stone panels to prevent artificial plastic glossiness.
+- **Travertine Separation (`ambientCG Travertine001` — `3,515,593` B raw ZIP):**
+  - `travertine-honed-{color,normal,roughness}.webp` (**`20,746` B** combined): Desaturated pale alabaster staggered ashlar pavers (`4.6 × 3.4` repeat, `roughness: 0.96`).
+  - `travertine-wall-{color,normal,roughness}.webp` (**`44,280` B** combined): Warm vein-cut monolithic slabs (`1.5 × 1.5` repeat, `roughness: 0.92`) on Zone 04 feature wall and entrance jambs.
+- **Architectural Draw-Call Merging (`ArchitecturalShell.tsx`, `SculptedSofa.tsx`, `LivingStudioSceneGraph.tsx`):**
+  - `SculptedSofa.tsx`: Crowned vertex-sculpted cushion geometry (`RoundedBoxGeometry` deformed in normalized X/Z/edge pinch with `segs 4` seats / `3` backs), splayed walnut legs, and linen upholstery (`uvScale = 2.6`) merged cleanly into **3 draw calls**.
+  - `ArchitecturalShell.tsx`: Merged wall/floor `1.8cm` recessed shadow-gap skirting into `mergedNorthSillsGeo` and consolidated fluted walnut slats (`1` `InstancedMesh`) + curtain-wall mullions (`1` `InstancedMesh`) + linen artwork backing.
+  - `ContactShadows` (`frames={1}`, `512px`, `opacity: 0.34`, `blur: 2.4`) + `ShadowMapStabilizer` (bakes `2048px` directional shadow map for frames 1–4 then freezes `shadowMap.autoUpdate = false`).
+- **Homepage & Walkthrough Renders (`public/images/studio/atelier-studio-*.webp`):**
+  - Regenerated all 4 UI-free WebGL frames (`480w`, `768w`, `1080w`, `1344w`, **`570,232` B** across all 16 files; `35.3–77.0 KB` per `1344w` frame) so Homepage Chapter 05 showcases Phase 5D visuals with zero homepage WebGL/GLB requests.

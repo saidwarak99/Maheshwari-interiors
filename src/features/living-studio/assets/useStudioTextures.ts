@@ -12,7 +12,8 @@ export interface PbrMaterialMaps {
 }
 
 export interface StudioPbrSet {
-  travertine: PbrMaterialMaps;
+  travertineFloor: PbrMaterialMaps;
+  travertineWall: PbrMaterialMaps;
   plaster: PbrMaterialMaps;
   naturalOak: PbrMaterialMaps;
   smokedWalnut: PbrMaterialMaps;
@@ -46,16 +47,21 @@ function configureSet(
 }
 
 /**
- * Loads all optimized CC0 PBR texture channels once, sets strict sRGB vs linear color spaces,
- * configures real-world UV tiling repeat scales, and cleans cloned texture references on unmount.
+ * Loads all optimized CC0 PBR texture channels once, distinguishes honed ashlar travertine
+ * floor pavers from monolithic vein-cut travertine wall slabs, and disposes clones cleanly.
  */
 export function useStudioTextures(anisotropy = 4): StudioPbrSet {
   const urls = STUDIO_RUNTIME_ASSETS.textures;
 
-  const rawTravertine = useTexture({
+  const rawTravertineFloor = useTexture({
     map: urls.travertine.color,
     normalMap: urls.travertine.normal,
     roughnessMap: urls.travertine.roughness,
+  });
+  const rawTravertineWall = useTexture({
+    map: urls.travertineWall.color,
+    normalMap: urls.travertineWall.normal,
+    roughnessMap: urls.travertineWall.roughness,
   });
   const rawPlaster = useTexture({
     map: urls.plaster.color,
@@ -80,14 +86,24 @@ export function useStudioTextures(anisotropy = 4): StudioPbrSet {
 
   const configured = useMemo<StudioPbrSet>(() => {
     return {
-      travertine: configureSet(rawTravertine, 2.2, 2.2, anisotropy),
+      // Honed ashlar stone slabs sized realistically (~1.25m per slab) across 11.5m x 8.5m
+      travertineFloor: configureSet(rawTravertineFloor, 4.6, 3.4, anisotropy),
+      travertineWall: configureSet(rawTravertineWall, 1.5, 1.5, anisotropy),
       plaster: configureSet(rawPlaster, 1.8, 1.8, anisotropy),
       naturalOak: configureSet(rawOak, 2.0, 1.4, anisotropy),
       smokedWalnut: configureSet(rawWalnut, 1.8, 2.4, anisotropy),
       oatmealLinen: configureSet(rawLinen, 3.2, 3.2, anisotropy),
-      rugLinen: configureSet(rawLinen, 6.5, 5.2, anisotropy),
+      rugLinen: configureSet(rawLinen, 7.0, 5.5, anisotropy),
     };
-  }, [rawTravertine, rawPlaster, rawOak, rawWalnut, rawLinen, anisotropy]);
+  }, [
+    rawTravertineFloor,
+    rawTravertineWall,
+    rawPlaster,
+    rawOak,
+    rawWalnut,
+    rawLinen,
+    anisotropy,
+  ]);
 
   useEffect(() => {
     return () => {

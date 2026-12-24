@@ -134,6 +134,11 @@ export function ArchitecturalShell({
     const sillBoxes = [
       makeTransformedBox([4.24, 0.07, wallThickness + 0.01], [-2.47, 0.035, -4.25]),
       makeTransformedBox([4.24, 0.07, wallThickness + 0.01], [2.47, 0.035, -4.25]),
+      // 1.8cm architectural floor-to-wall shadow-gap skirting trims (ground wall junctions)
+      makeTransformedBox([0.02, 0.022, depth - 0.1], [-5.62, 0.011, 0]),
+      makeTransformedBox([0.02, 0.022, depth - 0.1], [5.62, 0.011, 0]),
+      makeTransformedBox([7.7, 0.022, 0.02], [1.85, 0.011, 4.12]),
+      makeTransformedBox([1.4, 0.022, 0.02], [-5.0, 0.011, 4.12]),
     ];
     const sills = mergeGeometries(sillBoxes, false);
     for (const g of sillBoxes) g.dispose();
@@ -216,7 +221,7 @@ export function ArchitecturalShell({
   }, [flutedWallSlats, curtainMullionsX]);
 
   const plasterColor = overrides?.["plaster-walls"]?.color ?? "#EFECE4";
-  const travertineTint = overrides?.["travertine-stone"]?.color ?? "#E5DDD0";
+  const travertineTint = overrides?.["travertine-stone"]?.color ?? "#F0EBE1";
   const rugColor = overrides?.rug?.color ?? "#DCD4C6";
   const rugOverride = overrides?.rug ?? {
     color: "#E5DED2",
@@ -236,7 +241,7 @@ export function ArchitecturalShell({
 
   return (
     <group name="architectural-shell">
-      {/* === 1. HONED MATTE TRAVERTINE FLOOR SLAB (Zero glossiness; true honed mineral finish) === */}
+      {/* === 1. HONED MATTE ASHLAR TRAVERTINE FLOOR SLAB === */}
       <mesh
         position={[0, -0.06, 0]}
         receiveShadow
@@ -246,12 +251,13 @@ export function ArchitecturalShell({
         <boxGeometry args={[width + 0.24, 0.12, depth + 0.24]} />
         <meshStandardMaterial
           color={travertineTint}
-          map={textures.travertine.map}
-          normalMap={textures.travertine.normalMap}
+          map={textures.travertineFloor.map}
+          normalMap={textures.travertineFloor.normalMap}
           normalScale={travertineNormalScale}
-          roughness={0.90}
+          roughnessMap={textures.travertineFloor.roughnessMap}
+          roughness={0.93}
           metalness={0.0}
-          envMapIntensity={0.26}
+          envMapIntensity={0.20}
         />
       </mesh>
 
@@ -276,21 +282,11 @@ export function ArchitecturalShell({
         />
       </mesh>
 
-      {/* Restrained Minimalist Plaster Relief Triptych on West Dining Wall */}
+      {/* Restrained Minimalist Plaster Relief Triptych on West Dining Wall (2 draw calls total) */}
       <group position={[-5.605, 1.56, -2.45]} name="west-dining-wall-artwork">
         <mesh castShadow receiveShadow>
           <boxGeometry args={[0.026, 1.12, 1.62]} />
           <meshStandardMaterial color={bronzeColor} roughness={0.46} metalness={0.62} />
-        </mesh>
-        <mesh position={[0.015, 0, 0]} receiveShadow>
-          <boxGeometry args={[0.01, 1.04, 1.54]} />
-          <meshStandardMaterial
-            color="#E8E1D4"
-            map={textures.plaster.map}
-            normalMap={textures.plaster.normalMap}
-            roughness={0.95}
-            envMapIntensity={0.22}
-          />
         </mesh>
         <mesh geometry={mergedArtworkReliefGeo} receiveShadow>
           <meshStandardMaterial
@@ -302,7 +298,7 @@ export function ArchitecturalShell({
         </mesh>
       </group>
 
-      {/* === 3. MERGED TRAVERTINE JAMBS & FEATURE STONE WALL SLAB (1 draw call) === */}
+      {/* === 3. MERGED VEIN-CUT TRAVERTINE JAMBS & FEATURE STONE WALL SLAB === */}
       <mesh
         geometry={mergedTravertineJambsGeo}
         receiveShadow
@@ -311,12 +307,13 @@ export function ArchitecturalShell({
       >
         <meshStandardMaterial
           color={travertineTint}
-          map={textures.travertine.map}
-          normalMap={textures.travertine.normalMap}
+          map={textures.travertineWall.map}
+          normalMap={textures.travertineWall.normalMap}
           normalScale={travertineNormalScale}
-          roughness={0.89}
+          roughnessMap={textures.travertineWall.roughnessMap}
+          roughness={0.91}
           metalness={0.0}
-          envMapIntensity={0.28}
+          envMapIntensity={0.24}
         />
       </mesh>
 

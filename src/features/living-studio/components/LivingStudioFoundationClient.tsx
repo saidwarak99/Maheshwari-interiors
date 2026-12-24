@@ -122,7 +122,7 @@ export function LivingStudioFoundationClient({
                   onClick={enterPhotographicTour}
                   className="min-h-[44px] border border-[#55524B] px-5 py-3 text-xs uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE]"
                 >
-                  Explore Photographic Tour
+                  Explore Render Walkthrough
                 </button>
               </div>
             </div>
