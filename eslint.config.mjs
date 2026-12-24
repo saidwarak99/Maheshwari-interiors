@@ -16,6 +16,7 @@ const eslintConfig = [
       "next-env.d.ts",
       "brand/**",
       "predev/**",
+      "public/draco/**",
     ],
   },
   {
