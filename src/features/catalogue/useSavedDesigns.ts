@@ -97,6 +97,17 @@ export function useSavedDesigns(validDesignIds?: string[]) {
     writeShortlistSafe([]);
   }, []);
 
+  const restoreSaved = useCallback(
+    (ids: string[]) => {
+      const allowedSet = validDesignIds ? new Set(validDesignIds) : null;
+      const next = allowedSet ? ids.filter((id) => allowedSet.has(id)) : ids;
+      setSavedIds(next);
+      writeShortlistSafe(next);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [validKey]
+  );
+
   const isSaved = useCallback(
     (designId: string) => savedIds.includes(designId),
     [savedIds]
@@ -109,5 +120,6 @@ export function useSavedDesigns(validDesignIds?: string[]) {
     toggleSaved,
     removeSaved,
     clearSaved,
+    restoreSaved,
   };
 }

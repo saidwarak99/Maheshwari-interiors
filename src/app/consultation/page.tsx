@@ -6,12 +6,13 @@ import {
   buildQuickWhatsAppUrl,
   resolveConsultationDesigns,
 } from "@features/consultation";
+import { CopyConsultationButton } from "@features/consultation/CopyConsultationButton";
 import { getPublicEnv } from "@lib/env";
 
 export const metadata = {
-  title: "Book a Free Consultation",
+  title: "Book a Consultation",
   description:
-    "Book a free interior design consultation with Maheshwari Interiors in Hyderabad via WhatsApp, phone, or email.",
+    "Schedule an interior design consultation with Maheshwari Interiors in Hyderabad via WhatsApp, telephone, or email.",
 };
 
 interface ConsultationPageProps {
@@ -55,12 +56,12 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
       ) ?? null
     : null;
 
-  const { siteUrl } = getPublicEnv();
+  const { publicSiteOrigin } = getPublicEnv();
   const consultationMessage = buildCatalogueConsultationMessage({
     designs: validatedDesigns,
     project: matchedProject,
     collectionName: matchedCollection?.name ?? null,
-    siteUrl,
+    publicOrigin: publicSiteOrigin,
   });
 
   const { whatsapp, secondaryWhatsapp, email, phone } = business.verifiedContacts;
@@ -70,8 +71,8 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
   return (
     <Section surface="ivory" spacing="spacious">
       <div className="max-w-3xl space-y-8">
-        <EditorialHeading as="h1" scale="h1" eyebrow="Complimentary Initial Discussion">
-          Book a Free Consultation
+        <EditorialHeading as="h1" scale="h1" eyebrow="Design Consultation">
+          Book a Consultation
         </EditorialHeading>
 
         {matchedProject ? (
@@ -86,7 +87,7 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
               Referenced Showroom{" "}
               {validatedDesigns.length === 1 ? "Concept" : `Concepts (${validatedDesigns.length})`}
             </p>
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               {validatedDesigns.map((item) => (
                 <li key={item.id}>
                   <Link
@@ -106,22 +107,24 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
         ) : null}
 
         <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">
-          Start a conversation with Maheshwari Interiors (formerly known as{" "}
-          {business.formerBrandName}) about your apartment, home, commercial venue, or workspace in{" "}
-          {business.serviceRegion}. Opening WhatsApp or email prepares a draft message in your
-          selected app for your review before sending&mdash;no details are transmitted or stored
-          automatically.
+          Start a conversation with {business.brandName} about your residence, commercial space, or
+          workplace in {business.serviceRegion}. Opening WhatsApp or email prepares a draft message
+          in your chosen application for your review before sending&mdash;no enquiries are sent or
+          stored on a server automatically.
         </p>
 
         <div className="space-y-4 border-y border-[var(--surface-border)] py-6">
-          <p className="miw-eyebrow">Prepared Message Preview</p>
-          <p className="whitespace-pre-line font-serif text-xl leading-snug text-[var(--surface-fg)]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="miw-eyebrow">Prepared Message Preview</p>
+            <CopyConsultationButton message={consultationMessage} />
+          </div>
+          <p className="break-words [overflow-wrap:anywhere] whitespace-pre-line font-sans text-sm leading-relaxed text-[var(--surface-fg)] md:text-base">
             {consultationMessage}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-4">
-          {primaryWaHref ? (
+          {primaryWaHref && whatsapp.value ? (
             <a
               href={primaryWaHref}
               target="_blank"
@@ -132,7 +135,7 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
             </a>
           ) : null}
 
-          {secondaryWaHref ? (
+          {secondaryWaHref && secondaryWhatsapp.value ? (
             <a
               href={secondaryWaHref}
               target="_blank"
@@ -147,10 +150,10 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
             <a
               href={`${email.href ?? `mailto:${email.value}`}?subject=${encodeURIComponent(
                 matchedProject
-                  ? `Free Consultation Enquiry (${matchedProject.title}) — Maheshwari Interiors`
+                  ? `Consultation Enquiry (${matchedProject.title}) — ${business.brandName}`
                   : validatedDesigns.length > 0
-                    ? `Showroom Consultation (${validatedDesigns.map((d) => d.title).join(", ")}) — Maheshwari Interiors`
-                    : "Free Consultation Enquiry — Maheshwari Interiors"
+                    ? `Showroom Consultation (${validatedDesigns.map((d) => d.title).join(", ")}) — ${business.brandName}`
+                    : `Design Consultation Enquiry — ${business.brandName}`
               )}&body=${encodeURIComponent(consultationMessage)}`}
               className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
             >

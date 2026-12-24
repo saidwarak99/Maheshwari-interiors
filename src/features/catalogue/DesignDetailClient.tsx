@@ -55,7 +55,7 @@ export function DesignDetailClient({
   const waHref = useMemo(() => {
     const msg = buildCatalogueConsultationMessage({
       designs: [design],
-      siteUrl,
+      publicOrigin: siteUrl || null,
     });
     return buildQuickWhatsAppUrl(whatsappDigits, msg);
   }, [design, siteUrl, whatsappDigits]);

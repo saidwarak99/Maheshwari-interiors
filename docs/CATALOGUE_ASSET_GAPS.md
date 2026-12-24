@@ -1,49 +1,53 @@
-# Catalogue Asset Audit & Gap Report — Phase 4A
+# Catalogue Asset Audit & Gap Report — Phase 4C
 
 **Audit Date:** 2026-12-24  
 **Project:** Maheshwari Interiors  
-**Audited Manifest & Directories:** `src/content/data/media.ts`, `docs/content-audit/ASSET_MANIFEST.json`, `public/images/`  
-**Governance Status:** Zero new images generated in Phase 4A; zero unverified client claims; every existing showroom image retains explicit conceptual provenance (`ai-conceptual-placeholder`).
+**Audited Manifest & Directories:** `src/content/data/media.ts`, `src/content/data/taxonomy.ts`, `src/content/data/designs.ts`, `docs/content-audit/ASSET_MANIFEST.json`, `public/images/catalogue/`  
+**Governance Status:** Six bespoke conceptual assets generated via `image-generator` (inspected individually and archived in `assets-source/showroom/`); two spare verified conceptual architectural assets repurposed for Lighting and Glass collections; zero fabricated client projects or unverified photography.
 
 ---
 
-## 1. Existing Inventory Audit by Collection
+## 1. Current Inventory Audit by Collection (14 Conceptual Studies Total)
 
-| # | Collection | ID (`slug`) | Reusable Existing Conceptual Assets (`MediaAsset.id`) | Used Elsewhere? | Mobile Variant Ready? | Coverage Status |
+| # | Collection | ID (`slug`) | Active Conceptual Studies | Assigned Primary Media (`MediaAsset.id`) | Mobile Crop Ready? | Coverage Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| **1** | **Living spaces** | `room-living-rooms` (`living-rooms`) | `media-room-living-rooms` (`gallery-01-living-pavilion-1152w.webp`), `media-gallery-03-courtyard` (`gallery-03-courtyard-villa-1152w.webp`), `media-hero-b-perspective`, `media-philosophy-01` | Gallery 01, Rooms 01, Philosophy (`gallery-03-courtyard` currently spare) | Only `media-hero-b-perspective` has `567w` mobile crop; `gallery-01` and `gallery-03-courtyard` use 480w/768w/1152w landscape | **Conceptual Ready** (lacks real client photos) |
-| **2** | **Main doors** | `room-entrance-doors` (`entrance-doors`) | *None dedicated.* (`media-hero-a-threshold` & `media-hero-c-light-material` show plaster archways/interior doorways, not custom main entrance doors) | Entrance Hero | No | **Missing Photography** (`coverMediaId: null`) |
-| **3** | **Profile lighting** | `room-architectural-lighting` (`architectural-lighting`) | `media-gallery-04-suite` (`gallery-04-calm-suite-1152w.webp`), `media-detail-plinth-lighting` (`detail-recessed-plinth-lighting.webp` `640×480` derived crop) | `gallery-04-suite` is currently spare on homepage | No dedicated mobile crop | **Partial Conceptual** (needs dedicated linear LED cove / wall profile photography) |
-| **4** | **Glass profiles** | `room-glass-profiles` (`glass-profiles`) | `media-gallery-05-lounge` (`gallery-05-hospitality-lounge-1152w.webp`), `media-detail-fluted-glass` (`detail-fluted-bronze-glass.webp` `380×506` crop), `media-gallery-04-workspace` | `gallery-05-lounge` is spare; `gallery-04-workspace` used in Gallery 04 & Rooms 05 | No dedicated high-res vertical crop (`380w` crop too small for primary hero) | **Partial Conceptual** (needs full-res bronze fluted partition & sliding profile imagery) |
-| **5** | **Modular kitchens** | `room-modular-kitchens` (`modular-kitchens`) | `media-room-modular-kitchens` (`gallery-02-monolith-kitchen-1152w.webp`) | Homepage Gallery 02 & Rooms 02 | 480w/768w/1152w landscape only (no dedicated portrait mobile crop) | **Conceptual Ready** (1 study only; lacks L-shaped/parallel variants) |
-| **6** | **Home theatres** | `room-home-theatres` (`home-theatres`) | *None.* | N/A | No | **Missing Photography** (`coverMediaId: null`) |
-| **7** | **TV cabinets** | `room-tv-units` (`tv-units`) | *None dedicated.* (`media-room-living-rooms` has a distant background console only) | N/A | No | **Missing Photography** (`coverMediaId: null`) |
-| **8** | **Wardrobe designs** | `room-wardrobes` (`wardrobes`) | `media-room-walkin-wardrobe` (`room-06-walkin-wardrobe-1152w.webp`), `material-02-timber-joinery` (`864×1152`) | Homepage Rooms 06 & Details 02 | Yes (`room-06-walkin-wardrobe-mobile-576w.webp`) | **Conceptual Ready** (needs sliding/hinged shutter variations) |
+| **1** | **Living spaces** | `room-living-rooms` (`living-rooms`) | **2 Studies** (`01` Ivory & Honed Travertine Living, `02` Courtyard Timber Living) | `media-room-living-rooms`, `media-gallery-03-courtyard` | Responsive WebP (`480w`, `768w`, `1152w`) | **Conceptual Ready** (lacks client photography) |
+| **2** | **Main doors** | `room-entrance-doors` (`entrance-doors`) | **2 Studies** (`01` Sculptural Walnut Pivot Entrance, `02` Fluted Oak & Bronze Entrance) | `media-door-01-walnut-pivot`, `media-door-02-fluted-oak` *(Phase 4C New)* | Yes (`576×720` mobile crops generated) | **Conceptual Ready** (dedicated bespoke assets) |
+| **3** | **Profile lighting** | `room-architectural-lighting` (`architectural-lighting`) | **2 Studies** (`01` Indirect Suite Wash & Reading Cove, `02` Recessed Ceiling Cove & Arch Wash) | `media-gallery-04-suite`, `media-hero-b-perspective` *(repurposed conceptual interior studies)* | `media-hero-b-perspective` has `567w` mobile crop; `gallery-04` has `480w/768w/1152w` | **Conceptual Ready (1 Architectural Joinery Gap)** |
+| **4** | **Glass profiles** | `room-glass-profiles` (`glass-profiles`) | **2 Studies** (`01` Bronze-Framed Architectural Glass Arch, `02` Acoustic Glazed Studio Partition) | `media-gallery-05-lounge`, `media-gallery-04-workspace` *(repurposed conceptual studies)* | Responsive WebP (`480w`, `768w`, `1152w`) | **Conceptual Ready** (distinct high-res spatial assets) |
+| **5** | **Modular kitchens** | `room-modular-kitchens` (`modular-kitchens`) | **1 Study** (`01` Smoked Oak & Mineral Kitchen) | `media-room-modular-kitchens` | Responsive WebP (`480w`, `768w`, `1152w`) | **1 Study Active (Second Kitchen Gap)** |
+| **6** | **Home theatres** | `room-home-theatres` (`home-theatres`) | **2 Studies** (`01` Dark Walnut Acoustic Cinema, `02` Charcoal Architectural Media Lounge) | `media-theatre-01-walnut-cinema`, `media-theatre-02-charcoal-lounge` *(Phase 4C New)* | Yes (`576×720` mobile crops generated) | **Conceptual Ready** (dedicated bespoke assets) |
+| **7** | **TV cabinets** | `room-tv-units` (`tv-units`) | **2 Studies** (`01` Floating Smoked Oak TV Cabinet, `02` Ivory Plaster & Walnut Entertainment Wall) | `media-tv-01-smoked-oak`, `media-tv-02-ivory-walnut` *(Phase 4C New)* | Yes (`576×720` mobile crops generated) | **Conceptual Ready** (dedicated bespoke assets) |
+| **8** | **Wardrobe designs** | `room-wardrobes` (`wardrobes`) | **1 Study** (`01` Illuminated Walk-In Wardrobe) | `media-room-walkin-wardrobe` | Yes (`576×720` mobile crop) | **1 Study Active (Second Wardrobe Gap)** |
 
 ---
 
-## 2. Exact Asset Generation / Photography Intake Brief for Next Phase (Phase 4B)
+## 2. Resolved Priority Gaps in Phase 4C
 
-Before implementing the full Phase 4B showroom gallery grid across all 8 collections, the following targeted assets should be sourced (either authentic client photography via `docs/PROJECT_PHOTOGRAPHY_INTAKE.md` or explicitly approved conceptual imagery):
+The three previously empty collections now carry two dedicated, non-duplicated conceptual studies each (`1152×864` landscape + `576×720` mobile crop + WebP breakpoints):
 
-1. **Main doors (`room-entrance-doors`):**
-   - *Priority 1 (Required):* 1–2 landscape `4:3` architectural compositions (`>= 1344×1008`) showing solid teak or smoked oak double/pivot main entrance door with understated bronze pull hardware, stone threshold jamb, and soft daylight.
-2. **Home theatres (`room-home-theatres`):**
-   - *Priority 1 (Required):* 1–2 landscape `4:3` dark Architectural Ink (`#151513`) acoustic lounge photographs showing fabric acoustic wall panels, recessed linear step lighting, low-glare cinema screen integration, and tiered deep linen seating.
-3. **TV cabinets (`room-tv-units`):**
-   - *Priority 1 (Required):* 1–2 landscape `4:3` architectural compositions focused cleanly on a low-slung floating walnut/travertine media unit with fluted paneling, concealed cable management, and warm backlight cove.
-4. **Profile lighting (`room-architectural-lighting`):**
-   - *Priority 2 (Recommended):* 1 full-resolution (`1152×864+`) conceptual or client photograph focused on architectural recessed magnetic tracks, ceiling cove strips, and staircase handrail LED washes (replacing reliance on the `640×480` cropped plinth derivative).
-5. **Glass profiles (`room-glass-profiles`):**
-   - *Priority 2 (Recommended):* 1 full-resolution (`1152×864+`) sliding slim-aluminium fluted or smoke-tinted glass partition separating living and dining or kitchen zones (supplementing the `380×506` crop).
-6. **Additional Diversity in Modular Kitchens & Wardrobe Designs:**
-   - *Priority 3 (Optional Enhancement):* 1 L-shaped warm ivory/oak kitchen study and 1 sliding tinted-glass wardrobe study so collections display multiple distinct spatial interpretations.
-7. **Mobile Crops (`576×720` or `4:5` vertical derivatives):**
-   - Generate non-destructive responsive mobile variants where wide `4:3` showroom hero crops center off-subject on narrow viewports (`360px`–`430px`).
+1. **Main doors (`room-entrance-doors`):** `showroom-main-doors-01-walnut-pivot` + `showroom-main-doors-02-fluted-oak`.
+2. **Home theatres (`room-home-theatres`):** `showroom-home-theatres-01-walnut-cinema` + `showroom-home-theatres-02-charcoal-lounge`.
+3. **TV cabinets (`room-tv-units`):** `showroom-tv-cabinets-01-smoked-oak` + `showroom-tv-cabinets-02-ivory-walnut`.
+
+All 8 collections now carry `assetCoverage: "conceptual-ready"` and visible architectural photography in the Collection Navigator (`0` missing-asset placeholder cards).
 
 ---
 
-## 3. Compliance Confirmation
+## 3. Remaining Genuine Asset Gaps (Due to Image-Generation Quota/Capacity Limit)
 
-- Every existing showroom image currently in `DESIGNS_DATA` carries `provenance: "conceptual-placeholder"`, `referenceClassification: "conceptual-study"`, and `verified: false`.
-- Zero authentic client project claims, unverified prices, material product SKUs, or unapproved external photographs are present anywhere in the catalogue.
+During Phase 4C generation, the underlying image-generation backend (`gemini-nano-banana-3`) returned transient HTTP 503 ("No capacity available") responses on the remaining three conceptual asset requests. Rather than duplicating existing photos or fabricating placeholders, those slots remain honestly open:
+
+1. **Modular kitchens — Second Study (`modular-kitchens` 02):**
+   - *Intended direction:* L-shaped warm white oak and honed limestone kitchen with integrated pocket cabinetry and soft morning daylight.
+2. **Wardrobe designs — Second Study (`wardrobes` 02):**
+   - *Intended direction:* Full-height sliding bronze tinted-glass wardrobe system with warm linear internal illumination and brushed bronze channels.
+3. **Profile lighting — Dedicated Joinery Detail Study (`architectural-lighting` upgrade):**
+   - *Intended direction:* Close architectural interior study highlighting custom aluminium LED joinery channels along ceiling coves, walnut shelving, or staircase treads (would upgrade `02 Recessed Ceiling Cove & Arch Wash` from a wide architectural perspective to a dedicated profile-lighting study).
+
+---
+
+## 4. Compliance Confirmation
+
+- Every asset in `DESIGNS_DATA` retains `provenance: "conceptual-placeholder"`, `referenceClassification: "conceptual-study"`, and `verified: false`.
+- Zero authentic client projects, fabricated dimensions/prices, or unauthorized external scrapes exist anywhere in the codebase or asset folders.

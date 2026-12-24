@@ -8,7 +8,7 @@ import type { DesignItem, Project } from "@content/types";
  */
 
 export const DEFAULT_CONSULTATION_MESSAGE =
-  "Hello Maheshwari Interiors, I would like to discuss an interior design project and book a free consultation. Please let me know how we can proceed.";
+  "Hello Maheshwari Interiors, I would like to discuss an interior design project and schedule a consultation. Please let me know how we can proceed.";
 
 export interface ConsultationDraft {
   name: string;
@@ -85,41 +85,45 @@ export function resolveConsultationDesigns(
 
 /**
  * Builds a concise, human-readable consultation message for selected catalogue designs
- * and/or a verified project reference.
+ * and/or a verified project reference. Includes absolute shareable URLs only when a verified
+ * non-localhost `publicOrigin` is provided; otherwise uses clean titles without localhost URLs.
  */
 export function buildCatalogueConsultationMessage(options: {
   designs?: DesignItem[];
   project?: Project | null;
   collectionName?: string | null;
-  siteUrl?: string;
+  publicOrigin?: string | null;
 }): string {
-  const { designs = [], project = null, collectionName = null, siteUrl = "" } = options;
-  const base = siteUrl.replace(/\/+$/, "");
+  const { designs = [], project = null, collectionName = null, publicOrigin = null } = options;
+  const base =
+    publicOrigin && !/localhost|127\.0\.0\.1|0\.0\.0\.0/i.test(publicOrigin)
+      ? publicOrigin.replace(/\/+$/, "")
+      : null;
 
   if (project) {
-    const projectUrl = base ? ` (${base}/projects/${project.slug})` : "";
-    return `Hello Maheshwari Interiors, I would like to discuss a project inspired by "${project.title}"${projectUrl}. Could we schedule a complimentary consultation?`;
+    const projectRef = base ? ` (${base}/projects/${project.slug})` : "";
+    return `Hello Maheshwari Interiors, I would like to discuss a project inspired by "${project.title}"${projectRef}. Could we schedule a consultation?`;
   }
 
   if (designs.length === 1) {
     const design = designs[0]!;
-    const designLink = base ? ` — ${base}/designs/${design.slug}` : ` (/designs/${design.slug})`;
-    return `Hello Maheshwari Interiors, I saved "${design.title}" from the Showroom${designLink} and would like to discuss a similar direction for my space.`;
+    const designRef = base ? ` (${base}/designs/${design.slug})` : "";
+    return `Hello Maheshwari Interiors, I saved "${design.title}" from the Showroom${designRef} and would like to discuss a similar direction for my space.`;
   }
 
   if (designs.length > 1) {
-    const limited = designs.slice(0, 6);
+    const limited = designs.slice(0, 8);
     const itemsList = limited
       .map((d, i) => {
-        const ref = base ? `${base}/designs/${d.slug}` : `/designs/${d.slug}`;
-        return `${i + 1}. ${d.title} (${ref})`;
+        const ref = base ? ` (${base}/designs/${d.slug})` : "";
+        return `${i + 1}. ${d.title}${ref}`;
       })
       .join("\n");
-    return `Hello Maheshwari Interiors, I would like to book a consultation around these Showroom concepts:\n${itemsList}`;
+    return `Hello Maheshwari Interiors, I would like to schedule a consultation around these Showroom concepts:\n${itemsList}`;
   }
 
   if (collectionName && collectionName.trim().length > 0) {
-    return `Hello Maheshwari Interiors, I would like to discuss a custom "${collectionName.trim()}" requirement and book a free consultation.`;
+    return `Hello Maheshwari Interiors, I would like to discuss a custom "${collectionName.trim()}" requirement and schedule a consultation.`;
   }
 
   return DEFAULT_CONSULTATION_MESSAGE;

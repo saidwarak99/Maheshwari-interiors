@@ -121,6 +121,7 @@ describe("Phase 4A — Architectural Showroom Catalogue & Discovery Engine", () 
     expect(searchCombined.map((d) => d.slug)).toEqual([
       "smoked-oak-walkin-wardrobe-concept",
       "fluted-bronze-glass-partition-concept",
+      "transparent-framed-glass-partition-concept",
     ]);
 
     const noMatches = filterCatalogueDesigns(
@@ -136,7 +137,7 @@ describe("Phase 4A — Architectural Showroom Catalogue & Discovery Engine", () 
     expect(featuredSorted.slice(0, 3).every((d) => d.featured)).toBe(true);
 
     const alphaSorted = sortCatalogueDesigns(DESIGNS_DATA, "title-asc", ROOM_CATEGORIES);
-    expect(alphaSorted[0]?.title.startsWith("Courtyard")).toBe(true);
+    expect(alphaSorted[0]?.title).toBe("Charcoal Acoustic Media Lounge Concept");
 
     const collectionSorted = sortCatalogueDesigns(DESIGNS_DATA, "collection", ROOM_CATEGORIES);
     expect(collectionSorted[0]?.collectionId).toBe("room-living-rooms");
@@ -149,23 +150,15 @@ describe("Phase 4A — Architectural Showroom Catalogue & Discovery Engine", () 
     expect(related).toHaveLength(3);
     expect(related.map((r) => r.id)).toEqual([
       "design-concept-05",
+      "design-concept-11",
       "design-concept-02",
-      "design-concept-06",
     ]);
     expect(related.some((r) => r.id === target.id)).toBe(false);
 
     const assetAudit = auditCatalogueAssets(DESIGNS_DATA, ROOM_CATEGORIES, MEDIA_ASSETS);
     expect(assetAudit.designsWithMissingCover).toEqual([]);
-    expect(assetAudit.collectionsWithoutDesigns).toEqual([
-      "entrance-doors",
-      "home-theatres",
-      "tv-units",
-    ]);
-    expect(assetAudit.collectionsMissingCoverAsset).toEqual([
-      "entrance-doors",
-      "home-theatres",
-      "tv-units",
-    ]);
+    expect(assetAudit.collectionsWithoutDesigns).toEqual([]);
+    expect(assetAudit.collectionsMissingCoverAsset).toEqual([]);
   });
 
   it("synchronizes URL search params and localStorage shortlist helpers safely", () => {

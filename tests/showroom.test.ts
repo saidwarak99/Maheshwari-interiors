@@ -1,4 +1,7 @@
+import { validatePublicSiteOrigin } from "@lib/env";
 import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
 import { BUSINESS_INFO } from "@content/data/business";
 import { DESIGNS_DATA } from "@content/data/designs";
 import { MEDIA_ASSETS } from "@content/data/media";
@@ -55,14 +58,16 @@ describe("Phase 4B — Curated Architectural Showroom, Shortlist & Consultation 
 
     const bySlug = new Map(cards.map((c) => [c.collection.slug, c]));
     expect(bySlug.get("living-rooms")?.designCount).toBe(2);
+    expect(bySlug.get("entrance-doors")?.designCount).toBe(2);
+    expect(bySlug.get("entrance-doors")?.coverMedia?.width).toBeGreaterThanOrEqual(800);
+    expect(bySlug.get("architectural-lighting")?.designCount).toBe(2);
+    expect(bySlug.get("glass-profiles")?.designCount).toBe(2);
     expect(bySlug.get("modular-kitchens")?.designCount).toBe(1);
+    expect(bySlug.get("home-theatres")?.designCount).toBe(2);
+    expect(bySlug.get("home-theatres")?.coverMedia?.width).toBeGreaterThanOrEqual(800);
+    expect(bySlug.get("tv-units")?.designCount).toBe(2);
+    expect(bySlug.get("tv-units")?.coverMedia?.width).toBeGreaterThanOrEqual(800);
     expect(bySlug.get("wardrobes")?.designCount).toBe(1);
-    expect(bySlug.get("entrance-doors")?.designCount).toBe(0);
-    expect(bySlug.get("entrance-doors")?.coverMedia).toBeNull();
-    expect(bySlug.get("home-theatres")?.designCount).toBe(0);
-    expect(bySlug.get("home-theatres")?.coverMedia).toBeNull();
-    expect(bySlug.get("tv-units")?.designCount).toBe(0);
-    expect(bySlug.get("tv-units")?.coverMedia).toBeNull();
 
     // Verify no cover image uses < 800px low-res detail crops
     for (const card of cards) {
@@ -150,13 +155,39 @@ describe("Phase 4B — Curated Architectural Showroom, Shortlist & Consultation 
 
     const msg = buildCatalogueConsultationMessage({
       designs: validated,
-      siteUrl: "https://maheshwariinteriors.in",
+      publicOrigin: "https://maheshwariinteriors.in",
     });
     expect(msg).toContain("Ivory & Honed Travertine Living Concept");
     expect(msg).toContain("https://maheshwariinteriors.in/designs/ivory-travertine-living-concept");
 
+    // Localhost and missing domains never expose localhost URLs in customer messages
+    expect(validatePublicSiteOrigin("http://localhost:3000")).toBeNull();
+    expect(validatePublicSiteOrigin("http://127.0.0.1:3000")).toBeNull();
+    expect(validatePublicSiteOrigin("https://maheshwariinteriors.in/")).toBe(
+      "https://maheshwariinteriors.in"
+    );
+
+    const noDomainMsg = buildCatalogueConsultationMessage({
+      designs: validated,
+      publicOrigin: null,
+    });
+    expect(noDomainMsg).toContain("Ivory & Honed Travertine Living Concept");
+    expect(noDomainMsg).not.toContain("localhost");
+
+    // Missing WhatsApp contact hides link safely
+    expect(buildQuickWhatsAppUrl(null, noDomainMsg)).toBeNull();
+
     const waUrl = buildQuickWhatsAppUrl(BUSINESS_INFO.verifiedContacts.whatsapp.value, msg);
     expect(waUrl).toContain("https://wa.me/917036014390");
+
+    const shortlistSrc = fs.readFileSync(
+      path.resolve(import.meta.dirname, "..", "src/features/catalogue/SavedShortlistClient.tsx"),
+      "utf8"
+    );
+    expect(shortlistSrc).toContain("confirmClearOpen");
+    expect(shortlistSrc).toContain("Undo clear");
+    expect(shortlistSrc).toContain("single-editorial");
+    expect(shortlistSrc).toContain("two-column");
 
     const entries = await sitemap();
     expect(entries.some((e) => e.url.endsWith("/designs/ivory-travertine-living-concept"))).toBe(

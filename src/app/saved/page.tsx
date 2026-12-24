@@ -19,7 +19,7 @@ export default async function SavedDesignsPage() {
     contentRepo.media.listMedia(),
     contentRepo.business.getBusinessInfo(),
   ]);
-  const { siteUrl } = getPublicEnv();
+  const { publicSiteOrigin } = getPublicEnv();
 
   return (
     <SavedShortlistClient
@@ -27,7 +27,7 @@ export default async function SavedDesignsPage() {
       collections={collections}
       mediaPool={mediaPool}
       whatsappDigits={business.verifiedContacts.whatsapp.value}
-      siteUrl={siteUrl}
+      siteUrl={publicSiteOrigin ?? ""}
     />
   );
 }

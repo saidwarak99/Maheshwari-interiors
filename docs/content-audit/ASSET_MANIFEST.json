@@ -1274,6 +1274,150 @@
         }
       ],
       "mobileVariants": []
+    },
+    {
+      "id": "showroom-main-doors-01-walnut-pivot",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-main-doors-01-walnut-pivot.jpg",
+      "rawSha256": "e626e93c5b9e0fb46d8becc71ddecefa2c7526577b17ecc0ea8dc7926ab82706",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 626400,
+      "intendedUsage": "Showroom Main Doors 01 — Sculptural Walnut Pivot Entrance conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-main-doors-01-walnut-pivot-480w.webp", "width": 480, "height": 360, "bytes": 15466 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-main-doors-01-walnut-pivot-768w.webp", "width": 768, "height": 576, "bytes": 37152 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-main-doors-01-walnut-pivot-1152w.webp", "width": 1152, "height": 864, "bytes": 82204 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-main-doors-01-walnut-pivot-mobile-576w.webp", "width": 576, "height": 720, "bytes": 37138 }
+      ]
+    },
+    {
+      "id": "showroom-main-doors-02-fluted-oak",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-main-doors-02-fluted-oak.jpg",
+      "rawSha256": "ba257035849c3ebcf8d10f6cb9dca4a681f561a1c04472b72032db7db7fe74d3",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 569540,
+      "intendedUsage": "Showroom Main Doors 02 — Contemporary Fluted Timber Entrance conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-main-doors-02-fluted-oak-480w.webp", "width": 480, "height": 360, "bytes": 8464 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-main-doors-02-fluted-oak-768w.webp", "width": 768, "height": 576, "bytes": 19210 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-main-doors-02-fluted-oak-1152w.webp", "width": 1152, "height": 864, "bytes": 42390 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-main-doors-02-fluted-oak-mobile-576w.webp", "width": 576, "height": 720, "bytes": 24630 }
+      ]
+    },
+    {
+      "id": "showroom-home-theatres-01-walnut-cinema",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-home-theatres-01-walnut-cinema.jpg",
+      "rawSha256": "84871c976cfb5d9b39e2fb7c6fd630d8923034c9abb32c1d192eb64254191baf",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 622980,
+      "intendedUsage": "Showroom Home Theatres 01 — Dark Walnut Acoustic Cinema conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-home-theatres-01-walnut-cinema-480w.webp", "width": 480, "height": 360, "bytes": 13982 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-home-theatres-01-walnut-cinema-768w.webp", "width": 768, "height": 576, "bytes": 37542 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-home-theatres-01-walnut-cinema-1152w.webp", "width": 1152, "height": 864, "bytes": 92446 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-home-theatres-01-walnut-cinema-mobile-576w.webp", "width": 576, "height": 720, "bytes": 35316 }
+      ]
+    },
+    {
+      "id": "showroom-home-theatres-02-charcoal-lounge",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-home-theatres-02-charcoal-lounge.jpg",
+      "rawSha256": "e50de8f9ef0d5a24ed84514385529785c5a0a7a8479e20a97af83580e5078d38",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 626723,
+      "intendedUsage": "Showroom Home Theatres 02 — Contemporary Charcoal Media Lounge conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-home-theatres-02-charcoal-lounge-480w.webp", "width": 480, "height": 360, "bytes": 18698 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-home-theatres-02-charcoal-lounge-768w.webp", "width": 768, "height": 576, "bytes": 43716 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-home-theatres-02-charcoal-lounge-1152w.webp", "width": 1152, "height": 864, "bytes": 94138 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-home-theatres-02-charcoal-lounge-mobile-576w.webp", "width": 576, "height": 720, "bytes": 41800 }
+      ]
+    },
+    {
+      "id": "showroom-tv-cabinets-01-smoked-oak",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-tv-cabinets-01-smoked-oak.jpg",
+      "rawSha256": "ca3baf859278e7ae2943bf9ccd8c500a9e8cb86bda75047f865d5008cb8c23e1",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 515775,
+      "intendedUsage": "Showroom TV Cabinets 01 — Floating Smoked Oak Media Console conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-tv-cabinets-01-smoked-oak-480w.webp", "width": 480, "height": 360, "bytes": 7508 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-tv-cabinets-01-smoked-oak-768w.webp", "width": 768, "height": 576, "bytes": 17686 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-tv-cabinets-01-smoked-oak-1152w.webp", "width": 1152, "height": 864, "bytes": 38952 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-tv-cabinets-01-smoked-oak-mobile-576w.webp", "width": 576, "height": 720, "bytes": 18748 }
+      ]
+    },
+    {
+      "id": "showroom-tv-cabinets-02-ivory-walnut",
+      "chapterId": "showroom-phase4c",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 4C conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/showroom/showroom-tv-cabinets-02-ivory-walnut.jpg",
+      "rawSha256": "9d7d6129b22111affa145420fc4e72166b09d89f870ddec6d023a8de6565e106",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 513836,
+      "intendedUsage": "Showroom TV Cabinets 02 — Minimal Ivory & Walnut Entertainment Wall conceptual study",
+      "variants": [
+        { "label": "480w", "path": "public/images/catalogue/showroom-tv-cabinets-02-ivory-walnut-480w.webp", "width": 480, "height": 360, "bytes": 11574 },
+        { "label": "768w", "path": "public/images/catalogue/showroom-tv-cabinets-02-ivory-walnut-768w.webp", "width": 768, "height": 576, "bytes": 24094 },
+        { "label": "1152w", "path": "public/images/catalogue/showroom-tv-cabinets-02-ivory-walnut-1152w.webp", "width": 1152, "height": 864, "bytes": 48610 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/catalogue/showroom-tv-cabinets-02-ivory-walnut-mobile-576w.webp", "width": 576, "height": 720, "bytes": 26224 }
+      ]
     }
   ]
 }

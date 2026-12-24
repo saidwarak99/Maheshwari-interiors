@@ -88,15 +88,15 @@ export default async function DesignDetailPage({ params }: DesignDetailPageProps
   const related = recommendRelatedDesigns(design, allDesigns, 3).map((item) =>
     resolveCatalogueDesign(item, collections, stylesPool, materialsPool, mediaPool)
   );
-  const { siteUrl } = getPublicEnv();
+  const { publicSiteOrigin } = getPublicEnv();
 
   return (
     <DesignDetailClient
       resolved={resolved}
-      related={related}
       allPublishedIds={allDesigns.map((d) => d.id)}
+      related={related}
       whatsappDigits={business.verifiedContacts.whatsapp.value}
-      siteUrl={siteUrl}
+      siteUrl={publicSiteOrigin ?? ""}
     />
   );
 }

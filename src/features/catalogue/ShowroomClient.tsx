@@ -155,6 +155,14 @@ export function ShowroomClient({
     (collectionId: string | null) => {
       const nextCollection = filters.collection === collectionId ? null : collectionId;
       commitFilters({ collection: nextCollection });
+      if (nextCollection && typeof document !== "undefined") {
+        requestAnimationFrame(() => {
+          document.getElementById("showroom-exhibition")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        });
+      }
     },
     [commitFilters, filters.collection]
   );
@@ -315,23 +323,23 @@ export function ShowroomClient({
   return (
     <div ref={rootRef}>
       {/* SECTION 01 — Compact Showroom Entrance (#F5F3EE Warm Ivory) */}
-      <section className="bg-[var(--miw-ivory)] pt-10 pb-10 text-[var(--miw-ink)] md:pt-14 md:pb-14">
-        <div className="miw-container space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#151513]/14 pb-4">
+      <section className="bg-[var(--miw-ivory)] pt-6 pb-8 text-[var(--miw-ink)] md:pt-14 md:pb-14">
+        <div className="miw-container space-y-5 md:space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#151513]/14 pb-3 md:pb-4">
             <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#45413B]">
               THE SHOWROOM / MAHESHWARI INTERIORS
             </p>
             <Link
               href="/saved"
-              className="inline-flex min-h-[44px] min-w-[168px] items-center justify-end gap-2 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ink)] underline decoration-[#A49B8C] underline-offset-4 hover:decoration-[var(--miw-ink)]"
+              className="inline-flex min-h-[44px] min-w-[148px] items-center justify-end gap-2 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ink)] underline decoration-[#A49B8C] underline-offset-4 hover:decoration-[var(--miw-ink)]"
             >
               <span>Saved Shortlist</span>
               <span className="tabular-nums">({isHydrated ? savedIds.length : 0})</span>
             </Link>
           </div>
 
-          <div className="miw-grid items-center gap-y-8">
-            <div className="col-span-4 space-y-5 md:col-span-8 lg:col-span-6">
+          <div className="miw-grid items-center gap-y-5 md:gap-y-8">
+            <div className="col-span-4 space-y-3.5 md:col-span-8 md:space-y-5 lg:col-span-6">
               <h1 className="font-serif text-[clamp(2.75rem,5.8vw,5.25rem)] font-normal leading-[0.98] tracking-[-0.025em] text-[var(--miw-ink)]">
                 <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
                   <span ref={line1Ref} className="block">
@@ -345,14 +353,25 @@ export function ShowroomClient({
                 </span>
               </h1>
 
-              <div ref={supportRef} className="space-y-3 pt-1">
-                <p className="miw-measure text-[15px] leading-[1.7] text-[#35332F] md:text-base">
+              <div ref={supportRef} className="space-y-3 pt-0.5 md:pt-1">
+                <p className="miw-measure text-[15px] leading-[1.68] text-[#35332F] md:text-base md:leading-[1.7]">
                   Explore thoughtfully curated interior concepts, architectural details and material
                   expressions to discover what feels right for your space.
                 </p>
-                <p className="text-xs tracking-[0.04em] text-[#45413B]">
-                  Conceptual showroom directions — custom-crafted to your home or workplace.
-                </p>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-0.5">
+                  <a
+                    href="#collections-heading"
+                    className="inline-flex min-h-[44px] items-center border-b border-[var(--miw-ink)] text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ink)] hover:text-[#35332F]"
+                  >
+                    Browse 8 collections &darr;
+                  </a>
+                  <a
+                    href="#showroom-exhibition"
+                    className="inline-flex min-h-[44px] items-center text-xs font-medium uppercase tracking-[0.15em] text-[#45413B] hover:text-[var(--miw-ink)]"
+                  >
+                    Jump to concepts
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -430,14 +449,14 @@ export function ShowroomClient({
                   aria-pressed={isSelected}
                   onClick={() => handleCollectionSelect(collection.id)}
                   className={cn(
-                    "group flex min-h-[44px] flex-col justify-between border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--miw-ink)]",
+                    "group flex h-full min-h-[44px] flex-col border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--miw-ink)]",
                     isSelected
-                      ? "border-[var(--miw-ink)] bg-[#F5F3EE]"
+                      ? "border-[var(--miw-ink)] bg-[#F5F3EE] ring-1 ring-[var(--miw-ink)]"
                       : "border-[#151513]/18 bg-[#EAE6DE]/75 hover:border-[var(--miw-ink)] hover:bg-[#F5F3EE]"
                   )}
                 >
                   {coverMedia?.src ? (
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#CFC9BE]">
+                    <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#CFC9BE]">
                       <Image
                         src={coverMedia.src}
                         alt={coverMedia.alt}
@@ -448,30 +467,32 @@ export function ShowroomClient({
                       />
                     </div>
                   ) : (
-                    /* Honest typographic architectural tile for collections awaiting photography */
+                    /* Consistent 4:3 typographic fallback tile matching photo height */
                     <div
                       data-missing-collection-tile={collection.slug}
-                      className="flex aspect-[4/3] w-full flex-col justify-between bg-[#35332F] p-4 text-[#F5F3EE]"
+                      className="flex aspect-[4/3] w-full shrink-0 flex-col justify-between bg-[#35332F] p-4 text-[#F5F3EE]"
                     >
                       <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-[#C7C0B3] tabular-nums">
                         {String(collection.displayOrder).padStart(2, "0")} &middot;{" "}
                         {collection.collectionTitle}
                       </span>
                       <span className="font-serif text-lg italic leading-snug text-[#DDD8CF] sm:text-xl">
-                        Bespoke curation in preparation
+                        Concepts being curated
                       </span>
                     </div>
                   )}
 
-                  <div className="w-full space-y-1 p-3.5 sm:p-4">
+                  <div className="flex w-full flex-1 flex-col justify-between gap-2 p-3.5 sm:p-4">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#48453E]">
                       <span className="tabular-nums">
                         {String(collection.displayOrder).padStart(2, "0")}
                       </span>
                       <span>
-                        {designCount > 0
-                          ? `${designCount} ${designCount === 1 ? "study" : "studies"}`
-                          : "On consultation"}
+                        {isSelected
+                          ? "Selected"
+                          : designCount > 0
+                            ? `${designCount} ${designCount === 1 ? "study" : "studies"}`
+                            : "On consultation"}
                       </span>
                     </div>
                     <p className="font-serif text-lg leading-tight text-[var(--miw-ink)] sm:text-2xl">
@@ -491,10 +512,10 @@ export function ShowroomClient({
         className="bg-[var(--miw-ivory)] py-12 text-[var(--miw-ink)] md:py-16"
       >
         <div className="miw-container space-y-10">
-          {/* Desktop Discovery Bar */}
+          {/* Desktop Discovery Bar (Collection + Keyword + Style + Material + Colour + Sort) */}
           <div className="hidden border-y border-[#151513]/14 py-5 lg:block">
-            <div className="grid grid-cols-12 items-end gap-4">
-              <div className="col-span-4 space-y-1.5">
+            <div className="grid grid-cols-[minmax(210px,1.4fr)_repeat(5,minmax(0,1fr))] items-end gap-3">
+              <div className="space-y-1.5">
                 <label
                   htmlFor="showroom-search-desktop"
                   className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
@@ -511,14 +532,36 @@ export function ShowroomClient({
                       setSearchDraft(val);
                       commitFilters({ search: val }, true);
                     }}
-                    placeholder="Search oak, stone, bronze, lighting..."
-                    className="min-h-[44px] w-full bg-transparent px-3.5 text-sm text-[var(--miw-ink)] placeholder:text-[#57554E] focus:outline-none"
+                    placeholder="Search oak, stone, bronze..."
+                    className="min-h-[44px] w-full bg-transparent px-3 text-sm text-[var(--miw-ink)] placeholder:text-[#57554E] focus:outline-none"
                   />
                 </div>
               </div>
 
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="showroom-collection-desktop"
+                  className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
+                >
+                  Collection
+                </label>
+                <select
+                  id="showroom-collection-desktop"
+                  value={filters.collection ?? ""}
+                  onChange={(e) => commitFilters({ collection: e.target.value || null })}
+                  className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-2.5 text-sm text-[var(--miw-ink)]"
+                >
+                  <option value="">All collections</option>
+                  {collections.map((col) => (
+                    <option key={col.id} value={col.id}>
+                      {col.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {availableOptions.styles.length > 0 ? (
-                <div className="col-span-2 space-y-1.5">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="showroom-style-desktop"
                     className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
@@ -529,7 +572,7 @@ export function ShowroomClient({
                     id="showroom-style-desktop"
                     value={filters.style ?? ""}
                     onChange={(e) => commitFilters({ style: e.target.value || null })}
-                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-3 text-sm text-[var(--miw-ink)]"
+                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-2.5 text-sm text-[var(--miw-ink)]"
                   >
                     <option value="">All styles</option>
                     {availableOptions.styles.map((st) => (
@@ -542,7 +585,7 @@ export function ShowroomClient({
               ) : null}
 
               {availableOptions.materials.length > 0 ? (
-                <div className="col-span-2 space-y-1.5">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="showroom-material-desktop"
                     className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
@@ -553,7 +596,7 @@ export function ShowroomClient({
                     id="showroom-material-desktop"
                     value={filters.material ?? ""}
                     onChange={(e) => commitFilters({ material: e.target.value || null })}
-                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-3 text-sm text-[var(--miw-ink)]"
+                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-2.5 text-sm text-[var(--miw-ink)]"
                   >
                     <option value="">All materials</option>
                     {availableOptions.materials.map((mat) => (
@@ -566,7 +609,7 @@ export function ShowroomClient({
               ) : null}
 
               {availableOptions.colours.length > 0 ? (
-                <div className="col-span-2 space-y-1.5">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="showroom-colour-desktop"
                     className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
@@ -577,7 +620,7 @@ export function ShowroomClient({
                     id="showroom-colour-desktop"
                     value={filters.colour ?? ""}
                     onChange={(e) => commitFilters({ colour: e.target.value || null })}
-                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-3 text-sm text-[var(--miw-ink)]"
+                    className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-2.5 text-sm text-[var(--miw-ink)]"
                   >
                     <option value="">All colours</option>
                     {availableOptions.colours.map((col) => (
@@ -589,7 +632,7 @@ export function ShowroomClient({
                 </div>
               ) : null}
 
-              <div className="col-span-2 space-y-1.5">
+              <div className="space-y-1.5">
                 <label
                   htmlFor="showroom-sort-desktop"
                   className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#45413B]"
@@ -602,7 +645,7 @@ export function ShowroomClient({
                   onChange={(e) =>
                     commitFilters({ sort: e.target.value as CatalogueSortMode })
                   }
-                  className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-3 text-sm text-[var(--miw-ink)]"
+                  className="min-h-[44px] w-full border border-[#151513]/25 bg-[var(--miw-ivory)] px-2.5 text-sm text-[var(--miw-ink)]"
                 >
                   <option value="curated">Curated Order</option>
                   <option value="featured">Featured First</option>
@@ -849,7 +892,7 @@ export function ShowroomClient({
                     {activeCollection?.name}
                   </p>
                   <h3 className="font-serif text-[clamp(1.9rem,3.4vw,2.75rem)] font-normal leading-[1.1] text-[var(--miw-ink)]">
-                    Custom {activeCollection?.name.toLowerCase()} studies are in preparation.
+                    Our {activeCollection?.name.toLowerCase()} concepts are being curated.
                   </h3>
                   <p className="miw-measure text-[15px] leading-[1.72] text-[#35332F]">
                     {activeCollection?.summary} Visual concepts for this collection are currently
