@@ -69,3 +69,18 @@ export {
   type CatalogueFilterState,
   type CatalogueSortMode,
 } from "./discovery";
+
+export { DesignDetailClient } from "./DesignDetailClient";
+export { SaveDesignButton } from "./SaveDesignButton";
+export { SavedShortlistClient } from "./SavedShortlistClient";
+export { ShowroomClient } from "./ShowroomClient";
+export {
+  deriveAvailableFilterOptions,
+  resolveCatalogueDesign,
+  resolveCollectionCards,
+  type AvailableShowroomFilterOptions,
+  type ResolvedCatalogueDesign,
+  type ResolvedCollectionCard,
+  type ResolvedDesignMedia,
+} from "./showroomHelpers";
+export { useSavedDesigns } from "./useSavedDesigns";

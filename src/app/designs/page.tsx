@@ -1,55 +1,58 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { contentRepo } from "@content/repositories";
-import { ActionLink, EditorialHeading, Grid, ResponsiveFrame, Section } from "@design-system/index";
+import {
+  ShowroomClient,
+  parseCatalogueFiltersFromSearchParams,
+} from "@features/catalogue";
 
-export const metadata = {
-  title: "Design Catalogue",
+export const metadata: Metadata = {
+  title: "Design Showroom",
+  description:
+    "Discover your possibilities — explore curated interior concepts, architectural details, and material expressions across eight Maheshwari Interiors collections.",
+  alternates: {
+    canonical: "/designs",
+  },
+  openGraph: {
+    title: "Design Showroom | Maheshwari Interiors",
+    description:
+      "Curated interior design concepts across Living spaces, Main doors, Profile lighting, Glass profiles, Modular kitchens, Home theatres, TV cabinets, and Wardrobe designs.",
+    url: "/designs",
+    type: "website",
+  },
 };
 
-export default async function DesignsPage() {
-  const designs = await contentRepo.catalogue.listDesigns();
+export const dynamic = "force-dynamic";
+
+interface DesignsPageProps {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function DesignsPage({ searchParams }: DesignsPageProps) {
+  const resolvedParams = searchParams ? await searchParams : {};
+
+  const [collections, designs, stylesPool, materialsPool, mediaPool, entranceAsset] =
+    await Promise.all([
+      contentRepo.catalogue.listRoomCategories(),
+      contentRepo.catalogue.listDesigns(),
+      contentRepo.catalogue.listDesignStyles(),
+      contentRepo.catalogue.listMaterials(),
+      contentRepo.media.listMedia(),
+      contentRepo.media.getMediaById("media-hero-c-light-material"),
+    ]);
+
+  const initialFilters = parseCatalogueFiltersFromSearchParams(resolvedParams, collections);
+  const fallbackEntrance =
+    entranceAsset ?? mediaPool.find((m) => m.id === "media-room-living-rooms") ?? mediaPool[0]!;
 
   return (
-    <Section surface="ivory" spacing="default">
-      <div className="space-y-10">
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-3 border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em]">
-            <span>Phase 4</span>
-            <span aria-hidden="true">/</span>
-            <code>/designs</code>
-          </div>
-          <EditorialHeading as="h1" scale="h1" eyebrow="Conceptual Discovery (Placeholder)">
-            Room Design Catalogue
-          </EditorialHeading>
-          <p className="miw-measure text-base text-[var(--surface-fg-muted)]">
-            Interactive search, multi-filter controls, and local shortlist saving will be built in
-            Phase 4. Conceptual placeholders below are strictly separated from completed client
-            projects.
-          </p>
-        </div>
-
-        <Grid>
-          {designs.map((item) => (
-            <article key={item.id} className="col-span-4 space-y-4 md:col-span-4 lg:col-span-6">
-              <ResponsiveFrame ratio="4/3" statusLabel="Conceptual Placeholder" />
-              <div className="space-y-2">
-                <h2 className="font-serif text-2xl">{item.title}</h2>
-                <p className="text-sm text-[var(--surface-fg-muted)]">{item.summary}</p>
-                <Link
-                  href={`/designs/${item.slug}`}
-                  className="inline-flex min-h-[44px] items-center text-sm font-medium underline underline-offset-4"
-                >
-                  Inspect concept stub &rarr;
-                </Link>
-              </div>
-            </article>
-          ))}
-        </Grid>
-
-        <ActionLink href="/" variant="secondary">
-          Return to Phase 1 Overview
-        </ActionLink>
-      </div>
-    </Section>
+    <ShowroomClient
+      collections={collections}
+      designs={designs}
+      stylesPool={stylesPool}
+      materialsPool={materialsPool}
+      mediaPool={mediaPool}
+      entranceAsset={fallbackEntrance}
+      initialFilters={initialFilters}
+    />
   );
 }

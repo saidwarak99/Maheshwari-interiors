@@ -1,18 +1,33 @@
-import { RouteStub } from "@components/layout/RouteStub";
+import type { Metadata } from "next";
+import { contentRepo } from "@content/repositories";
+import { SavedShortlistClient } from "@features/catalogue";
+import { getPublicEnv } from "@lib/env";
 
-export const metadata = {
-  title: "Saved Designs",
+export const metadata: Metadata = {
+  title: "Saved Shortlist",
+  description:
+    "Review your saved architectural showroom concepts locally inside your browser and share your preferences with Maheshwari Interiors.",
+  alternates: {
+    canonical: "/saved",
+  },
 };
 
-export default function SavedDesignsPage() {
+export default async function SavedDesignsPage() {
+  const [publishedDesigns, collections, mediaPool, business] = await Promise.all([
+    contentRepo.catalogue.listDesigns(),
+    contentRepo.catalogue.listRoomCategories(),
+    contentRepo.media.listMedia(),
+    contentRepo.business.getBusinessInfo(),
+  ]);
+  const { siteUrl } = getPublicEnv();
+
   return (
-    <RouteStub
-      routePath="/saved"
-      phase="Phase 4"
-      eyebrow="Local Shortlist"
-      title="Saved Design Shortlist"
-      summary="Phase 4 will read shortlisted design IDs safely from localStorage key miw:saved:v1 with graceful fallback when storage is disabled."
-      requirementsNote="No user accounts, database persistence, or cross-device sync. Shortlisted titles can be passed into the consultation handoff."
+    <SavedShortlistClient
+      publishedDesigns={publishedDesigns}
+      collections={collections}
+      mediaPool={mediaPool}
+      whatsappDigits={business.verifiedContacts.whatsapp.value}
+      siteUrl={siteUrl}
     />
   );
 }

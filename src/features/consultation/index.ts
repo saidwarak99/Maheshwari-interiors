@@ -1,7 +1,10 @@
+import type { DesignItem, Project } from "@content/types";
+
 /**
  * Consultation handoff helpers for Maheshwari Interiors.
- * Validates enquiry fields locally and constructs encoded WhatsApp / mailto links
- * without persisting personal data or auto-sending messages.
+ * Validates enquiry fields and incoming design/project identifiers locally and
+ * constructs encoded WhatsApp / mailto links without persisting personal data or
+ * claiming an automatic submission.
  */
 
 export const DEFAULT_CONSULTATION_MESSAGE =
@@ -52,6 +55,83 @@ export function buildConsultationMessage(draft: ConsultationDraft): string {
     lines.push(`Design References: ${draft.savedDesignLinks.join(", ")}`);
   }
   return lines.join("\n");
+}
+
+/**
+ * Validates incoming URL tokens (`design`, `designs`, or `collection`) against published
+ * catalogue data, discarding unknown, malformed, or unpublished items.
+ */
+export function resolveConsultationDesigns(
+  tokens: string[],
+  publishedDesigns: DesignItem[]
+): DesignItem[] {
+  if (tokens.length === 0 || publishedDesigns.length === 0) return [];
+  const seenIds = new Set<string>();
+  const resolved: DesignItem[] = [];
+
+  for (const rawToken of tokens) {
+    const clean = rawToken.trim().toLowerCase();
+    if (!clean) continue;
+    const match = publishedDesigns.find(
+      (item) => item.slug.toLowerCase() === clean || item.id.toLowerCase() === clean
+    );
+    if (match && !seenIds.has(match.id)) {
+      seenIds.add(match.id);
+      resolved.push(match);
+    }
+  }
+  return resolved;
+}
+
+/**
+ * Builds a concise, human-readable consultation message for selected catalogue designs
+ * and/or a verified project reference.
+ */
+export function buildCatalogueConsultationMessage(options: {
+  designs?: DesignItem[];
+  project?: Project | null;
+  collectionName?: string | null;
+  siteUrl?: string;
+}): string {
+  const { designs = [], project = null, collectionName = null, siteUrl = "" } = options;
+  const base = siteUrl.replace(/\/+$/, "");
+
+  if (project) {
+    const projectUrl = base ? ` (${base}/projects/${project.slug})` : "";
+    return `Hello Maheshwari Interiors, I would like to discuss a project inspired by "${project.title}"${projectUrl}. Could we schedule a complimentary consultation?`;
+  }
+
+  if (designs.length === 1) {
+    const design = designs[0]!;
+    const designLink = base ? ` — ${base}/designs/${design.slug}` : ` (/designs/${design.slug})`;
+    return `Hello Maheshwari Interiors, I saved "${design.title}" from the Showroom${designLink} and would like to discuss a similar direction for my space.`;
+  }
+
+  if (designs.length > 1) {
+    const limited = designs.slice(0, 6);
+    const itemsList = limited
+      .map((d, i) => {
+        const ref = base ? `${base}/designs/${d.slug}` : `/designs/${d.slug}`;
+        return `${i + 1}. ${d.title} (${ref})`;
+      })
+      .join("\n");
+    return `Hello Maheshwari Interiors, I would like to book a consultation around these Showroom concepts:\n${itemsList}`;
+  }
+
+  if (collectionName && collectionName.trim().length > 0) {
+    return `Hello Maheshwari Interiors, I would like to discuss a custom "${collectionName.trim()}" requirement and book a free consultation.`;
+  }
+
+  return DEFAULT_CONSULTATION_MESSAGE;
+}
+
+export function buildCatalogueConsultationHref(designs: DesignItem[]): string {
+  if (designs.length === 0) return "/consultation";
+  if (designs.length === 1) {
+    return `/consultation?design=${encodeURIComponent(designs[0]!.slug)}`;
+  }
+  const slugs = designs.map((d) => d.slug).join(",");
+  return `/consultation?designs=${encodeURIComponent(slugs)}`;
 }
 
 export function buildQuickWhatsAppUrl(
