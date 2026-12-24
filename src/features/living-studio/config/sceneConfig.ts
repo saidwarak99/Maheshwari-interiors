@@ -151,7 +151,202 @@ export const DEV_INSPECTION_PRESETS: InspectionPreset[] = [
 ];
 
 export const INITIAL_STUDIO_CAMERA = {
-  position: [-2.65, 1.48, 2.55] as [number, number, number],
-  target: [1.15, 0.92, -0.45] as [number, number, number],
+  position: [-0.95, 1.48, 1.25] as [number, number, number],
+  target: [-3.25, 1.38, 4.18] as [number, number, number],
   fov: 44,
 };
+
+export interface StudioGuidedStop {
+  id: string;
+  stepNumber: string;
+  label: string;
+  zoneLabel: string;
+  description: string;
+  position: [number, number, number];
+  target: [number, number, number];
+  fovDesktop: number;
+  fovMobile: number;
+  transitionSeconds: number;
+  fallbackImageSrc: string;
+  hotspotIds: string[];
+}
+
+export interface StudioHotspotItem {
+  id: string;
+  title: string;
+  category: string;
+  detail: string;
+  anchor: [number, number, number];
+  stopId: string;
+  photoSrc: string;
+  photoAlt: string;
+  relatedDesignSlug?: string;
+}
+
+export const GUIDED_CAMERA_STOPS: StudioGuidedStop[] = [
+  {
+    id: "stop-entrance",
+    stepNumber: "01",
+    label: "Architectural Entrance",
+    zoneLabel: "Zone 01 · Arrival Threshold",
+    description:
+      "Solid smoked-walnut pivot doorway set inside honed travertine surrounds and warm mineral plaster.",
+    position: [-0.95, 1.48, 1.25],
+    target: [-3.25, 1.38, 4.18],
+    fovDesktop: 44,
+    fovMobile: 52,
+    transitionSeconds: 1.4,
+    fallbackImageSrc: "/images/catalogue/showroom-main-doors-01-walnut-pivot-1152w.webp",
+    hotspotIds: ["hotspot-travertine-floor", "hotspot-walnut-joinery"],
+  },
+  {
+    id: "stop-living",
+    stepNumber: "02",
+    label: "Living Overview",
+    zoneLabel: "Zone 02 · Open Pavilion",
+    description:
+      "Daylight filtering through northern floor-to-ceiling glazing across matte stone and neutral linen.",
+    position: [-2.75, 1.52, 2.55],
+    target: [1.15, 0.90, -0.45],
+    fovDesktop: 44,
+    fovMobile: 52,
+    transitionSeconds: 1.55,
+    fallbackImageSrc: "/images/catalogue/gallery-01-living-pavilion-1152w.webp",
+    hotspotIds: ["hotspot-travertine-floor", "hotspot-linen-upholstery", "hotspot-glass-profiles"],
+  },
+  {
+    id: "stop-seating",
+    stepNumber: "03",
+    label: "Seating and Material",
+    zoneLabel: "Zone 02 · Tactile Lounge",
+    description:
+      "Sculpted oatmeal-linen seating anchored around a honed stone and oak coffee table on flat-weave wool.",
+    position: [1.55, 1.22, 2.65],
+    target: [-0.45, 0.56, 0.85],
+    fovDesktop: 40,
+    fovMobile: 48,
+    transitionSeconds: 1.4,
+    fallbackImageSrc: "/images/materials/material-03-tactile-fabrics-1152w.webp",
+    hotspotIds: ["hotspot-linen-upholstery", "hotspot-travertine-floor"],
+  },
+  {
+    id: "stop-dining",
+    stepNumber: "04",
+    label: "Dining Transition",
+    zoneLabel: "Zone 03 · Shared Table",
+    description:
+      "Open material flow into the chamfered natural-oak dining ensemble beneath a suspended opal pendant.",
+    position: [0.95, 1.50, 0.70],
+    target: [-2.85, 1.15, -2.50],
+    fovDesktop: 42,
+    fovMobile: 50,
+    transitionSeconds: 1.55,
+    fallbackImageSrc: "/images/editorial/philosophy-01-dining-threshold-1152w.webp",
+    hotspotIds: ["hotspot-oak-dining", "hotspot-architectural-lighting", "hotspot-glass-profiles"],
+  },
+  {
+    id: "stop-details",
+    stepNumber: "05",
+    label: "Architectural Details",
+    zoneLabel: "Zone 04 · Joinery & Light",
+    description:
+      "Fluted walnut panelling, honed travertine feature slab, concealed 2700K LED channels, and slim bronze ledge.",
+    position: [2.15, 1.42, -0.45],
+    target: [5.35, 1.15, -0.45],
+    fovDesktop: 40,
+    fovMobile: 48,
+    transitionSeconds: 1.45,
+    fallbackImageSrc: "/images/materials/material-02-timber-joinery-864w.webp",
+    hotspotIds: ["hotspot-walnut-joinery", "hotspot-architectural-lighting"],
+  },
+  {
+    id: "stop-closing",
+    stepNumber: "06",
+    label: "Closing Overview",
+    zoneLabel: "Zones 01–04 · Unified Spatial Flow",
+    description:
+      "Full pavilion perspective connecting threshold, living pavilion, dining transition, and tactile joinery.",
+    position: [4.25, 1.88, -3.15],
+    target: [-1.40, 0.90, 0.70],
+    fovDesktop: 48,
+    fovMobile: 54,
+    transitionSeconds: 1.65,
+    fallbackImageSrc: "/images/editorial/hero-candidate-b-perspective-1344w.webp",
+    hotspotIds: ["hotspot-travertine-floor", "hotspot-oak-dining", "hotspot-glass-profiles"],
+  },
+];
+
+export const ARCHITECTURAL_HOTSPOTS: StudioHotspotItem[] = [
+  {
+    id: "hotspot-travertine-floor",
+    title: "Honed Travertine Flooring",
+    category: "Natural Stone",
+    detail:
+      "Matte-honed large-format travertine flows seamlessly across every zone, softening glare and grounding spatial scale.",
+    anchor: [1.35, 0.05, 0.15],
+    stopId: "stop-living",
+    photoSrc: "/images/materials/material-01-natural-stone-1152w.webp",
+    photoAlt: "Honed travertine natural stone grain close-up",
+    relatedDesignSlug: "ivory-travertine-living-concept",
+  },
+  {
+    id: "hotspot-linen-upholstery",
+    title: "Neutral Oatmeal Linen Seating",
+    category: "Tactile Upholstery",
+    detail:
+      "Contoured cushions wrapped in warm neutral linen weave atop a recessed smoked-walnut architectural plinth.",
+    anchor: [-1.05, 0.62, 0.85],
+    stopId: "stop-seating",
+    photoSrc: "/images/materials/material-03-tactile-fabrics-1152w.webp",
+    photoAlt: "Neutral woven linen and tactile interior upholstery textile study",
+    relatedDesignSlug: "ivory-travertine-living-concept",
+  },
+  {
+    id: "hotspot-walnut-joinery",
+    title: "Smoked Walnut & Fluted Joinery",
+    category: "Timber Craftsmanship",
+    detail:
+      "Vertical fluted walnut wall slats and the slatted timber credenza introduce rhythm and warmth against plaster.",
+    anchor: [5.28, 0.68, -0.45],
+    stopId: "stop-details",
+    photoSrc: "/images/materials/material-02-timber-joinery-864w.webp",
+    photoAlt: "Fluted smoked walnut and warm oak architectural joinery study",
+    relatedDesignSlug: "floating-smoked-oak-tv-cabinet-concept",
+  },
+  {
+    id: "hotspot-architectural-lighting",
+    title: "Concealed Cove & Opal Luminaire",
+    category: "Profile Lighting",
+    detail:
+      "Integrated 2700K LED vertical coves and the frosted dining globe cast warm indirect atmospheric wash.",
+    anchor: [5.52, 1.85, 1.02],
+    stopId: "stop-details",
+    photoSrc: "/images/editorial/hero-candidate-b-perspective-1344w.webp",
+    photoAlt: "Concealed architectural cove lighting and limestone interior study",
+    relatedDesignSlug: "recessed-ceiling-profile-lighting-concept",
+  },
+  {
+    id: "hotspot-oak-dining",
+    title: "Oak Dining Craftsmanship",
+    category: "Dining Ensemble",
+    detail:
+      "Chamfered solid-oak tabletop with brushed bronze pedestal collars and four tailored dining chairs.",
+    anchor: [-2.85, 0.80, -2.45],
+    stopId: "stop-dining",
+    photoSrc: "/images/editorial/philosophy-01-dining-threshold-1152w.webp",
+    photoAlt: "Natural oak dining table and chairs bathed in directional daylight",
+    relatedDesignSlug: "courtyard-daylight-living-concept",
+  },
+  {
+    id: "hotspot-glass-profiles",
+    title: "Glazed Aluminium Profiles",
+    category: "Architectural Framing",
+    detail:
+      "Slender dark anodized aluminium mullions maximize north daylight while maintaining sharp perimeter lines.",
+    anchor: [-0.35, 1.55, -4.18],
+    stopId: "stop-living",
+    photoSrc: "/images/materials/material-04-architectural-finishes-1152w.webp",
+    photoAlt: "Slim anodized bronze framing and matte mineral plaster architectural detail",
+    relatedDesignSlug: "transparent-framed-glass-partition-concept",
+  },
+];

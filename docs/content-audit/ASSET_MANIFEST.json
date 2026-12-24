@@ -619,6 +619,82 @@
       "mobileVariants": []
     },
     {
+      "id": "atelier-studio-01-entrance",
+      "chapterId": "atelier",
+      "originalSource": "Rendered directly from The Living Studio 3D scene (/living-studio?capture=1)",
+      "authorOrCreator": "Maheshwari Interiors Living Studio 3D Pipeline (CC0 scene assets)",
+      "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
+      "attributionRequired": false,
+      "mediaKind": "render",
+      "provenance": "conceptual-placeholder",
+      "replacementStatus": "approved-permanent",
+      "intendedUsage": "Chapter 05 — Atelier Rendered 3D Sequence 01 (Architectural Entrance)",
+      "variants": [
+        { "label": "480w", "path": "public/images/studio/atelier-studio-01-entrance-480w.webp", "publicUrl": "/images/studio/atelier-studio-01-entrance-480w.webp", "width": 480, "height": 270, "bytes": 3038 },
+        { "label": "768w", "path": "public/images/studio/atelier-studio-01-entrance-768w.webp", "publicUrl": "/images/studio/atelier-studio-01-entrance-768w.webp", "width": 768, "height": 432, "bytes": 5632 },
+        { "label": "1080w", "path": "public/images/studio/atelier-studio-01-entrance-1080w.webp", "publicUrl": "/images/studio/atelier-studio-01-entrance-1080w.webp", "width": 1080, "height": 608, "bytes": 9016 },
+        { "label": "1344w", "path": "public/images/studio/atelier-studio-01-entrance-1344w.webp", "publicUrl": "/images/studio/atelier-studio-01-entrance-1344w.webp", "width": 1344, "height": 756, "bytes": 12988 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "atelier-studio-02-living",
+      "chapterId": "atelier",
+      "originalSource": "Rendered directly from The Living Studio 3D scene (/living-studio?capture=1)",
+      "authorOrCreator": "Maheshwari Interiors Living Studio 3D Pipeline (CC0 scene assets)",
+      "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
+      "attributionRequired": false,
+      "mediaKind": "render",
+      "provenance": "conceptual-placeholder",
+      "replacementStatus": "approved-permanent",
+      "intendedUsage": "Chapter 05 — Atelier Rendered 3D Sequence 02 (Living Pavilion)",
+      "variants": [
+        { "label": "480w", "path": "public/images/studio/atelier-studio-02-living-480w.webp", "publicUrl": "/images/studio/atelier-studio-02-living-480w.webp", "width": 480, "height": 270, "bytes": 11080 },
+        { "label": "768w", "path": "public/images/studio/atelier-studio-02-living-768w.webp", "publicUrl": "/images/studio/atelier-studio-02-living-768w.webp", "width": 768, "height": 432, "bytes": 21882 },
+        { "label": "1080w", "path": "public/images/studio/atelier-studio-02-living-1080w.webp", "publicUrl": "/images/studio/atelier-studio-02-living-1080w.webp", "width": 1080, "height": 608, "bytes": 35484 },
+        { "label": "1344w", "path": "public/images/studio/atelier-studio-02-living-1344w.webp", "publicUrl": "/images/studio/atelier-studio-02-living-1344w.webp", "width": 1344, "height": 756, "bytes": 48664 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "atelier-studio-03-dining",
+      "chapterId": "atelier",
+      "originalSource": "Rendered directly from The Living Studio 3D scene (/living-studio?capture=1)",
+      "authorOrCreator": "Maheshwari Interiors Living Studio 3D Pipeline (CC0 scene assets)",
+      "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
+      "attributionRequired": false,
+      "mediaKind": "render",
+      "provenance": "conceptual-placeholder",
+      "replacementStatus": "approved-permanent",
+      "intendedUsage": "Chapter 05 — Atelier Rendered 3D Sequence 03 (Dining Transition)",
+      "variants": [
+        { "label": "480w", "path": "public/images/studio/atelier-studio-03-dining-480w.webp", "publicUrl": "/images/studio/atelier-studio-03-dining-480w.webp", "width": 480, "height": 270, "bytes": 7106 },
+        { "label": "768w", "path": "public/images/studio/atelier-studio-03-dining-768w.webp", "publicUrl": "/images/studio/atelier-studio-03-dining-768w.webp", "width": 768, "height": 432, "bytes": 12748 },
+        { "label": "1080w", "path": "public/images/studio/atelier-studio-03-dining-1080w.webp", "publicUrl": "/images/studio/atelier-studio-03-dining-1080w.webp", "width": 1080, "height": 608, "bytes": 20432 },
+        { "label": "1344w", "path": "public/images/studio/atelier-studio-03-dining-1344w.webp", "publicUrl": "/images/studio/atelier-studio-03-dining-1344w.webp", "width": 1344, "height": 756, "bytes": 27828 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "atelier-studio-04-overview",
+      "chapterId": "atelier",
+      "originalSource": "Rendered directly from The Living Studio 3D scene (/living-studio?capture=1)",
+      "authorOrCreator": "Maheshwari Interiors Living Studio 3D Pipeline (CC0 scene assets)",
+      "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
+      "attributionRequired": false,
+      "mediaKind": "render",
+      "provenance": "conceptual-placeholder",
+      "replacementStatus": "approved-permanent",
+      "intendedUsage": "Chapter 05 — Atelier Rendered 3D Sequence 04 (Complete Living Studio Overview)",
+      "variants": [
+        { "label": "480w", "path": "public/images/studio/atelier-studio-04-overview-480w.webp", "publicUrl": "/images/studio/atelier-studio-04-overview-480w.webp", "width": 480, "height": 270, "bytes": 8610 },
+        { "label": "768w", "path": "public/images/studio/atelier-studio-04-overview-768w.webp", "publicUrl": "/images/studio/atelier-studio-04-overview-768w.webp", "width": 768, "height": 432, "bytes": 15542 },
+        { "label": "1080w", "path": "public/images/studio/atelier-studio-04-overview-1080w.webp", "publicUrl": "/images/studio/atelier-studio-04-overview-1080w.webp", "width": 1080, "height": 608, "bytes": 25200 },
+        { "label": "1344w", "path": "public/images/studio/atelier-studio-04-overview-1344w.webp", "publicUrl": "/images/studio/atelier-studio-04-overview-1344w.webp", "width": 1344, "height": 756, "bytes": 36804 }
+      ],
+      "mobileVariants": []
+    },
+    {
       "id": "your-space-closing",
       "chapterId": "your-space",
       "originalSource": "Generated via Antigravity Nano Banana (temporary conceptual placeholder due to external stock CDN timeouts)",

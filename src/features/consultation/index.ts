@@ -1,4 +1,4 @@
-import type { DesignItem, Project } from "@content/types";
+import type { CameraStop, DesignItem, LivingStudioScene, Project } from "@content/types";
 
 /**
  * Consultation handoff helpers for Maheshwari Interiors.
@@ -83,22 +83,56 @@ export function resolveConsultationDesigns(
   return resolved;
 }
 
+export function resolveConsultationSceneContext(
+  sceneToken: string,
+  stopToken: string,
+  scenes: LivingStudioScene[]
+): { scene: LivingStudioScene; stop: CameraStop | null } | null {
+  const cleanScene = sceneToken.trim().toLowerCase();
+  if (!cleanScene) return null;
+  const matchedScene = scenes.find(
+    (s) => s.slug.toLowerCase() === cleanScene || s.id.toLowerCase() === cleanScene
+  );
+  if (!matchedScene) return null;
+
+  const cleanStop = stopToken.trim().toLowerCase();
+  const matchedStop = cleanStop
+    ? matchedScene.cameraStops.find((st) => st.id.toLowerCase() === cleanStop) ?? null
+    : null;
+  return { scene: matchedScene, stop: matchedStop };
+}
+
 /**
- * Builds a concise, human-readable consultation message for selected catalogue designs
- * and/or a verified project reference. Includes absolute shareable URLs only when a verified
- * non-localhost `publicOrigin` is provided; otherwise uses clean titles without localhost URLs.
+ * Builds a concise, human-readable consultation message for selected catalogue designs,
+ * a verified project reference, or an active Living Studio architectural viewpoint.
+ * Includes absolute shareable URLs only when a verified non-localhost `publicOrigin` is supplied.
  */
 export function buildCatalogueConsultationMessage(options: {
   designs?: DesignItem[];
   project?: Project | null;
   collectionName?: string | null;
+  sceneContext?: { scene: LivingStudioScene; stop: CameraStop | null } | null;
   publicOrigin?: string | null;
 }): string {
-  const { designs = [], project = null, collectionName = null, publicOrigin = null } = options;
+  const {
+    designs = [],
+    project = null,
+    collectionName = null,
+    sceneContext = null,
+    publicOrigin = null,
+  } = options;
   const base =
     publicOrigin && !/localhost|127\.0\.0\.1|0\.0\.0\.0/i.test(publicOrigin)
       ? publicOrigin.replace(/\/+$/, "")
       : null;
+
+  if (sceneContext) {
+    const stopLabel = sceneContext.stop
+      ? ` — ${sceneContext.stop.stepNumber ? `${sceneContext.stop.stepNumber}. ` : ""}${sceneContext.stop.label}`
+      : "";
+    const sceneRef = base ? ` (${base}/living-studio)` : "";
+    return `Hello Maheshwari Interiors, I explored The Living Studio${stopLabel}${sceneRef} and would like to discuss a similar spatial direction and schedule a consultation.`;
+  }
 
   if (project) {
     const projectRef = base ? ` (${base}/projects/${project.slug})` : "";

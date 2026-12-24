@@ -5,6 +5,7 @@ import {
   buildCatalogueConsultationMessage,
   buildQuickWhatsAppUrl,
   resolveConsultationDesigns,
+  resolveConsultationSceneContext,
 } from "@features/consultation";
 import { CopyConsultationButton } from "@features/consultation/CopyConsultationButton";
 import { getPublicEnv } from "@lib/env";
@@ -21,6 +22,8 @@ interface ConsultationPageProps {
     design?: string;
     designs?: string;
     collection?: string;
+    scene?: string;
+    stop?: string;
   }>;
 }
 
@@ -33,17 +36,20 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
     typeof resolvedParams.designs === "string" ? resolvedParams.designs.trim() : "";
   const collectionToken =
     typeof resolvedParams.collection === "string" ? resolvedParams.collection.trim() : "";
+  const sceneToken = typeof resolvedParams.scene === "string" ? resolvedParams.scene.trim() : "";
+  const stopToken = typeof resolvedParams.stop === "string" ? resolvedParams.stop.trim() : "";
 
   const designTokens = [
     ...(singleDesignToken ? [singleDesignToken] : []),
     ...(multiDesignParam ? multiDesignParam.split(",") : []),
   ];
 
-  const [business, matchedProject, publishedDesigns, collections] = await Promise.all([
+  const [business, matchedProject, publishedDesigns, collections, scenes] = await Promise.all([
     contentRepo.business.getBusinessInfo(),
     projectSlug ? contentRepo.portfolio.getPublishedProjectBySlug(projectSlug) : Promise.resolve(null),
     designTokens.length > 0 ? contentRepo.catalogue.listDesigns() : Promise.resolve([]),
     collectionToken ? contentRepo.catalogue.listRoomCategories() : Promise.resolve([]),
+    sceneToken ? contentRepo.scenes.listScenes() : Promise.resolve([]),
   ]);
 
   const validatedDesigns = resolveConsultationDesigns(designTokens, publishedDesigns);
@@ -55,12 +61,14 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           c.aliases.includes(collectionToken)
       ) ?? null
     : null;
+  const matchedSceneContext = resolveConsultationSceneContext(sceneToken, stopToken, scenes);
 
   const { publicSiteOrigin } = getPublicEnv();
   const consultationMessage = buildCatalogueConsultationMessage({
     designs: validatedDesigns,
     project: matchedProject,
     collectionName: matchedCollection?.name ?? null,
+    sceneContext: matchedSceneContext,
     publicOrigin: publicSiteOrigin,
   });
 
@@ -104,6 +112,21 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           <p className="border-l-2 border-[#A49B8C] pl-4 font-serif text-xl italic text-[var(--surface-fg)]">
             Collection focus: {matchedCollection.name}
           </p>
+        ) : matchedSceneContext ? (
+          <div className="space-y-1 border-l-2 border-[#A49B8C] pl-4">
+            <p className="miw-eyebrow">Referenced Living Studio Viewpoint</p>
+            <p className="font-serif text-xl text-[var(--surface-fg)]">
+              {matchedSceneContext.stop
+                ? `${matchedSceneContext.stop.stepNumber ? `${matchedSceneContext.stop.stepNumber} · ` : ""}${matchedSceneContext.stop.label}`
+                : matchedSceneContext.scene.title}
+            </p>
+            <Link
+              href="/living-studio"
+              className="inline-block text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)] underline decoration-[#A49B8C] underline-offset-4 hover:text-[var(--surface-fg)]"
+            >
+              Return to Living Studio &rarr;
+            </Link>
+          </div>
         ) : null}
 
         <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">

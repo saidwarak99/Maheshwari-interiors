@@ -26,3 +26,4 @@ Maheshwari Interior Works — premium cinematic interior design website for Hyde
 23. Hyderabad competitor research.
 24. Hybrid performance strategy: adaptive motion, experience-first signature sections, lightweight functional pages.
 25. Sequential page-by-page development, with approval gates.
+26. Mandatory Creative Experience Standard (`docs/CREATIVE_EXPERIENCE_STANDARD.md` & `docs/PAGE_EXPERIENCE_MATRIX.md`): *"Minimal when still. Cinematic when moving. Immersive when exploring."* No template-like grids, heavy copy walls, or unmotivated decorative 3D.

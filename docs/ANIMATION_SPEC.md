@@ -11,7 +11,7 @@ Both mobile and desktop viewports (`360px` through `1920px`) must preserve equiv
 - **Philosophy (`02 / The Philosophy`):** Early masked line reveals (`start: top 94%`), subtle clip-path reveal and responsive depth on both desktop and mobile so typography is visibly entering as the chapter rises into view.
 - **Gallery (`03 / The Gallery`):** Desktop pinned horizontal exhibition (`pin: true`, travel measured dynamically from actual width, Prev/Next + progress bar, zero keyboard trap); mobile/tablet native horizontal swipe track (`scroll-snap-type`) with subtle card depth reveals; reduced-motion static/manually scrollable layout.
 - **Rooms (`04 / The Rooms`):** Calm interactive showroom with WAI-ARIA tablist navigation and synchronized directional mask transition (`550–650ms`) on both desktop and mobile, keeping outgoing frames beneath incoming layers until ready.
-- **Atelier (`05 / The Atelier`):** Oversized editorial headline and Mineral `#DDD8CF` portal expansion with internal image depth across desktop and mobile native scroll, linking to `/living-studio` preview without preloading 3D bundles.
+- **Atelier (`05 / The Atelier`):** Asymmetric editorial portal expanding across scroll on Mineral `#DDD8CF` to reveal genuine Living Studio 3D rendered camera keyframe stills (`"Don't just imagine it. Step inside."`) before settling cleanly on `/living-studio` CTA—with zero homepage 3D downloads, dedicated mobile pacing, and static reduced-motion framing.
 - **Details / Studio / Your Space (`06–08`):** Restrained boundary (`06 / The Details` ivory handoff) ahead of material closeups, expertise reveals, and calm closing consultation CTA.
 
 ## Navigation

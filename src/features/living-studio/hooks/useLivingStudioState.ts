@@ -10,6 +10,7 @@ export function useLivingStudioState() {
   const [capability, setCapability] = useState<StudioCapabilityReport | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [allowDevInspector, setAllowDevInspector] = useState(false);
+  const [isCleanCapture, setIsCleanCapture] = useState(false);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
@@ -18,6 +19,7 @@ export function useLivingStudioState() {
         const params = new URLSearchParams(window.location.search);
         const isInspectQuery = params.get("inspect") === "1";
         setAllowDevInspector(process.env.NODE_ENV !== "production" || isInspectQuery);
+        setIsCleanCapture(params.get("capture") === "1");
       }
     });
     return () => cancelAnimationFrame(raf);
@@ -54,6 +56,7 @@ export function useLivingStudioState() {
     capability,
     errorMessage,
     allowDevInspector,
+    isCleanCapture,
     enterWebglStudio,
     enterPhotographicTour,
     exitToThreshold,

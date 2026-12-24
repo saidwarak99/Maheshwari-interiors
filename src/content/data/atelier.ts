@@ -1,22 +1,22 @@
 import type { AtelierChapterContent } from "../types";
 
 /**
- * Chapter 05 — The Atelier ("Step inside.") typed chapter copy & asset config.
- * Communicates the upcoming Living Studio walkthrough honestly as a static spatial preview.
+ * Chapter 05 — The Atelier ("Don't just imagine it. Step inside.") typed chapter copy.
+ * Previews the actual Living Studio 3D residence via light responsive render keyframes
+ * with ZERO WebGL or GLB payload downloaded on the homepage.
  */
 export const ATELIER_CHAPTER_CONTENT: AtelierChapterContent = {
   chapterLabel: "05 / THE ATELIER",
   secondaryLabel: "The Living Studio",
-  headingLine1: "Step",
-  headingLine2: "inside.",
-  supportingStatement: "Experience space before it becomes reality.",
+  headingLine1: "Don’t just imagine it.",
+  headingLine2: "Step inside.",
+  supportingStatement: "Experience space, light and materials before they become reality.",
   bodyCopy:
-    "Explore the relationship between light, materials and architectural proportions. Discover how thoughtfully designed environments come together through an immersive spatial experience.",
-  previewStatusNote:
-    "Conceptual architectural preview · Interactive 3D walkthrough coming soon inside the Living Studio.",
-  ctaLabel: "Explore the Living Studio",
+    "Explore our four-zone architectural residence in real-time 3D—from travertine floors and walnut joinery to natural northern light.",
+  previewStatusNote: "Actual renders from our interactive 3D Living Studio environment.",
+  ctaLabel: "Enter the Living Studio",
   ctaHref: "/living-studio",
   imageCaption:
-    "Conceptual isometric architectural study illustrating interconnected residential zones and material flow.",
+    "Rendered 3D architectural sequence — Entrance, Living Pavilion, Dining Transition, and Full Spatial Overview.",
   homepageAssetId: "hp-atelier-teaser",
 };

@@ -352,16 +352,30 @@ export interface DesignItem {
 
 export interface CameraStop {
   id: string;
+  stepNumber?: string;
   label: string;
+  zoneLabel?: string;
   roomCategoryId: string;
   description: string;
+  position?: [number, number, number];
+  target?: [number, number, number];
+  fovDesktop?: number;
+  fovMobile?: number;
+  fallbackImageSrc?: string;
+  hotspotIds?: string[];
 }
 
 export interface SceneHotspot {
   id: string;
   title: string;
+  category?: string;
   detail: string;
   materialId?: string;
+  anchor?: [number, number, number];
+  stopId?: string;
+  photoSrc?: string;
+  photoAlt?: string;
+  relatedDesignSlug?: string;
 }
 
 export interface LivingStudioScene {

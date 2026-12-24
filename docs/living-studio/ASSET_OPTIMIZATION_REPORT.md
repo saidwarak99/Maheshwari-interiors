@@ -1,7 +1,7 @@
-# Living Studio Asset Optimization Report — Phase 5B.1
+# Living Studio Asset Optimization Report — Phase 5B.1 / 5B.2
 
 **Audit Date:** 2026-12-24  
-**Scope:** Raw CC0 3D furniture models, PBR material textures, HDRI lighting map, and Draco decoder hosting  
+**Scope:** Raw CC0 3D furniture models, PBR material textures, HDRI lighting map, Draco decoder hosting, Phase 5B.2 draw-call merging, and rendered Atelier preview frames  
 **Manifest:** `docs/living-studio/LIVING_STUDIO_ASSET_MANIFEST.json`
 
 ---
@@ -31,8 +31,12 @@
 2. **Architectural Instancing & Selective Shadow Casting (`ArchitecturalShell.tsx`, `HeroAssets.tsx`):**
    - East fluted walnut wall slats (`19` slats -> **`1` `InstancedMesh`** draw call) and North curtain-wall mullions (`6` mullions -> **`1` `InstancedMesh`** draw call).
    - Non-critical floor/ceiling/back-walls and tiny table decor set `castShadow={false}` so real-time shadow mapping renders only key silhouette blockers.
-3. **Self-Hosted Draco WASM (`public/draco/`):**
-   - Copied `draco_decoder.wasm`, `draco_wasm_wrapper.js`, and `draco_decoder.js` directly from installed `three` package so zero third-party `gstatic.com` network dependencies exist.
+4. **Phase 5B.2 Geometry Merging & Shadow Map Stabilization (`SculptedSofa.tsx`, `ArchitecturalShell.tsx`, `LivingStudioSceneGraph.tsx`):**
+   - `SculptedSofa.tsx`: Combined contoured seat cushions, angled backrest pillows, cylindrical lumbar bolsters, tapered arms, and walnut plinth via `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` into **3 draw calls** instead of 15+ separate primitive meshes.
+   - `ArchitecturalShell.tsx`: Merged mineral plaster envelope (`1` draw call), travertine jambs & East slab (`1` draw call), instanced fluted walnut slats (`1` call), and instanced north mullions (`1` call).
+   - `ShadowMapStabilizer`: Renders directional sun shadow map for the first 4 frames on mount, then sets `gl.shadowMap.autoUpdate = false` so pointer dragging & demand-rendered camera movement keep total scene draw calls between **`13` and `28`** across all 6 stops (vs `<= 45` target) and `9,914–43,900` triangles (`<= 85,000` target).
+5. **Phase 5B.2 Homepage Rendered Stills (`public/images/studio/atelier-studio-*.webp`):**
+   - Captured 4 clean UI-free views directly from `/living-studio?capture=1` and exported responsive WebP variants (`480w`, `768w`, `1080w`, `1344w`, `12.9–48.7 KB` per `1344w` frame) so Homepage Chapter 05 showcases genuine 3D studio renders with zero homepage WebGL/GLB requests.
 
 ---
 

@@ -4,6 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { DRACO_DECODER_PATH, STUDIO_RUNTIME_ASSETS } from "../config/sceneConfig";
+import { SculptedSofa } from "./SculptedSofa";
 import type { StudioPbrSet } from "./useStudioTextures";
 
 useGLTF.setDecoderPath(DRACO_DECODER_PATH);
@@ -72,85 +73,6 @@ function InstancedDiningChairs({ url }: InstancedDiningChairsProps) {
  * Low-profile architectural linen sofa placeholder (Phase 5B.1 Living Space seating anchor).
  * Explicitly marked conceptual blockout pending bespoke minimalist CC0 sofa GLB approval in Phase 5B.2.
  */
-function ArchitecturalSofaBlockout({ textures }: { textures: StudioPbrSet }) {
-  return (
-    <group position={[-1.25, 0, 0.85]} rotation={[0, Math.PI / 2, 0]} name="conceptual-sofa-blockout">
-      {/* Recessed smoked walnut floating plinth */}
-      <mesh position={[0, 0.06, 0]} receiveShadow>
-        <boxGeometry args={[2.46, 0.12, 0.90]} />
-        <meshStandardMaterial
-          map={textures.smokedWalnut.map}
-          normalMap={textures.smokedWalnut.normalMap}
-          roughnessMap={textures.smokedWalnut.roughnessMap}
-          roughness={0.78}
-          metalness={0.04}
-        />
-      </mesh>
-      {/* Upholstered deck & base */}
-      <mesh position={[0, 0.21, 0.02]} castShadow receiveShadow>
-        <boxGeometry args={[2.54, 0.18, 0.96]} />
-        <meshStandardMaterial
-          color="#EAE3D8"
-          map={textures.oatmealLinen.map}
-          normalMap={textures.oatmealLinen.normalMap}
-          roughnessMap={textures.oatmealLinen.roughnessMap}
-          roughness={0.94}
-        />
-      </mesh>
-      {/* Split seat cushions */}
-      {[-0.60, 0.60].map((cx) => (
-        <mesh key={cx} position={[cx, 0.36, 0.08]} receiveShadow>
-          <boxGeometry args={[1.16, 0.13, 0.82]} />
-          <meshStandardMaterial
-            color="#EFE9DF"
-            map={textures.oatmealLinen.map}
-            normalMap={textures.oatmealLinen.normalMap}
-            roughnessMap={textures.oatmealLinen.roughnessMap}
-            roughness={0.95}
-          />
-        </mesh>
-      ))}
-      {/* Continuous tailored architectural backrest */}
-      <mesh position={[0, 0.54, -0.37]} castShadow receiveShadow>
-        <boxGeometry args={[2.54, 0.50, 0.20]} />
-        <meshStandardMaterial
-          color="#E7E0D4"
-          map={textures.oatmealLinen.map}
-          normalMap={textures.oatmealLinen.normalMap}
-          roughnessMap={textures.oatmealLinen.roughnessMap}
-          roughness={0.94}
-        />
-      </mesh>
-      {/* Low sculptural side armrests */}
-      {[-1.17, 1.17].map((ax) => (
-        <mesh key={ax} position={[ax, 0.44, 0.02]} receiveShadow>
-          <boxGeometry args={[0.20, 0.30, 0.96]} />
-          <meshStandardMaterial
-            color="#E7E0D4"
-            map={textures.oatmealLinen.map}
-            normalMap={textures.oatmealLinen.normalMap}
-            roughnessMap={textures.oatmealLinen.roughnessMap}
-            roughness={0.94}
-          />
-        </mesh>
-      ))}
-      {/* Soft architectural lumbar cushions */}
-      {[-0.62, 0.62].map((px) => (
-        <mesh key={px} position={[px, 0.55, -0.21]} rotation={[-0.22, 0, 0]} receiveShadow>
-          <boxGeometry args={[0.98, 0.32, 0.14]} />
-          <meshStandardMaterial
-            color="#F2ECE2"
-            map={textures.oatmealLinen.map}
-            normalMap={textures.oatmealLinen.normalMap}
-            roughnessMap={textures.oatmealLinen.roughnessMap}
-            roughness={0.96}
-          />
-        </mesh>
-      ))}
-    </group>
-  );
-}
-
 function configureMeshFlags(root: THREE.Object3D, castShadow: boolean) {
   root.traverse((obj) => {
     if ((obj as THREE.Mesh).isMesh) {
@@ -161,7 +83,7 @@ function configureMeshFlags(root: THREE.Object3D, castShadow: boolean) {
 }
 
 /**
- * Renders verified CC0 hero furniture models cleanly grounded onto architectural zones.
+ * Renders verified CC0 hero furniture models & sculpted linen sofa cleanly grounded onto zones.
  */
 export function HeroFurnitureEnsemble({ textures }: { textures: StudioPbrSet }) {
   const models = STUDIO_RUNTIME_ASSETS.models;
@@ -179,16 +101,18 @@ export function HeroFurnitureEnsemble({ textures }: { textures: StudioPbrSet }) 
     const cabinet = cabinetGltf.scene.clone(true);
     const pendant = pendantGltf.scene.clone(true);
     const vase = vaseGltf.scene.clone(true);
+    const diningVase = vaseGltf.scene.clone(true);
     const plant = plantGltf.scene.clone(true);
 
     configureMeshFlags(chair, true);
     configureMeshFlags(table, true);
     configureMeshFlags(cabinet, true);
     configureMeshFlags(vase, false);
+    configureMeshFlags(diningVase, false);
     configureMeshFlags(plant, false);
     configureMeshFlags(pendant, false);
 
-    return { chair, table, cabinet, pendant, vase, plant };
+    return { chair, table, cabinet, pendant, vase, diningVase, plant };
   }, [
     armChairGltf.scene,
     coffeeTableGltf.scene,
@@ -200,8 +124,8 @@ export function HeroFurnitureEnsemble({ textures }: { textures: StudioPbrSet }) 
 
   return (
     <group name="hero-furniture-ensemble">
-      {/* Zone 02: Conceptual low-profile linen sofa anchor */}
-      <ArchitecturalSofaBlockout textures={textures} />
+      {/* Zone 02: Sculpted contemporary neutral linen modular sofa */}
+      <SculptedSofa textures={textures} />
 
       {/* Zone 02: Verified Poly Haven Modern Coffee Table 01 (height 0.39m) */}
       <primitive
@@ -245,6 +169,14 @@ export function HeroFurnitureEnsemble({ textures }: { textures: StudioPbrSet }) 
 
       {/* Zone 03: Instanced Dining Chairs around the custom Natural Oak dining slab */}
       <InstancedDiningChairs url={models.diningChair} />
+
+      {/* Zone 03: Sculptural Ceramic Centerpiece atop chamfered Oak Dining Table (Y = 0.772m) */}
+      <primitive
+        object={cloned.diningVase}
+        position={[-2.85, 0.771, -2.45]}
+        scale={[0.82, 0.78, 0.82]}
+        name="dining-table-vessel"
+      />
 
       {/* Zone 03: Sculptural Opal Globe & Metal Pendant suspended flush from Y = 3.00m soffit */}
       <primitive

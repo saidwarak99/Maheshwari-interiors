@@ -113,8 +113,8 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
 
     const atelier = await contentRepo.atelier.getAtelierChapter();
     expect(atelier.chapterLabel).toBe("05 / THE ATELIER");
-    expect(atelier.headingLine1).toBe("Step");
-    expect(atelier.headingLine2).toBe("inside.");
+    expect(atelier.headingLine1).toBe("Don’t just imagine it.");
+    expect(atelier.headingLine2).toBe("Step inside.");
     expect(atelier.ctaHref).toBe("/living-studio");
     expect(atelier.homepageAssetId).toBe("hp-atelier-teaser");
   });

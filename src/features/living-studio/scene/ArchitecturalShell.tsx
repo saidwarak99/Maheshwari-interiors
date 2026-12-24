@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PAVILION_DIMENSIONS } from "../config/sceneConfig";
 import type { StudioPbrSet } from "../assets/useStudioTextures";
 
@@ -10,11 +12,43 @@ export interface ArchitecturalShellProps {
   hideCeiling?: boolean;
 }
 
+function makeTransformedBox(
+  size: [number, number, number],
+  pos: [number, number, number]
+): THREE.BufferGeometry {
+  const geo = new THREE.BoxGeometry(size[0], size[1], size[2]);
+  const nonIndexed = geo.index ? geo.toNonIndexed() : geo;
+  if (geo !== nonIndexed) geo.dispose();
+
+  // Compute clean tri-planar metric UVs so plaster/travertine seams tile naturally across merged walls
+  const posAttr = nonIndexed.getAttribute("position");
+  const normAttr = nonIndexed.getAttribute("normal");
+  const uvAttr = nonIndexed.getAttribute("uv");
+  const scale = 0.25;
+  for (let i = 0; i < posAttr.count; i++) {
+    const wx = posAttr.getX(i) + pos[0];
+    const wy = posAttr.getY(i) + pos[1];
+    const wz = posAttr.getZ(i) + pos[2];
+    const nx = Math.abs(normAttr.getX(i));
+    const ny = Math.abs(normAttr.getY(i));
+    if (ny > 0.6) {
+      uvAttr.setXY(i, wx * scale, wz * scale);
+    } else if (nx > 0.6) {
+      uvAttr.setXY(i, wz * scale, wy * scale);
+    } else {
+      uvAttr.setXY(i, wx * scale, wy * scale);
+    }
+  }
+  uvAttr.needsUpdate = true;
+
+  nonIndexed.translate(pos[0], pos[1], pos[2]);
+  return nonIndexed;
+}
+
 /**
- * Constructs one coherent 11.5m x 8.5m x 3.2m four-zone conceptual residential pavilion
- * using real wall thickness (0.24m), architectural portals, north glazed curtain bays,
- * honed travertine flooring, instanced fluted walnut joinery, concealed 2700K LED coves,
- * and integrated dining slab furniture.
+ * Coherent 11.5m x 8.5m x 3.2m four-zone conceptual residential pavilion.
+ * Merges static same-material plaster and travertine geometries and instances slats/mullions
+ * to remain cleanly below 45 draw calls while preserving crisp architectural lighting.
  */
 export function ArchitecturalShell({ textures, hideCeiling = false }: ArchitecturalShellProps) {
   const { width, depth, height, wallThickness } = PAVILION_DIMENSIONS;
@@ -33,6 +67,67 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
   }, []);
 
   const curtainMullionsX = useMemo(() => [-4.6, -2.47, -0.35, 0.35, 2.47, 4.6], []);
+
+  const {
+    mergedPlasterNoCeilingGeo,
+    mergedCeilingGeo,
+    mergedTravertineJambsGeo,
+    diningSlabTopGeo,
+  } = useMemo(() => {
+    const plasterBoxes = [
+      // West wall + subtle architectural relief panel
+      makeTransformedBox([wallThickness, height, depth + wallThickness], [-5.75, height / 2, 0]),
+      makeTransformedBox([0.04, 1.35, 1.85], [-5.61, 1.55, -2.45]),
+      // East wall
+      makeTransformedBox([wallThickness, height, depth + wallThickness], [5.75, height / 2, 0]),
+      // South walls framing Entrance portal (X: -4.25..-2.05)
+      makeTransformedBox([7.8, height, wallThickness], [1.85, height / 2, 4.25]),
+      makeTransformedBox([1.5, height, wallThickness], [-5.0, height / 2, 4.25]),
+      makeTransformedBox([2.2, 0.34, wallThickness], [-3.15, 3.03, 4.25]),
+      // North end corners + central structural pier + header
+      makeTransformedBox([1.15, height, wallThickness], [-5.18, height / 2, -4.25]),
+      makeTransformedBox([1.15, height, wallThickness], [5.18, height / 2, -4.25]),
+      makeTransformedBox([0.70, height, wallThickness], [0, height / 2, -4.25]),
+      makeTransformedBox([9.25, 0.32, wallThickness], [0, 3.04, -4.25]),
+    ];
+    const plasterNoCeil = mergeGeometries(plasterBoxes, false);
+    for (const g of plasterBoxes) g.dispose();
+
+    const ceilingBoxes = [
+      makeTransformedBox([width + 0.2, 0.08, depth + 0.2], [0, 3.22, 0]),
+      makeTransformedBox([10.5, 0.08, 7.5], [0, 3.04, 0]),
+    ];
+    const ceiling = mergeGeometries(ceilingBoxes, false);
+    for (const g of ceilingBoxes) g.dispose();
+
+    // Travertine vertical jambs & Zone 04 feature stone backing merged into 1 draw call
+    const jambBoxes = [
+      makeTransformedBox([0.14, 2.86, 0.30], [-4.18, 1.43, 4.22]),
+      makeTransformedBox([0.14, 2.86, 0.30], [-2.12, 1.43, 4.22]),
+      makeTransformedBox([0.08, 2.95, 2.95], [5.59, 1.55, -0.45]),
+    ];
+    const travertineJambs = mergeGeometries(jambBoxes, false);
+    for (const g of jambBoxes) g.dispose();
+
+    // Refined chamfered oak dining table slab
+    const diningTop = new RoundedBoxGeometry(2.22, 0.055, 1.00, 3, 0.022);
+
+    return {
+      mergedPlasterNoCeilingGeo: plasterNoCeil,
+      mergedCeilingGeo: ceiling,
+      mergedTravertineJambsGeo: travertineJambs,
+      diningSlabTopGeo: diningTop,
+    };
+  }, [width, depth, height, wallThickness]);
+
+  useEffect(() => {
+    return () => {
+      mergedPlasterNoCeilingGeo.dispose();
+      mergedCeilingGeo.dispose();
+      mergedTravertineJambsGeo.dispose();
+      diningSlabTopGeo.dispose();
+    };
+  }, [mergedPlasterNoCeilingGeo, mergedCeilingGeo, mergedTravertineJambsGeo, diningSlabTopGeo]);
 
   useEffect(() => {
     const dummy = new THREE.Object3D();
@@ -65,7 +160,7 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
 
   return (
     <group name="architectural-shell">
-      {/* === 1. CONTINUOUS HONED TRAVERTINE FLOOR SLAB (Matte Honed Stone) === */}
+      {/* === 1. HONED TRAVERTINE FLOOR SLAB === */}
       <mesh position={[0, -0.06, 0]} receiveShadow name="floor-travertine-slab">
         <boxGeometry args={[width + 0.24, 0.12, depth + 0.24]} />
         <meshStandardMaterial
@@ -78,38 +173,23 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         />
       </mesh>
 
-      {/* Sunlit Exterior Garden Terrace Deck beyond North Glazing */}
+      {/* Sunlit Exterior Garden Terrace + Cyclorama Backdrop */}
       <mesh position={[0, -0.09, -5.75]} receiveShadow name="exterior-terrace-deck">
         <boxGeometry args={[13.0, 0.12, 3.0]} />
         <meshStandardMaterial color="#DCD6CA" roughness={0.94} metalness={0.0} />
       </mesh>
-
-      {/* Matte Warm Architectural Daylight Cyclorama beyond North Glazing */}
       <mesh position={[0, 2.2, -7.8]} name="exterior-daylight-backdrop">
         <planeGeometry args={[18, 7]} />
         <meshBasicMaterial color="#ECE7DC" />
       </mesh>
 
-      {/* === 2. WEST WALL (X = -5.75) === */}
-      <mesh position={[-5.75, height / 2, 0]} receiveShadow name="wall-west-plaster">
-        <boxGeometry args={[wallThickness, height, depth + wallThickness]} />
-        <meshStandardMaterial
-          color={plasterColor}
-          map={textures.plaster.map}
-          normalMap={textures.plaster.normalMap}
-          roughnessMap={textures.plaster.roughnessMap}
-          roughness={0.95}
-        />
-      </mesh>
-      {/* West subtle wall architectural relief art panel beside Dining Zone */}
-      <mesh position={[-5.61, 1.55, -2.45]} receiveShadow name="dining-wall-relief">
-        <boxGeometry args={[0.04, 1.35, 1.85]} />
-        <meshStandardMaterial color="#E6E0D3" roughness={0.94} />
-      </mesh>
-
-      {/* === 3. EAST WALL (X = +5.75) & ZONE 04 ARCHITECTURAL DETAILS BAY === */}
-      <mesh position={[5.75, height / 2, 0]} receiveShadow name="wall-east-plaster">
-        <boxGeometry args={[wallThickness, height, depth + wallThickness]} />
+      {/* === 2. MERGED MINERAL PLASTER ENCLOSURE (1 draw call) === */}
+      <mesh
+        geometry={mergedPlasterNoCeilingGeo}
+        castShadow
+        receiveShadow
+        name="merged-plaster-walls"
+      >
         <meshStandardMaterial
           color={plasterColor}
           map={textures.plaster.map}
@@ -119,9 +199,12 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         />
       </mesh>
 
-      {/* Zone 04: Honed Travertine Architectural Feature Backing Panel (centered on East Wall) */}
-      <mesh position={[5.59, 1.55, -0.45]} receiveShadow name="details-travertine-feature-slab">
-        <boxGeometry args={[0.08, 2.95, 2.95]} />
+      {/* === 3. MERGED TRAVERTINE JAMBS & FEATURE STONE WALL SLAB (1 draw call) === */}
+      <mesh
+        geometry={mergedTravertineJambsGeo}
+        receiveShadow
+        name="merged-travertine-features"
+      >
         <meshStandardMaterial
           color={travertineTint}
           map={textures.travertine.map}
@@ -132,7 +215,7 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         />
       </mesh>
 
-      {/* Zone 04: Instanced Fluted Smoked Walnut Architectural Fins (1 single draw call) */}
+      {/* Zone 04: Instanced Fluted Walnut Joinery + Linear Cove Channels + Bronze Shelf */}
       <group name="details-fluted-walnut-joinery">
         <instancedMesh
           ref={slatsRef}
@@ -150,7 +233,6 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
           />
         </instancedMesh>
 
-        {/* Concealed Warm Linear Architectural Lighting Wash Channels */}
         {[-1.92, 1.02].map((coveZ) => (
           <mesh key={coveZ} position={[5.60, 1.52, coveZ]} name="details-linear-led-channel">
             <boxGeometry args={[0.03, 2.86, 0.025]} />
@@ -163,71 +245,19 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
           </mesh>
         ))}
 
-        {/* Horizontal Bronze Display Ledge over Credenza */}
         <mesh position={[5.44, 1.38, -0.45]} castShadow receiveShadow name="details-bronze-ledge">
           <boxGeometry args={[0.32, 0.045, 2.25]} />
           <meshStandardMaterial color={bronzeColor} roughness={0.44} metalness={0.68} />
         </mesh>
       </group>
 
-      {/* === 4. SOUTH WALL (Z = +4.25) & ZONE 01 ENTRANCE THRESHOLD PORTAL === */}
-      {/* South Wall East Span (X: -2.05 to +5.75) */}
-      <mesh position={[1.85, height / 2, 4.25]} receiveShadow name="wall-south-east">
-        <boxGeometry args={[7.8, height, wallThickness]} />
-        <meshStandardMaterial
-          color={plasterColor}
-          map={textures.plaster.map}
-          normalMap={textures.plaster.normalMap}
-          roughnessMap={textures.plaster.roughnessMap}
-          roughness={0.95}
-        />
-      </mesh>
-      {/* South Wall West Corner Pier (X: -5.75 to -4.25) */}
-      <mesh position={[-5.0, height / 2, 4.25]} receiveShadow name="wall-south-west">
-        <boxGeometry args={[1.5, height, wallThickness]} />
-        <meshStandardMaterial
-          color={plasterColor}
-          map={textures.plaster.map}
-          normalMap={textures.plaster.normalMap}
-          roughnessMap={textures.plaster.roughnessMap}
-          roughness={0.95}
-        />
-      </mesh>
-      {/* Entrance Transom Header above Door (X: -4.25 to -2.05, Y: 2.86 to 3.20) */}
-      <mesh position={[-3.15, 3.03, 4.25]} receiveShadow name="entrance-lintel">
-        <boxGeometry args={[2.2, 0.34, wallThickness]} />
-        <meshStandardMaterial
-          color={plasterColor}
-          map={textures.plaster.map}
-          normalMap={textures.plaster.normalMap}
-          roughnessMap={textures.plaster.roughnessMap}
-          roughness={0.95}
-        />
-      </mesh>
-
-      {/* Zone 01: Travertine Threshold Jamb Frame + Pivot Walnut Main Door */}
+      {/* === 4. ZONE 01 ENTRANCE THRESHOLD PORTAL + PIVOT WALNUT DOOR === */}
       <group name="zone-01-entrance-portal">
-        {/* Left & Right Stone Jambs */}
-        {[-4.18, -2.12].map((jx) => (
-          <mesh key={jx} position={[jx, 1.43, 4.22]} receiveShadow>
-            <boxGeometry args={[0.14, 2.86, 0.30]} />
-            <meshStandardMaterial
-              color={travertineTint}
-              map={textures.travertine.map}
-              normalMap={textures.travertine.normalMap}
-              roughnessMap={textures.travertine.roughnessMap}
-              roughness={0.92}
-              metalness={0.0}
-            />
-          </mesh>
-        ))}
-        {/* Exterior vestibule stone backing (subtle arrival depth outside slightly ajar door) */}
         <mesh position={[-3.15, 1.50, 5.05]} receiveShadow>
           <boxGeometry args={[3.2, 3.2, 0.16]} />
           <meshStandardMaterial color="#EBE5D8" roughness={0.94} />
         </mesh>
 
-        {/* Sculptural Smoked Walnut Pivot Door (pivoted cleanly ~22 deg inward) */}
         <group position={[-4.02, 0, 4.22]} rotation={[0, 0.42, 0]}>
           <mesh position={[0.72, 1.41, 0]} castShadow receiveShadow name="entrance-walnut-pivot-door">
             <boxGeometry args={[1.44, 2.82, 0.08]} />
@@ -239,7 +269,6 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
               roughness={0.70}
             />
           </mesh>
-          {/* Architectural vertical bronze pull bar */}
           <mesh position={[1.28, 1.32, -0.06]}>
             <boxGeometry args={[0.032, 1.15, 0.05]} />
             <meshStandardMaterial color={bronzeColor} roughness={0.38} metalness={0.78} />
@@ -247,31 +276,12 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         </group>
       </group>
 
-      {/* === 5. NORTH CURTAIN WALL GLAZING (Z = -4.25) === */}
+      {/* === 5. NORTH CURTAIN WALL SILL, MULLIONS & GLAZING === */}
       <group name="north-curtain-wall">
-        {/* Solid End Corners + Central Architectural Pier */}
-        <mesh position={[-5.18, height / 2, -4.25]} castShadow receiveShadow>
-          <boxGeometry args={[1.15, height, wallThickness]} />
-          <meshStandardMaterial color={plasterColor} map={textures.plaster.map} roughness={0.95} />
-        </mesh>
-        <mesh position={[5.18, height / 2, -4.25]} castShadow receiveShadow>
-          <boxGeometry args={[1.15, height, wallThickness]} />
-          <meshStandardMaterial color={plasterColor} map={textures.plaster.map} roughness={0.95} />
-        </mesh>
-        <mesh position={[0, height / 2, -4.25]} castShadow receiveShadow>
-          <boxGeometry args={[0.70, height, wallThickness]} />
-          <meshStandardMaterial color={plasterColor} map={textures.plaster.map} roughness={0.95} />
-        </mesh>
-        {/* Top Glazing Header & Slim Sill Plinth */}
-        <mesh position={[0, 3.04, -4.25]} castShadow receiveShadow>
-          <boxGeometry args={[9.25, 0.32, wallThickness]} />
-          <meshStandardMaterial color={plasterColor} map={textures.plaster.map} roughness={0.95} />
-        </mesh>
         <mesh position={[0, 0.04, -4.25]} receiveShadow>
           <boxGeometry args={[9.25, 0.08, wallThickness]} />
           <meshStandardMaterial color={darkMetalColor} roughness={0.52} metalness={0.55} />
         </mesh>
-        {/* Instanced Slim Vertical Metal Mullions (1 draw call) */}
         <instancedMesh
           ref={mullionsRef}
           args={[undefined, undefined, curtainMullionsX.length]}
@@ -281,7 +291,6 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
           <boxGeometry args={[0.065, 2.84, 0.14]} />
           <meshStandardMaterial color={darkMetalColor} roughness={0.48} metalness={0.68} />
         </instancedMesh>
-        {/* Single Span Translucent Architectural Glass Strip */}
         <mesh position={[0, 1.48, -4.25]} name="north-architectural-glass">
           <planeGeometry args={[9.2, 2.82]} />
           <meshPhysicalMaterial
@@ -294,7 +303,7 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         </mesh>
       </group>
 
-      {/* === 6. ZONE 02 WOVEN WOOL/LINEN LIVING AREA RUG === */}
+      {/* === 6. ZONE 02 WOVEN LIVING RUG === */}
       <mesh position={[0.45, 0.008, 0.95]} receiveShadow name="living-woven-rug">
         <boxGeometry args={[4.15, 0.016, 3.20]} />
         <meshStandardMaterial
@@ -306,10 +315,9 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         />
       </mesh>
 
-      {/* === 7. ZONE 03 ARCHITECTURAL NATURAL OAK DINING TABLE === */}
+      {/* === 7. ZONE 03 REFINED CHAMFERED OAK DINING TABLE === */}
       <group position={[-2.85, 0, -2.45]} name="zone-03-oak-dining-table">
-        <mesh position={[0, 0.745, 0]} castShadow receiveShadow>
-          <boxGeometry args={[2.15, 0.05, 0.98]} />
+        <mesh geometry={diningSlabTopGeo} position={[0, 0.745, 0]} castShadow receiveShadow>
           <meshStandardMaterial
             color="#D2B694"
             map={textures.naturalOak.map}
@@ -319,31 +327,31 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
           />
         </mesh>
         {[-0.68, 0.68].map((lx) => (
-          <mesh key={lx} position={[lx, 0.36, 0]} castShadow receiveShadow>
-            <cylinderGeometry args={[0.18, 0.21, 0.72, 20]} />
-            <meshStandardMaterial
-              color="#C8AC8A"
-              map={textures.naturalOak.map}
-              normalMap={textures.naturalOak.normalMap}
-              roughnessMap={textures.naturalOak.roughnessMap}
-              roughness={0.74}
-            />
-          </mesh>
+          <group key={lx} position={[lx, 0, 0]}>
+            <mesh position={[0, 0.37, 0]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.175, 0.21, 0.70, 24]} />
+              <meshStandardMaterial
+                color="#C8AC8A"
+                map={textures.naturalOak.map}
+                normalMap={textures.naturalOak.normalMap}
+                roughnessMap={textures.naturalOak.roughnessMap}
+                roughness={0.74}
+              />
+            </mesh>
+            {/* Subtle brushed bronze base collar */}
+            <mesh position={[0, 0.015, 0]} receiveShadow>
+              <cylinderGeometry args={[0.218, 0.222, 0.03, 24]} />
+              <meshStandardMaterial color={bronzeColor} roughness={0.40} metalness={0.72} />
+            </mesh>
+          </group>
         ))}
       </group>
 
-      {/* === 8. STEPPED ARCHITECTURAL COVE CEILING (Hidden cleanly during Top-Down plan audit) === */}
+      {/* === 8. STEPPED ARCHITECTURAL COVE CEILING === */}
       {!hideCeiling && (
-        <group name="ceiling-cove-assembly">
-          <mesh position={[0, 3.22, 0]}>
-            <boxGeometry args={[width + 0.2, 0.08, depth + 0.2]} />
-            <meshStandardMaterial color="#F5F2EB" roughness={0.95} />
-          </mesh>
-          <mesh position={[0, 3.04, 0]}>
-            <boxGeometry args={[10.5, 0.08, 7.5]} />
-            <meshStandardMaterial color="#F7F5EE" roughness={0.95} />
-          </mesh>
-        </group>
+        <mesh geometry={mergedCeilingGeo} name="ceiling-cove-assembly">
+          <meshStandardMaterial color="#F6F3EC" roughness={0.95} />
+        </mesh>
       )}
     </group>
   );

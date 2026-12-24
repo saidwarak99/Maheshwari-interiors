@@ -41,6 +41,7 @@ export function LivingStudioFoundationClient({
     capability,
     errorMessage,
     allowDevInspector,
+    isCleanCapture,
     enterWebglStudio,
     enterPhotographicTour,
     exitToThreshold,
@@ -131,12 +132,12 @@ export function LivingStudioFoundationClient({
                 <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#35332F] bg-[#201F1C]">
                   <picture className="block h-full w-full">
                     <source
-                      srcSet="/images/studio/atelier-living-studio-teaser-480w.webp 480w, /images/studio/atelier-living-studio-teaser-768w.webp 768w, /images/studio/atelier-living-studio-teaser-1080w.webp 1080w, /images/studio/atelier-living-studio-teaser-1344w.webp 1344w"
+                      srcSet="/images/studio/atelier-studio-04-overview-480w.webp 480w, /images/studio/atelier-studio-04-overview-768w.webp 768w, /images/studio/atelier-studio-04-overview-1080w.webp 1080w, /images/studio/atelier-studio-04-overview-1344w.webp 1344w"
                       sizes="(max-width: 767px) 92vw, 58vw"
                     />
                     <img
-                      src="/images/studio/atelier-living-studio-teaser-1344w.webp"
-                      alt="Conceptual architectural threshold study introducing The Living Studio"
+                      src="/images/studio/atelier-studio-04-overview-1344w.webp"
+                      alt="Rendered 3D Living Studio overview showing entrance, seating, dining, and architectural joinery"
                       width={1344}
                       height={756}
                       loading="eager"
@@ -145,7 +146,7 @@ export function LivingStudioFoundationClient({
                   </picture>
                 </div>
                 <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-[0.08em] text-[#A49B8C]">
-                  <span>Architectural rendering foundation (Opt-in 3D · ~2.6 MB on entry)</span>
+                  <span>Conceptual 3D residence walkthrough (Opt-in 3D · ~2.6 MB on entry)</span>
                   <span>Zero automatic 3D downloads on page load</span>
                 </figcaption>
               </figure>
@@ -159,6 +160,7 @@ export function LivingStudioFoundationClient({
           <LazyLivingStudioViewport
             capability={capability}
             allowDevInspector={allowDevInspector}
+            isCleanCapture={isCleanCapture}
             onExit={exitToThreshold}
             onSwitchToPhotographic={(reason) => {
               if (reason) handleFatalStudioError(reason);
