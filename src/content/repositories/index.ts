@@ -11,6 +11,7 @@ export type {
 } from "./contracts";
 
 export {
+  isPublicCatalogueDesign,
   isPublicVerifiedProject,
   isStatApprovedForPublic,
   localContentRepositories as contentRepo,

@@ -40,37 +40,64 @@ export function GalleryLightboxModal({
   const handleClose = useCallback(() => {
     setScrollLocked(false);
     onClose();
-    const opener = triggerElementRef.current;
-    triggerElementRef.current = null;
-    if (opener) {
-      requestAnimationFrame(() => opener.focus());
-    }
   }, [onClose, setScrollLocked]);
 
+  const keyStateRef = useRef({ safeIndex, total: items.length, handleClose, onChangeIndex });
   useEffect(() => {
-    if (!isOpen) return;
-    triggerElementRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setScrollLocked(true);
+    keyStateRef.current = { safeIndex, total: items.length, handleClose, onChangeIndex };
+  }, [safeIndex, items.length, handleClose, onChangeIndex]);
 
-    requestAnimationFrame(() => {
-      closeBtnRef.current?.focus();
-    });
+  const wasOpenRef = useRef(false);
+
+  // Capture opener strictly on false->true transition and restore on true->false
+  // (React Strict Mode double-effect safe)
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      triggerElementRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      wasOpenRef.current = true;
+      requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
+    } else if (!isOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const opener = triggerElementRef.current;
+      triggerElementRef.current = null;
+      if (opener && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
+    }
+  }, [isOpen]);
+
+  // Synchronize background scroll lock while lightbox dialog is open
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    setScrollLocked(true);
+    return () => {
+      setScrollLocked(false);
+    };
+  }, [isOpen, setScrollLocked]);
+
+  // Bind keyboard controls while open without resetting opener ref on index changes
+  useEffect(() => {
+    if (!isOpen) return undefined;
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      const { safeIndex: currentIdx, total, handleClose: closeFn, onChangeIndex: changeFn } =
+        keyStateRef.current;
       if (event.key === "Escape") {
         event.preventDefault();
-        handleClose();
+        closeFn();
         return;
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        onChangeIndex(stepLightboxIndex(safeIndex, 1, items.length));
+        changeFn(stepLightboxIndex(currentIdx, 1, total));
         return;
       }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        onChangeIndex(stepLightboxIndex(safeIndex, -1, items.length));
+        changeFn(stepLightboxIndex(currentIdx, -1, total));
         return;
       }
       if (event.key === "Tab" && dialogRef.current) {
@@ -93,9 +120,8 @@ export function GalleryLightboxModal({
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      setScrollLocked(false);
     };
-  }, [handleClose, isOpen, items.length, onChangeIndex, safeIndex, setScrollLocked]);
+  }, [isOpen]);
 
   if (!isOpen || !activeItem || !activeItem.media.src) {
     return null;
@@ -107,6 +133,11 @@ export function GalleryLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${projectTitle} photographic gallery — image ${safeIndex + 1} of ${items.length}`}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          handleClose();
+        }
+      }}
       className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#151513] p-4 text-[#F5F3EE] sm:p-6 lg:p-10"
     >
       {/* Top Bar */}

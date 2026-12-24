@@ -48,15 +48,34 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     setScrollLockedState(locked);
   }, []);
 
-  // Sync scroll lock state (e.g. when fullscreen mobile drawer opens)
+  // Sync native DOM + Lenis scroll lock when dialogs/drawers/lightboxes open
   useEffect(() => {
-    const lenis = lenisRef.current;
-    if (!lenis) return;
-    if (scrollLocked) {
-      lenis.stop();
-    } else {
-      lenis.start();
+    if (typeof document !== "undefined") {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+      const prevHtmlOverflow = htmlEl.style.overflow;
+      const prevBodyOverflow = bodyEl.style.overflow;
+
+      if (scrollLocked) {
+        htmlEl.style.overflow = "hidden";
+        bodyEl.style.overflow = "hidden";
+      }
+
+      const lenis = lenisRef.current;
+      if (lenis) {
+        if (scrollLocked) lenis.stop();
+        else lenis.start();
+      }
+
+      return () => {
+        if (scrollLocked) {
+          htmlEl.style.overflow = prevHtmlOverflow;
+          bodyEl.style.overflow = prevBodyOverflow;
+          lenisRef.current?.start();
+        }
+      };
     }
+    return undefined;
   }, [scrollLocked]);
 
   // Initialize Lenis strictly on desktop fine-pointer devices when reduced motion is off

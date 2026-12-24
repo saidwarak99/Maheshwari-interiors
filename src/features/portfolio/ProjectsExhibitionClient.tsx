@@ -184,75 +184,76 @@ export function ProjectsExhibitionClient({
             </div>
           </div>
 
-          {/* SECTION 02 — Accessible Category Filters (Completed Projects Only) */}
-          <nav
-            aria-label="Filter completed projects by category"
-            className="flex flex-wrap items-center justify-between gap-4 border-b border-[#151513]/14 pb-4"
-          >
-            <div role="tablist" aria-label="Project categories" className="flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-8">
-              {PORTFOLIO_FILTER_TABS.map((tab) => {
-                const isActive = activeFilter === tab.value;
-                const count = counts[tab.value];
-                return (
-                  <button
-                    key={tab.value}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(tab.value)}
-                    className={cn(
-                      "inline-flex min-h-[44px] items-center gap-2 border-b-2 pb-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--miw-ink)]",
-                      isActive
-                        ? "border-[var(--miw-ink)] text-[var(--miw-ink)]"
-                        : "border-transparent text-[#57534C] hover:text-[var(--miw-ink)]"
-                    )}
-                  >
-                    <span>{tab.label}</span>
-                    <span className="text-[11px] tabular-nums opacity-75">({count})</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="font-sans text-[11px] tracking-[0.06em] text-[#57534C]">
-              Filters apply strictly to verified completed works
-            </p>
-          </nav>
+          {/* SECTION 02 — Category Filters rendered automatically only when verified projects exist */}
+          {projects.length > 0 ? (
+            <nav
+              aria-label="Filter completed projects by category"
+              className="flex flex-wrap items-center justify-between gap-4 border-b border-[#151513]/14 pb-4"
+            >
+              <div
+                role="tablist"
+                aria-label="Project categories"
+                className="flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-8"
+              >
+                {PORTFOLIO_FILTER_TABS.map((tab) => {
+                  const isActive = activeFilter === tab.value;
+                  const count = counts[tab.value];
+                  return (
+                    <button
+                      key={tab.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveFilter(tab.value)}
+                      className={cn(
+                        "inline-flex min-h-[44px] items-center gap-2 border-b-2 pb-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--miw-ink)]",
+                        isActive
+                          ? "border-[var(--miw-ink)] text-[var(--miw-ink)]"
+                          : "border-transparent text-[#45413B] hover:text-[var(--miw-ink)]"
+                      )}
+                    >
+                      <span>{tab.label}</span>
+                      <span className="text-[11px] tabular-nums opacity-80">({count})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
+          ) : null}
         </div>
       </section>
 
-      {/* SECTION 03 & EMPTY PORTFOLIO STATE (#F5F3EE Warm Ivory) */}
-      <section className="bg-[var(--miw-ivory)] pb-16 text-[var(--miw-ink)] md:pb-24">
+      {/* SECTION 03 & COMPACT EMPTY PORTFOLIO STATE (#F5F3EE Warm Ivory) */}
+      <section className="bg-[var(--miw-ivory)] pb-12 text-[var(--miw-ink)] md:pb-16">
         <div ref={exhibitionListRef} className="miw-container">
           {projects.length === 0 ? (
-            /* Honest, refined Empty Portfolio State */
-            <div className="miw-grid items-center gap-y-8 border border-[#151513]/16 bg-[#EAE6DE] p-7 md:p-12 lg:p-16">
-              <div className="col-span-4 space-y-5 md:col-span-8 lg:col-span-8">
-                <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#57534C]">
-                  COMPLETED WORKS ARCHIVE · CURATING
+            /* Restrained, compact editorial empty state clearly separate from conceptual studies */
+            <div className="miw-grid items-center gap-y-6 border-y border-[#151513]/14 py-7 md:py-10">
+              <div className="col-span-4 space-y-2.5 md:col-span-8 lg:col-span-7">
+                <p className="font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#45413B]">
+                  COMPLETED PROJECTS
                 </p>
-                <h2 className="font-serif text-[clamp(1.85rem,3.4vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-[var(--miw-ink)]">
-                  Authentic completed project photography is currently being prepared.
+                <h2 className="font-serif text-[clamp(1.75rem,3vw,2.45rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--miw-ink)]">
+                  More spaces. <span className="italic text-[#35332F]">More stories.</span>
                 </h2>
-                <p className="miw-measure text-[15px] leading-[1.72] text-[#45413B] md:text-base">
-                  Our completed project collection is being curated. We are currently preparing
-                  authentic photography from completed Maheshwari Interiors residential, commercial and
-                  office projects.
+                <p className="miw-measure text-[15px] leading-[1.68] text-[#35332F] md:text-base">
+                  Our completed project gallery is being updated. In the meantime, explore our
+                  collection of design inspiration.
                 </p>
               </div>
 
-              <div className="col-span-4 flex flex-col gap-3 md:col-span-8 lg:col-span-4 lg:items-end">
+              <div className="col-span-4 flex flex-wrap gap-3 md:col-span-8 lg:col-span-5 lg:justify-end">
                 <Link
                   href="/designs"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-6 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)] sm:w-auto"
+                  className="inline-flex min-h-[44px] items-center justify-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
                 >
-                  Explore Conceptual Spaces &rarr;
+                  Explore Design Inspiration &rarr;
                 </Link>
                 <Link
                   href="/consultation"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center border border-[#151513]/30 px-6 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ink)] transition-colors hover:border-[var(--miw-ink)] sm:w-auto"
+                  className="inline-flex min-h-[44px] items-center justify-center border border-[#151513]/30 px-5 py-2.5 text-xs font-medium uppercase tracking-[0.15em] text-[var(--miw-ink)] transition-colors hover:border-[var(--miw-ink)]"
                 >
-                  Book a Free Consultation
+                  Book Consultation
                 </Link>
               </div>
             </div>
@@ -347,7 +348,7 @@ export function ProjectsExhibitionClient({
                       </p>
 
                       {coverMedia?.caption ? (
-                        <p className="text-[11px] leading-relaxed tracking-[0.04em] text-[#57534C]">
+                        <p className="text-xs leading-relaxed tracking-[0.03em] text-[#35332F]">
                           {coverMedia.caption}
                         </p>
                       ) : null}
@@ -389,11 +390,12 @@ export function ProjectsExhibitionClient({
             </div>
 
             <div className="col-span-4 space-y-2 md:col-span-7 lg:col-span-4 lg:col-start-9">
-              <p className="miw-measure text-[14px] leading-[1.68] text-[#35332F] md:text-[15px]">
+              <p className="miw-measure text-[14px] leading-[1.68] text-[#151513] md:text-[15px]">
                 {collectionDisclosure}
               </p>
-              <p className="text-xs font-medium tracking-[0.04em] text-[#48453E]">
-                Illustrative design concepts only — not completed client residences or commissions.
+              <p className="text-xs font-medium tracking-[0.03em] text-[#35332F]">
+                Illustrative design concepts presented strictly as inspiration — distinct from
+                completed Maheshwari Interiors client commissions.
               </p>
             </div>
           </div>
@@ -409,7 +411,7 @@ export function ProjectsExhibitionClient({
                   : index === 1
                     ? "lg:col-span-5"
                     : "lg:col-span-4";
-              const desktopRatio = index < 2 ? "aspect-[4/3]" : "aspect-[4/3]";
+              const desktopRatio = "aspect-[4/3]";
 
               return (
                 <article
@@ -433,7 +435,7 @@ export function ProjectsExhibitionClient({
                   </div>
 
                   <div className="space-y-1.5 border-t border-[#151513]/14 pt-3">
-                    <div className="flex items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#48453E]">
+                    <div className="flex items-center justify-between gap-3 text-xs font-medium uppercase tracking-[0.14em] text-[#35332F]">
                       <span>
                         {study.studyNumber} &middot; {study.category}
                       </span>
@@ -442,8 +444,7 @@ export function ProjectsExhibitionClient({
                     <h3 className="font-serif text-2xl font-normal text-[var(--miw-ink)]">
                       {study.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#35332F]">{study.direction}</p>
-                    <p className="text-[11px] text-[#48453E]">{study.disclosure}</p>
+                    <p className="text-sm leading-relaxed text-[#2C2A27]">{study.direction}</p>
                   </div>
                 </article>
               );

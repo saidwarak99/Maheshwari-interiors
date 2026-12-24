@@ -179,14 +179,23 @@ export type CatalogueTaxonomyType =
   | "lighting"
   | "furniture-storage";
 
+export type CollectionAssetCoverage =
+  | "conceptual-ready"
+  | "partial-conceptual"
+  | "missing";
+
 export interface RoomCategory {
   id: string;
   slug: string;
   name: string;
   legacyName?: string;
+  displayOrder: number;
+  aliases: string[];
   collectionGroup: ShowroomCollectionGroup;
   collectionTitle: string;
   taxonomyType: CatalogueTaxonomyType;
+  coverMediaId: string | null;
+  assetCoverage: CollectionAssetCoverage;
   summary: string;
   status: VerificationStatus;
 }
@@ -295,17 +304,47 @@ export interface Project {
   status: VerificationStatus;
 }
 
+export type DesignReferenceClassification =
+  | "conceptual-study"
+  | "authentic-reference";
+
+export interface DesignSeoMetadata {
+  title: string | null;
+  description: string | null;
+}
+
 export interface DesignItem {
   id: string;
   slug: string;
   title: string;
-  summary: string;
+  collectionId: string;
   roomCategoryId: string;
+  shortDescription: string;
+  summary: string;
+  detailedDescription: string;
   styleIds: string[];
+  styleTags: string[];
   materialIds: string[];
+  materialTags: string[];
+  colourPaletteTags: string[];
   palette: string[];
+  coverMediaId: string | null;
+  mobileCoverMediaId: string | null;
+  galleryMediaIds: string[];
   mediaIds: string[];
-  provenance: "conceptual-placeholder" | "licensed-editorial" | "studio-concept";
+  imageCaptions: Record<string, string>;
+  relatedDesignIds: string[];
+  featured: boolean;
+  sortOrder: number;
+  publicationStatus: ProjectPublicationStatus;
+  contentApprovalStatus: ProjectContentApprovalStatus;
+  provenance:
+    | "conceptual-placeholder"
+    | "licensed-editorial"
+    | "studio-concept"
+    | "client-reference";
+  referenceClassification: DesignReferenceClassification;
+  seo: DesignSeoMetadata;
   verified: boolean;
   published: boolean;
   status: VerificationStatus;

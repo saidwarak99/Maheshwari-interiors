@@ -213,4 +213,34 @@ describe("Local Content Integrity & Validation", () => {
     expect(PROJECTS_DATA.some((p) => fixtureIds.has(p.id))).toBe(false);
     expect(PORTFOLIO_TEST_FIXTURE_PROJECTS.every((p) => !p.published && !p.verified)).toBe(true);
   });
+
+  it("rejects publishing unapproved designs and catches missing cover/related design references", () => {
+    const first = DESIGNS_DATA[0]!;
+    const brokenDesign = {
+      ...first,
+      collectionId: "room-modular-kitchens",
+      contentApprovalStatus: "pending" as const,
+      coverMediaId: "missing-cover",
+      mobileCoverMediaId: "missing-mobile",
+      relatedDesignIds: ["non-existent-design-id"],
+    };
+
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PROJECTS_DATA,
+      designs: [brokenDesign, ...DESIGNS_DATA.slice(1)],
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+    });
+
+    const designIssues = issues.filter((i) => i.scope === "designs").map((i) => i.message);
+    expect(designIssues.some((m) => m.includes("Mismatched collectionId"))).toBe(true);
+    expect(designIssues.some((m) => m.includes("approved contentApprovalStatus"))).toBe(true);
+    expect(designIssues.some((m) => m.includes("Unknown coverMediaId"))).toBe(true);
+    expect(designIssues.some((m) => m.includes("Unknown mobileCoverMediaId"))).toBe(true);
+    expect(designIssues.some((m) => m.includes("Unknown relatedDesignId"))).toBe(true);
+  });
 });

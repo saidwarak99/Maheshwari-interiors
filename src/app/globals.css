@@ -110,6 +110,11 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
+section[id],
+[data-anchor-target] {
+  scroll-margin-top: 6.5rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

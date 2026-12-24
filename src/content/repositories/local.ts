@@ -13,8 +13,16 @@ import { STUDIO_CHAPTER_CONTENT } from "../data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
 import { CLIENT_TESTIMONIALS_ARCHIVE } from "../data/testimonials";
 import { YOUR_SPACE_CHAPTER_CONTENT } from "../data/yourSpace";
-import type { BusinessInfo, HomepageChapterId, Project, ProjectCategory } from "../types";
+import type { BusinessInfo, DesignItem, HomepageChapterId, Project, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
+
+export function isPublicCatalogueDesign(design: DesignItem): boolean {
+  return (
+    design.published === true &&
+    design.publicationStatus === "published" &&
+    design.contentApprovalStatus === "approved"
+  );
+}
 
 export function isPublicVerifiedProject(project: Project): boolean {
   return (
@@ -123,7 +131,7 @@ export const localContentRepositories: ContentRepositories = {
     async listDesigns(query?: DesignQuery) {
       const needle = query?.search ? normalize(query.search) : "";
       return DESIGNS_DATA.filter((item) => {
-        if (!item.published) return false;
+        if (!isPublicCatalogueDesign(item)) return false;
         if (query?.roomCategoryId && item.roomCategoryId !== query.roomCategoryId) {
           return false;
         }
@@ -134,17 +142,21 @@ export const localContentRepositories: ContentRepositories = {
           return false;
         }
         if (needle) {
-          const haystack = normalize(`${item.title} ${item.summary}`);
+          const haystack = normalize(
+            `${item.title} ${item.shortDescription} ${item.summary} ${item.detailedDescription} ${item.materialTags.join(" ")} ${item.colourPaletteTags.join(" ")}`
+          );
           if (!haystack.includes(needle)) return false;
         }
         return true;
-      });
+      }).sort((a, b) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
     },
     async getDesignBySlug(slug: string) {
-      return DESIGNS_DATA.find((item) => item.slug === slug && item.published) ?? null;
+      return (
+        DESIGNS_DATA.find((item) => item.slug === slug && isPublicCatalogueDesign(item)) ?? null
+      );
     },
     async listRoomCategories() {
-      return ROOM_CATEGORIES;
+      return [...ROOM_CATEGORIES].sort((a, b) => a.displayOrder - b.displayOrder);
     },
     async listDesignStyles() {
       return DESIGN_STYLES;

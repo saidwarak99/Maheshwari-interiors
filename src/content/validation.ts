@@ -189,12 +189,49 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
     }
   }
 
+  const designIds = new Set(bundle.designs.map((d) => d.id));
+
   for (const design of bundle.designs) {
     if (!roomIds.has(design.roomCategoryId)) {
       issues.push({
         scope: "designs",
         message: `Unknown roomCategoryId "${design.roomCategoryId}" on design "${design.slug}".`,
       });
+    }
+    if (design.collectionId !== design.roomCategoryId) {
+      issues.push({
+        scope: "designs",
+        message: `Mismatched collectionId "${design.collectionId}" vs roomCategoryId "${design.roomCategoryId}" on design "${design.slug}".`,
+      });
+    }
+    if (
+      (design.published || design.publicationStatus === "published") &&
+      (design.contentApprovalStatus !== "approved" || design.publicationStatus !== "published" || !design.published)
+    ) {
+      issues.push({
+        scope: "designs",
+        message: `Design "${design.slug}" cannot be published without approved contentApprovalStatus.`,
+      });
+    }
+    if (design.coverMediaId && !mediaIds.has(design.coverMediaId)) {
+      issues.push({
+        scope: "designs",
+        message: `Unknown coverMediaId "${design.coverMediaId}" on design "${design.slug}".`,
+      });
+    }
+    if (design.mobileCoverMediaId && !mediaIds.has(design.mobileCoverMediaId)) {
+      issues.push({
+        scope: "designs",
+        message: `Unknown mobileCoverMediaId "${design.mobileCoverMediaId}" on design "${design.slug}".`,
+      });
+    }
+    for (const relId of design.relatedDesignIds) {
+      if (!designIds.has(relId)) {
+        issues.push({
+          scope: "designs",
+          message: `Unknown relatedDesignId "${relId}" on design "${design.slug}".`,
+        });
+      }
     }
     for (const sId of design.styleIds) {
       if (!styleIds.has(sId)) {
@@ -204,6 +241,14 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
     for (const matId of design.materialIds) {
       if (!materialIds.has(matId)) {
         issues.push({ scope: "designs", message: `Unknown material "${matId}" on design "${design.slug}".` });
+      }
+    }
+    for (const mId of design.galleryMediaIds) {
+      if (!mediaIds.has(mId)) {
+        issues.push({
+          scope: "designs",
+          message: `Unknown galleryMediaIds entry "${mId}" on design "${design.slug}".`,
+        });
       }
     }
     for (const mId of design.mediaIds) {
