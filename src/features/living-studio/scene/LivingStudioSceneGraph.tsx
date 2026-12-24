@@ -1,7 +1,7 @@
 "use client";
 
 import { Environment } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { HeroFurnitureEnsemble } from "../assets/HeroAssets";
@@ -17,6 +17,12 @@ import {
   type StudioGuidedStop,
   type StudioHotspotItem,
 } from "../config/sceneConfig";
+import {
+  getEditableElementSpec,
+  type EditableStudioElementId,
+  type StudioElementOverride,
+  type StudioOverridesMap,
+} from "../config/studioComposerConfig";
 import { disposeObject3D } from "../utils/disposal";
 import { ArchitecturalShell } from "./ArchitecturalShell";
 
@@ -36,18 +42,29 @@ export interface LivingStudioSceneGraphProps {
   devPreset: InspectionPreset | null;
   hotspots: StudioHotspotItem[];
   pinsContainerRef: MutableRefObject<HTMLDivElement | null>;
+  composerActive: boolean;
+  selectedElementId: EditableStudioElementId;
+  overrides: StudioOverridesMap;
+  sceneRevision: number;
+  isDraggingElement: boolean;
+  onSelectElement: (id: EditableStudioElementId) => void;
+  onUpdateElement: (
+    id: EditableStudioElementId,
+    patch: Partial<StudioElementOverride>
+  ) => void;
+  onDraggingChange?: (dragging: boolean) => void;
   onUserInterrupt?: () => void;
   onTelemetry?: (stats: RenderTelemetry) => void;
 }
 
-function ShadowMapStabilizer() {
+function ShadowMapStabilizer({ sceneRevision }: { sceneRevision: number }) {
   const invalidate = useThree((s) => s.invalidate);
   const settledFrames = useRef(0);
 
   useEffect(() => {
     settledFrames.current = 0;
     invalidate();
-  }, [invalidate]);
+  }, [invalidate, sceneRevision]);
 
   useFrame((state) => {
     if (settledFrames.current < 4) {
@@ -92,11 +109,33 @@ function SceneContent({
   devPreset,
   hotspots,
   pinsContainerRef,
+  composerActive,
+  selectedElementId,
+  overrides,
+  sceneRevision,
+  isDraggingElement,
+  onSelectElement,
+  onUpdateElement,
+  onDraggingChange,
   onUserInterrupt,
   onTelemetry,
 }: LivingStudioSceneGraphProps) {
   const textures = useStudioTextures(4);
   const rootGroupRef = useRef<THREE.Group>(null);
+  const invalidate = useThree((s) => s.invalidate);
+
+  const dragStateRef = useRef<{
+    id: EditableStudioElementId | null;
+    offsetX: number;
+    offsetZ: number;
+    y: number;
+  }>({ id: null, offsetX: 0, offsetZ: 0, y: 0 });
+  const isDraggingRef = useRef(false);
+
+  // Trigger a frame render immediately whenever composer overrides or visibility change under frameloop="demand"
+  useEffect(() => {
+    invalidate();
+  }, [invalidate, composerActive, selectedElementId, overrides, sceneRevision]);
 
   useEffect(() => {
     const group = rootGroupRef.current;
@@ -104,6 +143,63 @@ function SceneContent({
       disposeObject3D(group);
     };
   }, []);
+
+  const handleStartDragElement = (id: EditableStudioElementId, hitPoint: THREE.Vector3) => {
+    if (!composerActive) return;
+    const cur = overrides[id].position;
+    dragStateRef.current = {
+      id,
+      offsetX: cur[0] - hitPoint.x,
+      offsetZ: cur[2] - hitPoint.z,
+      y: cur[1],
+    };
+    isDraggingRef.current = true;
+    onDraggingChange?.(true);
+    if (typeof document !== "undefined") {
+      document.body.style.cursor = "grabbing";
+    }
+  };
+
+  const handleFloorPointerMove = (event: ThreeEvent<PointerEvent>) => {
+    const drag = dragStateRef.current;
+    if (!isDraggingRef.current || !drag.id) return;
+    event.stopPropagation();
+
+    const spec = getEditableElementSpec(drag.id);
+    const bounds = spec.bounds ?? { minX: -4.5, maxX: 4.5, minZ: -3.2, maxZ: 3.2 };
+    const nextX = THREE.MathUtils.clamp(event.point.x + drag.offsetX, bounds.minX, bounds.maxX);
+    const nextZ = THREE.MathUtils.clamp(event.point.z + drag.offsetZ, bounds.minZ, bounds.maxZ);
+
+    onUpdateElement(drag.id, {
+      position: [Number(nextX.toFixed(2)), drag.y, Number(nextZ.toFixed(2))],
+    });
+  };
+
+  const handleEndDrag = () => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    dragStateRef.current.id = null;
+    onDraggingChange?.(false);
+    if (typeof document !== "undefined") {
+      document.body.style.cursor = "";
+    }
+  };
+
+  useEffect(() => {
+    const onGlobalPointerUp = () => {
+      if (!isDraggingRef.current) return;
+      isDraggingRef.current = false;
+      dragStateRef.current.id = null;
+      onDraggingChange?.(false);
+      if (typeof document !== "undefined") {
+        document.body.style.cursor = "";
+      }
+    };
+    window.addEventListener("pointerup", onGlobalPointerUp);
+    return () => window.removeEventListener("pointerup", onGlobalPointerUp);
+  }, [onDraggingChange]);
+
+  const diningPos = overrides["dining-set"].position;
 
   return (
     <group ref={rootGroupRef}>
@@ -129,13 +225,49 @@ function SceneContent({
       {/* Soft warm bounce fill preventing crushed shadows */}
       <hemisphereLight args={["#F5F3EE", "#CEC5B4", 0.52]} />
 
-      {/* Gentle indirect warm glow over Dining Table */}
-      <pointLight position={[-2.85, 1.98, -2.45]} intensity={1.0} distance={4.8} decay={2} color="#FFE4BE" />
+      {/* Overhead dining pendant warm accent tracking synchronized Dining Ensemble */}
+      <pointLight
+        position={[diningPos[0], 1.98, diningPos[2]]}
+        intensity={1.0}
+        distance={4.8}
+        decay={2}
+        color="#FFE4BE"
+      />
 
-      <ArchitecturalShell textures={textures} hideCeiling={Boolean(devPreset?.hideCeiling)} />
-      <HeroFurnitureEnsemble textures={textures} />
+      <ArchitecturalShell
+        textures={textures}
+        hideCeiling={Boolean(devPreset?.hideCeiling)}
+        overrides={overrides}
+        composerActive={composerActive}
+        selectedId={selectedElementId}
+        onSelectElement={onSelectElement}
+        onStartDragElement={handleStartDragElement}
+      />
 
-      <ShadowMapStabilizer />
+      <HeroFurnitureEnsemble
+        textures={textures}
+        overrides={overrides}
+        composerActive={composerActive}
+        selectedId={selectedElementId}
+        onSelectElement={onSelectElement}
+        onStartDragElement={handleStartDragElement}
+      />
+
+      {/* Transparent floor capture plane active ONLY while dragging an element */}
+      {composerActive && isDraggingElement && (
+        <mesh
+          position={[0, 0.02, 0]}
+          rotation={[-Math.PI / 2, 0, 0]}
+          onPointerMove={handleFloorPointerMove}
+          onPointerUp={handleEndDrag}
+          name="composer-floor-drag-plane"
+        >
+          <planeGeometry args={[14, 11]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
+
+      <ShadowMapStabilizer sceneRevision={sceneRevision} />
       <CameraChoreographer
         activeStop={activeStop}
         resetSignal={resetSignal}
@@ -143,6 +275,7 @@ function SceneContent({
         isMobileViewport={isMobileViewport}
         prefersReducedMotion={prefersReducedMotion}
         devPreset={devPreset}
+        disableOrbit={isDraggingElement}
         onUserInterrupt={onUserInterrupt}
       />
       <HotspotProjector

@@ -20,6 +20,9 @@ export interface StudioHudProps {
   activeDevPresetId: DevInspectionPresetId | null;
   telemetry: RenderTelemetry | null;
   dprCap: number;
+  composerOpen: boolean;
+  customizedCount: number;
+  onToggleComposer: () => void;
   onSelectStop: (index: number) => void;
   onPrevStop: () => void;
   onNextStop: () => void;
@@ -45,6 +48,9 @@ export function StudioHud({
   activeDevPresetId,
   telemetry,
   dprCap,
+  composerOpen,
+  customizedCount,
+  onToggleComposer,
   onSelectStop,
   onPrevStop,
   onNextStop,
@@ -63,7 +69,7 @@ export function StudioHud({
 
   const consultationHref = `/consultation?scene=atelier-residence-concept&stop=${encodeURIComponent(
     activeStop.id
-  )}`;
+  )}${customizedCount > 0 ? `&custom=${customizedCount}` : ""}`;
 
   return (
     <>
@@ -80,9 +86,10 @@ export function StudioHud({
             type="button"
             data-studio-exit="true"
             onClick={onExit}
-            className="min-h-[44px] border border-[#45423D] bg-[#151513]/92 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] sm:px-4"
+            className="min-h-[44px] whitespace-nowrap border border-[#45423D] bg-[#151513]/92 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F3EE] transition-colors hover:border-[#F5F3EE] sm:px-4"
           >
-            &larr; Exit Studio
+            <span className="sm:hidden">&larr; Exit</span>
+            <span className="hidden sm:inline">&larr; Exit Studio</span>
           </button>
           <span className="hidden border border-[#45423D] bg-[#151513]/90 px-3 py-2 text-[11px] uppercase tracking-[0.14em] text-[#DDD8CF] md:inline-block">
             {activeStop.stepNumber} / 0{stops.length} · {activeStop.label}
@@ -90,6 +97,23 @@ export function StudioHud({
         </div>
 
         <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            data-studio-composer-toggle="true"
+            aria-pressed={composerOpen}
+            onClick={onToggleComposer}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors sm:px-3.5 ${
+              composerOpen
+                ? "border-[#F5F3EE] bg-[#F5F3EE] text-[#151513]"
+                : "border-[#45423D] bg-[#151513]/90 text-[#F5F3EE] hover:border-[#F5F3EE]"
+            }`}
+          >
+            <span className="sm:hidden">Edit{customizedCount > 0 ? ` (${customizedCount})` : ""}</span>
+            <span className="hidden sm:inline">
+              Edit Studio{customizedCount > 0 ? ` (${customizedCount})` : ""}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onSwitchToPhotographic}
@@ -112,9 +136,10 @@ export function StudioHud({
           <Link
             href={consultationHref}
             data-studio-consult="true"
-            className="inline-flex min-h-[44px] items-center bg-[#F5F3EE] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#151513] transition-colors hover:bg-[#DDD8CF]"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap bg-[#F5F3EE] px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#151513] transition-colors hover:bg-[#DDD8CF] sm:px-4"
           >
-            Book Consultation
+            <span className="sm:hidden">Consult</span>
+            <span className="hidden sm:inline">Book Consultation</span>
           </Link>
 
           {allowDevInspector && (

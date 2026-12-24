@@ -1,15 +1,23 @@
 "use client";
 
+import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PAVILION_DIMENSIONS } from "../config/sceneConfig";
+import type { EditableStudioElementId, StudioOverridesMap } from "../config/studioComposerConfig";
 import type { StudioPbrSet } from "../assets/useStudioTextures";
+import { InteractiveStudioElement } from "../components/StudioSceneInteractions";
 
 export interface ArchitecturalShellProps {
   textures: StudioPbrSet;
   hideCeiling?: boolean;
+  overrides?: StudioOverridesMap;
+  composerActive?: boolean;
+  selectedId?: EditableStudioElementId | null;
+  onSelectElement?: (id: EditableStudioElementId) => void;
+  onStartDragElement?: (id: EditableStudioElementId, hitPoint: THREE.Vector3) => void;
 }
 
 function makeTransformedBox(
@@ -50,7 +58,15 @@ function makeTransformedBox(
  * Merges static same-material plaster and travertine geometries and instances slats/mullions
  * to remain cleanly below 45 draw calls while preserving crisp architectural lighting.
  */
-export function ArchitecturalShell({ textures, hideCeiling = false }: ArchitecturalShellProps) {
+export function ArchitecturalShell({
+  textures,
+  hideCeiling = false,
+  overrides,
+  composerActive = false,
+  selectedId = null,
+  onSelectElement,
+  onStartDragElement,
+}: ArchitecturalShellProps) {
   const { width, depth, height, wallThickness } = PAVILION_DIMENSIONS;
   const slatsRef = useRef<THREE.InstancedMesh>(null);
   const mullionsRef = useRef<THREE.InstancedMesh>(null);
@@ -72,7 +88,6 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
     mergedPlasterNoCeilingGeo,
     mergedCeilingGeo,
     mergedTravertineJambsGeo,
-    diningSlabTopGeo,
   } = useMemo(() => {
     const plasterBoxes = [
       // West wall + subtle architectural relief panel
@@ -109,14 +124,10 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
     const travertineJambs = mergeGeometries(jambBoxes, false);
     for (const g of jambBoxes) g.dispose();
 
-    // Refined chamfered oak dining table slab
-    const diningTop = new RoundedBoxGeometry(2.22, 0.055, 1.00, 3, 0.022);
-
     return {
       mergedPlasterNoCeilingGeo: plasterNoCeil,
       mergedCeilingGeo: ceiling,
       mergedTravertineJambsGeo: travertineJambs,
-      diningSlabTopGeo: diningTop,
     };
   }, [width, depth, height, wallThickness]);
 
@@ -125,9 +136,8 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
       mergedPlasterNoCeilingGeo.dispose();
       mergedCeilingGeo.dispose();
       mergedTravertineJambsGeo.dispose();
-      diningSlabTopGeo.dispose();
     };
-  }, [mergedPlasterNoCeilingGeo, mergedCeilingGeo, mergedTravertineJambsGeo, diningSlabTopGeo]);
+  }, [mergedPlasterNoCeilingGeo, mergedCeilingGeo, mergedTravertineJambsGeo]);
 
   useEffect(() => {
     const dummy = new THREE.Object3D();
@@ -153,15 +163,34 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
     }
   }, [flutedWallSlats, curtainMullionsX]);
 
-  const plasterColor = "#F5F2EB";
-  const travertineTint = "#ECE5D8";
+  const plasterColor = overrides?.["plaster-walls"]?.color ?? "#F5F2EB";
+  const travertineTint = overrides?.["travertine-stone"]?.color ?? "#ECE5D8";
+  const rugColor = overrides?.rug?.color ?? "#E5DED2";
+  const rugOverride = overrides?.rug ?? {
+    color: "#E5DED2",
+    position: [0.45, 0.008, 0.95] as [number, number, number],
+    rotationYDeg: 0,
+    scale: 1,
+  };
   const darkMetalColor = "#24221F";
   const bronzeColor = "#4C443B";
+
+  const handleSelectSurface =
+    (id: EditableStudioElementId) => (event: ThreeEvent<PointerEvent>) => {
+      if (!composerActive || !onSelectElement) return;
+      event.stopPropagation();
+      onSelectElement(id);
+    };
 
   return (
     <group name="architectural-shell">
       {/* === 1. HONED TRAVERTINE FLOOR SLAB === */}
-      <mesh position={[0, -0.06, 0]} receiveShadow name="floor-travertine-slab">
+      <mesh
+        position={[0, -0.06, 0]}
+        receiveShadow
+        name="floor-travertine-slab"
+        onPointerDown={handleSelectSurface("travertine-stone")}
+      >
         <boxGeometry args={[width + 0.24, 0.12, depth + 0.24]} />
         <meshStandardMaterial
           color={travertineTint}
@@ -189,6 +218,7 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         castShadow
         receiveShadow
         name="merged-plaster-walls"
+        onPointerDown={handleSelectSurface("plaster-walls")}
       >
         <meshStandardMaterial
           color={plasterColor}
@@ -204,6 +234,7 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
         geometry={mergedTravertineJambsGeo}
         receiveShadow
         name="merged-travertine-features"
+        onPointerDown={handleSelectSurface("travertine-stone")}
       >
         <meshStandardMaterial
           color={travertineTint}
@@ -304,55 +335,82 @@ export function ArchitecturalShell({ textures, hideCeiling = false }: Architectu
       </group>
 
       {/* === 6. ZONE 02 WOVEN LIVING RUG === */}
-      <mesh position={[0.45, 0.008, 0.95]} receiveShadow name="living-woven-rug">
-        <boxGeometry args={[4.15, 0.016, 3.20]} />
-        <meshStandardMaterial
-          color="#E5DED2"
-          map={textures.rugLinen.map}
-          normalMap={textures.rugLinen.normalMap}
-          roughnessMap={textures.rugLinen.roughnessMap}
-          roughness={0.96}
-        />
-      </mesh>
-
-      {/* === 7. ZONE 03 REFINED CHAMFERED OAK DINING TABLE === */}
-      <group position={[-2.85, 0, -2.45]} name="zone-03-oak-dining-table">
-        <mesh geometry={diningSlabTopGeo} position={[0, 0.745, 0]} castShadow receiveShadow>
+      <InteractiveStudioElement
+        id="rug"
+        composerActive={composerActive}
+        selected={selectedId === "rug"}
+        override={rugOverride}
+        onSelectElement={(id) => onSelectElement?.(id)}
+        onStartDragElement={onStartDragElement}
+      >
+        <mesh position={[0, 0, 0]} receiveShadow name="living-woven-rug">
+          <boxGeometry args={[4.15, 0.016, 3.20]} />
           <meshStandardMaterial
-            color="#D2B694"
-            map={textures.naturalOak.map}
-            normalMap={textures.naturalOak.normalMap}
-            roughnessMap={textures.naturalOak.roughnessMap}
-            roughness={0.72}
+            color={rugColor}
+            map={textures.rugLinen.map}
+            normalMap={textures.rugLinen.normalMap}
+            roughnessMap={textures.rugLinen.roughnessMap}
+            roughness={0.96}
           />
         </mesh>
-        {[-0.68, 0.68].map((lx) => (
-          <group key={lx} position={[lx, 0, 0]}>
-            <mesh position={[0, 0.37, 0]} castShadow receiveShadow>
-              <cylinderGeometry args={[0.175, 0.21, 0.70, 24]} />
-              <meshStandardMaterial
-                color="#C8AC8A"
-                map={textures.naturalOak.map}
-                normalMap={textures.naturalOak.normalMap}
-                roughnessMap={textures.naturalOak.roughnessMap}
-                roughness={0.74}
-              />
-            </mesh>
-            {/* Subtle brushed bronze base collar */}
-            <mesh position={[0, 0.015, 0]} receiveShadow>
-              <cylinderGeometry args={[0.218, 0.222, 0.03, 24]} />
-              <meshStandardMaterial color={bronzeColor} roughness={0.40} metalness={0.72} />
-            </mesh>
-          </group>
-        ))}
-      </group>
+      </InteractiveStudioElement>
 
-      {/* === 8. STEPPED ARCHITECTURAL COVE CEILING === */}
+      {/* === 7. STEPPED ARCHITECTURAL COVE CEILING === */}
       {!hideCeiling && (
         <mesh geometry={mergedCeilingGeo} name="ceiling-cove-assembly">
-          <meshStandardMaterial color="#F6F3EC" roughness={0.95} />
+          <meshStandardMaterial color={plasterColor} roughness={0.95} />
         </mesh>
       )}
+    </group>
+  );
+}
+
+/**
+ * Chamfered natural-oak pedestal dining table exported so dining ensemble moves cohesively.
+ */
+export function OakDiningTable({
+  textures,
+  tableColor = "#D2B694",
+}: {
+  textures: StudioPbrSet;
+  tableColor?: string;
+}) {
+  const diningSlabTopGeo = useMemo(
+    () => new RoundedBoxGeometry(2.22, 0.055, 1.00, 3, 0.022),
+    []
+  );
+  useEffect(() => () => diningSlabTopGeo.dispose(), [diningSlabTopGeo]);
+  const bronzeColor = "#4C443B";
+
+  return (
+    <group name="zone-03-oak-dining-table">
+      <mesh geometry={diningSlabTopGeo} position={[0, 0.745, 0]} castShadow receiveShadow>
+        <meshStandardMaterial
+          color={tableColor}
+          map={textures.naturalOak.map}
+          normalMap={textures.naturalOak.normalMap}
+          roughnessMap={textures.naturalOak.roughnessMap}
+          roughness={0.72}
+        />
+      </mesh>
+      {[-0.68, 0.68].map((lx) => (
+        <group key={lx} position={[lx, 0, 0]}>
+          <mesh position={[0, 0.37, 0]} castShadow receiveShadow>
+            <cylinderGeometry args={[0.175, 0.21, 0.70, 24]} />
+            <meshStandardMaterial
+              color={tableColor}
+              map={textures.naturalOak.map}
+              normalMap={textures.naturalOak.normalMap}
+              roughnessMap={textures.naturalOak.roughnessMap}
+              roughness={0.74}
+            />
+          </mesh>
+          <mesh position={[0, 0.015, 0]} receiveShadow>
+            <cylinderGeometry args={[0.218, 0.222, 0.03, 24]} />
+            <meshStandardMaterial color={bronzeColor} roughness={0.40} metalness={0.72} />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 }

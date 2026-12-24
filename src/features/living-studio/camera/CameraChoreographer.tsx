@@ -20,6 +20,7 @@ export interface CameraChoreographerProps {
   isMobileViewport: boolean;
   prefersReducedMotion: boolean;
   devPreset: InspectionPreset | null;
+  disableOrbit?: boolean;
   onUserInterrupt?: () => void;
 }
 
@@ -39,6 +40,7 @@ export function CameraChoreographer({
   isMobileViewport,
   prefersReducedMotion,
   devPreset,
+  disableOrbit = false,
   onUserInterrupt,
 }: CameraChoreographerProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -203,6 +205,7 @@ export function CameraChoreographer({
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      enabled={!disableOrbit}
       target={INITIAL_STUDIO_CAMERA.target}
       enableDamping
       dampingFactor={0.07}

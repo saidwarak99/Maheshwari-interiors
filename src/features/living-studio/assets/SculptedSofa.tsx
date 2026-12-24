@@ -22,11 +22,21 @@ function buildPart(
   return nonIndexed;
 }
 
+export interface SculptedSofaProps {
+  textures: StudioPbrSet;
+  upholsteryColor?: string;
+  bolsterColor?: string;
+}
+
 /**
  * Procedural architectural Italian-minimalist sofa constructed from smooth RoundedBoxGeometry
  * cushions, contoured wrap-around frame, and merged BufferGeometry for 3-draw-call efficiency.
  */
-export function SculptedSofa({ textures }: { textures: StudioPbrSet }) {
+export function SculptedSofa({
+  textures,
+  upholsteryColor = "#EAE2D6",
+  bolsterColor = "#C9C2B4",
+}: SculptedSofaProps) {
   const { plinthGeo, upholsteryGeo, accentBolsterGeo } = useMemo(() => {
     const plinth = buildPart([2.56, 0.11, 0.94, 2, 0.015], [0, 0.065, 0.01]);
 
@@ -76,7 +86,7 @@ export function SculptedSofa({ textures }: { textures: StudioPbrSet }) {
   }, [plinthGeo, upholsteryGeo, accentBolsterGeo]);
 
   return (
-    <group position={[-1.25, 0, 0.85]} rotation={[0, Math.PI / 2, 0]} name="conceptual-sculpted-sofa">
+    <group name="conceptual-sculpted-sofa">
       {/* Recessed smoked walnut floating architectural plinth */}
       <mesh geometry={plinthGeo} receiveShadow castShadow>
         <meshStandardMaterial
@@ -91,7 +101,7 @@ export function SculptedSofa({ textures }: { textures: StudioPbrSet }) {
       {/* Main oatmeal-linen upholstery with fabric micro-weave normals */}
       <mesh geometry={upholsteryGeo} castShadow receiveShadow>
         <meshStandardMaterial
-          color="#EAE2D6"
+          color={upholsteryColor}
           map={textures.oatmealLinen.map}
           normalMap={textures.oatmealLinen.normalMap}
           roughnessMap={textures.oatmealLinen.roughnessMap}
@@ -102,7 +112,7 @@ export function SculptedSofa({ textures }: { textures: StudioPbrSet }) {
       {/* Restrained muted taupe-sage bolster pillows */}
       <mesh geometry={accentBolsterGeo} castShadow receiveShadow>
         <meshStandardMaterial
-          color="#C9C2B4"
+          color={bolsterColor}
           map={textures.oatmealLinen.map}
           normalMap={textures.oatmealLinen.normalMap}
           roughnessMap={textures.oatmealLinen.roughnessMap}

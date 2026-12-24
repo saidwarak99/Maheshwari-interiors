@@ -17,6 +17,12 @@ import {
   STUDIO_PERFORMANCE_BUDGET,
   STUDIO_RUNTIME_ASSETS,
 } from "../src/features/living-studio/config/sceneConfig";
+import {
+  countCustomizedElements,
+  createInitialStudioOverrides,
+  EDITABLE_STUDIO_ELEMENTS,
+  STUDIO_COLOR_SWATCHES,
+} from "../src/features/living-studio/config/studioComposerConfig";
 import { detectStudioCapability } from "../src/features/living-studio/utils/capability";
 import { disposeObject3D } from "../src/features/living-studio/utils/disposal";
 
@@ -121,5 +127,28 @@ describe("Living Studio Phase 5B.2 — Experience, Assets & Isolation", () => {
     expect(geoSpy).toHaveBeenCalledOnce();
     expect(matSpy).toHaveBeenCalledOnce();
     expect(texSpy).toHaveBeenCalledOnce();
+  });
+
+  it("initializes Studio Composer defaults, swatches, and element customization counters cleanly", () => {
+    expect(EDITABLE_STUDIO_ELEMENTS.length).toBeGreaterThanOrEqual(8);
+    expect(STUDIO_COLOR_SWATCHES.length).toBeGreaterThanOrEqual(10);
+
+    const overrides = createInitialStudioOverrides();
+    expect(countCustomizedElements(overrides)).toBe(0);
+
+    for (const spec of EDITABLE_STUDIO_ELEMENTS) {
+      if (spec.movable) {
+        expect(spec.bounds).toBeDefined();
+        const pos = overrides[spec.id].position;
+        expect(pos[0]).toBeGreaterThanOrEqual(spec.bounds!.minX);
+        expect(pos[0]).toBeLessThanOrEqual(spec.bounds!.maxX);
+        expect(pos[2]).toBeGreaterThanOrEqual(spec.bounds!.minZ);
+        expect(pos[2]).toBeLessThanOrEqual(spec.bounds!.maxZ);
+      }
+    }
+
+    overrides.sofa.color = "#77796B";
+    overrides["coffee-table"].position = [0.65, 0.015, 1.15];
+    expect(countCustomizedElements(overrides)).toBe(2);
   });
 });

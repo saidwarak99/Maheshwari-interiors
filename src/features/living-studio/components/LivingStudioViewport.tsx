@@ -16,6 +16,14 @@ import {
   type StudioHotspotItem,
 } from "../config/sceneConfig";
 import {
+  countCustomizedElements,
+  createInitialStudioOverrides,
+  getEditableElementSpec,
+  type EditableStudioElementId,
+  type StudioElementOverride,
+  type StudioOverridesMap,
+} from "../config/studioComposerConfig";
+import {
   LivingStudioSceneGraph,
   type RenderTelemetry,
 } from "../scene/LivingStudioSceneGraph";
@@ -23,6 +31,7 @@ import type { StudioCapabilityReport } from "../utils/capability";
 import { disposeStudioRenderer } from "../utils/disposal";
 import { HotspotDetailPanel } from "./HotspotDetailPanel";
 import { HotspotOverlayPins } from "./HotspotPins";
+import { StudioComposerPanel } from "./StudioComposerPanel";
 import { StudioHud } from "./StudioHud";
 
 export interface LivingStudioViewportProps {
@@ -122,6 +131,17 @@ export default function LivingStudioViewport({
   const [activeDevPresetId, setActiveDevPresetId] = useState<DevInspectionPresetId | null>(null);
   const [telemetry, setTelemetry] = useState<RenderTelemetry | null>(null);
 
+  // Live Studio Composer (finish / colour & placement overrides)
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [selectedElementId, setSelectedElementId] = useState<EditableStudioElementId>("sofa");
+  const [studioOverrides, setStudioOverrides] = useState<StudioOverridesMap>(() =>
+    createInitialStudioOverrides()
+  );
+  const [isDraggingElement, setIsDraggingElement] = useState(false);
+  const [sceneRevision, setSceneRevision] = useState(0);
+
+  const customizedCount = countCustomizedElements(studioOverrides);
+
   const activeStop = GUIDED_CAMERA_STOPS[activeStopIndex] ?? GUIDED_CAMERA_STOPS[0]!;
   const activeDevPreset: InspectionPreset | null =
     allowDevInspector && activeDevPresetId
@@ -186,12 +206,62 @@ export default function LivingStudioViewport({
 
   const handleSelectHotspot = useCallback((spot: StudioHotspotItem) => {
     setActiveDevPresetId(null);
+    setComposerOpen(false);
     const matchingIdx = GUIDED_CAMERA_STOPS.findIndex((s) => s.id === spot.stopId);
     if (matchingIdx >= 0) {
       setActiveStopIndex(matchingIdx);
       setExploreMode("guided");
     }
     setActiveHotspot(spot);
+  }, []);
+
+  const handleToggleComposer = useCallback(() => {
+    setActiveHotspot(null);
+    setComposerOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setExploreMode("free");
+      }
+      return next;
+    });
+  }, []);
+
+  const handleUpdateElement = useCallback(
+    (id: EditableStudioElementId, patch: Partial<StudioElementOverride>) => {
+      setStudioOverrides((prev) => {
+        const current = prev[id];
+        const nextOverride: StudioElementOverride = {
+          ...current,
+          ...patch,
+          position: patch.position
+            ? ([...patch.position] as [number, number, number])
+            : current.position,
+        };
+        return {
+          ...prev,
+          [id]: nextOverride,
+        };
+      });
+      setSceneRevision((n) => n + 1);
+    },
+    []
+  );
+
+  const handleResetElement = useCallback((id: EditableStudioElementId) => {
+    const def = getEditableElementSpec(id).defaultOverride;
+    setStudioOverrides((prev) => ({
+      ...prev,
+      [id]: {
+        ...def,
+        position: [...def.position] as [number, number, number],
+      },
+    }));
+    setSceneRevision((n) => n + 1);
+  }, []);
+
+  const handleResetAllElements = useCallback(() => {
+    setStudioOverrides(createInitialStudioOverrides());
+    setSceneRevision((n) => n + 1);
   }, []);
 
   // Keyboard shortcuts (ArrowLeft/Right, R, F, Escape)
@@ -204,6 +274,10 @@ export default function LivingStudioViewport({
       if (event.key === "Escape") {
         if (activeHotspot) {
           setActiveHotspot(null);
+          return;
+        }
+        if (composerOpen) {
+          setComposerOpen(false);
           return;
         }
         if (document.fullscreenElement) {
@@ -230,6 +304,7 @@ export default function LivingStudioViewport({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
     activeHotspot,
+    composerOpen,
     fullscreenSupported,
     handleNextStop,
     handlePrevStop,
@@ -331,13 +406,21 @@ export default function LivingStudioViewport({
               devPreset={activeDevPreset}
               hotspots={ARCHITECTURAL_HOTSPOTS}
               pinsContainerRef={pinsContainerRef}
+              composerActive={composerOpen}
+              selectedElementId={selectedElementId}
+              overrides={studioOverrides}
+              sceneRevision={sceneRevision}
+              isDraggingElement={isDraggingElement}
+              onSelectElement={setSelectedElementId}
+              onUpdateElement={handleUpdateElement}
+              onDraggingChange={setIsDraggingElement}
               onUserInterrupt={() => setExploreMode("free")}
               onTelemetry={allowDevInspector ? setTelemetry : undefined}
             />
           </Canvas>
         )}
 
-        {!contextLost && !isCleanCapture && (
+        {!contextLost && !isCleanCapture && !composerOpen && (
           <HotspotOverlayPins
             hotspots={ARCHITECTURAL_HOTSPOTS}
             activeHotspotId={activeHotspot?.id ?? null}
@@ -363,6 +446,9 @@ export default function LivingStudioViewport({
           activeDevPresetId={activeDevPresetId}
           telemetry={telemetry}
           dprCap={capability.recommendedDpr}
+          composerOpen={composerOpen}
+          customizedCount={customizedCount}
+          onToggleComposer={handleToggleComposer}
           onSelectStop={selectStop}
           onPrevStop={handlePrevStop}
           onNextStop={handleNextStop}
@@ -374,6 +460,20 @@ export default function LivingStudioViewport({
           onSelectDevPreset={(id) => setActiveDevPresetId(id)}
         />
       </div>
+
+      {!isCleanCapture && (
+        <StudioComposerPanel
+          open={composerOpen}
+          selectedId={selectedElementId}
+          overrides={studioOverrides}
+          customizedCount={customizedCount}
+          onSelectElement={setSelectedElementId}
+          onUpdateElement={handleUpdateElement}
+          onResetElement={handleResetElement}
+          onResetAll={handleResetAllElements}
+          onClose={() => setComposerOpen(false)}
+        />
+      )}
 
       <HotspotDetailPanel
         hotspot={activeHotspot}
