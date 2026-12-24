@@ -24,6 +24,7 @@ export default async function HomePage() {
     detailsAssets,
     studioChapter,
     studioAssets,
+    publishedStats,
     yourSpaceChapter,
     yourSpaceAssets,
   ] = await Promise.all([
@@ -40,6 +41,7 @@ export default async function HomePage() {
     contentRepo.media.listHomepageAssets("details"),
     contentRepo.studio.getStudioChapter(),
     contentRepo.media.listHomepageAssets("studio"),
+    contentRepo.business.listPublishedBusinessStats(),
     contentRepo.yourSpace.getYourSpaceChapter(),
     contentRepo.media.listHomepageAssets("your-space"),
   ]);
@@ -98,7 +100,11 @@ export default async function HomePage() {
       <RoomsSection content={roomsChapter} rooms={resolvedRooms} />
       <AtelierSection content={atelierChapter} asset={atelierAsset} />
       <DetailsSection content={detailsChapter} studies={resolvedMaterials} />
-      <StudioSection content={studioChapter} asset={studioAsset} />
+      <StudioSection
+        content={studioChapter}
+        asset={studioAsset}
+        publishedStats={publishedStats}
+      />
       <YourSpaceSection content={yourSpaceChapter} asset={yourSpaceAsset} />
     </>
   );

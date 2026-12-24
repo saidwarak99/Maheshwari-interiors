@@ -66,7 +66,7 @@ export function BrandMark({
           width={monogram.width}
           height={monogram.height}
           priority={priority}
-          className="h-12 w-12 object-contain md:h-14 md:w-14"
+          className="h-16 w-16 object-contain md:h-[70px] md:w-[70px]"
         />
         <span className="mt-2.5 block font-serif text-[1.15rem] font-normal uppercase leading-none tracking-[0.24em] md:text-[1.3rem]">
           Maheshwari

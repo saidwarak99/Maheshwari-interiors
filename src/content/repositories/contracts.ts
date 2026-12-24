@@ -1,6 +1,7 @@
 import type {
   AtelierChapterContent,
   BusinessInfo,
+  BusinessStatItem,
   ClientTestimonial,
   DesignItem,
   DesignStyle,
@@ -39,6 +40,7 @@ export interface DesignQuery {
 export interface BusinessRepository {
   getBusinessInfo(): Promise<BusinessInfo>;
   getNavigation(): Promise<NavigationConfig>;
+  listPublishedBusinessStats(): Promise<BusinessStatItem[]>;
 }
 
 export interface PortfolioRepository {

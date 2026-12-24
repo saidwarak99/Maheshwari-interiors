@@ -1,39 +1,68 @@
+import type { Metadata } from "next";
+import { PORTFOLIO_TEST_FIXTURE_PROJECTS } from "@content/data/portfolioTestFixture";
 import { contentRepo } from "@content/repositories";
-import { ActionLink, EditorialHeading, Section } from "@design-system/index";
+import {
+  ProjectsExhibitionClient,
+  resolveExhibitionProject,
+  type ResolvedConceptualStudy,
+} from "@features/portfolio";
 
-export const metadata = {
-  title: "Projects",
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description:
+    "Explore the Maheshwari Interiors architectural portfolio framework and conceptual interior design studies across Hyderabad residential, commercial, and office spaces.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Portfolio | Maheshwari Interiors",
+    description:
+      "Spaces with character — architectural interior design portfolio and conceptual studies by Maheshwari Interiors, Hyderabad.",
+    url: "/projects",
+    type: "website",
+  },
 };
 
-export default async function ProjectsPage() {
-  const projects = await contentRepo.portfolio.listPublishedProjects();
+interface ProjectsPageProps {
+  searchParams?: Promise<{ __dev_fixture?: string }>;
+}
+
+export default async function ProjectsPage({ searchParams }: ProjectsPageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : {};
+  const allowDevFixture =
+    process.env.NODE_ENV === "development" &&
+    resolvedSearchParams.__dev_fixture === "phase3b";
+
+  const [publishedProjects, galleryChapter, galleryAssets, mediaPool, materialPool] =
+    await Promise.all([
+      contentRepo.portfolio.listPublishedProjects(),
+      contentRepo.gallery.getGalleryChapter(),
+      contentRepo.media.listHomepageAssets("gallery"),
+      contentRepo.media.listMedia(),
+      contentRepo.catalogue.listMaterials(),
+    ]);
+
+  const activeProjects = allowDevFixture ? PORTFOLIO_TEST_FIXTURE_PROJECTS : publishedProjects;
+
+  const resolvedProjects = activeProjects.map((project) =>
+    resolveExhibitionProject(project, mediaPool, materialPool)
+  );
+
+  const assetById = new Map(galleryAssets.map((item) => [item.id, item]));
+  const conceptualStudies: ResolvedConceptualStudy[] = galleryChapter.studies
+    .filter((study) => study.published)
+    .map((study) => {
+      const asset = assetById.get(study.homepageAssetId);
+      return asset ? { study, asset } : null;
+    })
+    .filter((item): item is ResolvedConceptualStudy => Boolean(item));
 
   return (
-    <Section surface="ivory" spacing="spacious">
-      <div className="max-w-3xl space-y-8">
-        <div className="inline-flex items-center gap-3 border border-[var(--surface-border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium uppercase tracking-[0.14em]">
-          <span>Phase 3</span>
-          <span aria-hidden="true">/</span>
-          <code>/projects</code>
-        </div>
-        <EditorialHeading as="h1" scale="h1" eyebrow="Completed Work">
-          Architectural Portfolio
-        </EditorialHeading>
-        <p className="miw-measure text-base text-[var(--surface-fg-muted)]">
-          Published completed projects: <strong>{projects.length}</strong>. No sample or
-          fabricated residential/commercial projects are displayed. Once verified project
-          photography and room stories are approved by the client, Phase 3 will render the
-          filterable exhibition here.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <ActionLink href="/designs" variant="primary">
-            Explore Conceptual Catalogue Stub
-          </ActionLink>
-          <ActionLink href="/" variant="secondary">
-            Return Home
-          </ActionLink>
-        </div>
-      </div>
-    </Section>
+    <ProjectsExhibitionClient
+      projects={resolvedProjects}
+      conceptualStudies={conceptualStudies}
+      collectionDisclosure={galleryChapter.collectionDisclosure}
+      isFixturePreview={allowDevFixture}
+    />
   );
 }

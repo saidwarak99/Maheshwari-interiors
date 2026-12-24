@@ -49,10 +49,13 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
       "officeAddress",
     ]);
 
-    // Unapproved testimonials must never leak to public production queries
+    // Unapproved testimonials and unconfirmed stats must never leak to public queries
     expect(publishedTestimonials).toEqual([]);
     expect(previewTestimonials).toHaveLength(3);
     expect(previewTestimonials.every((t) => t.originalQuote.toLowerCase().includes("om"))).toBe(true);
+
+    const publishedStats = await contentRepo.business.listPublishedBusinessStats();
+    expect(publishedStats).toEqual([]);
   });
 
   it("exposes refined primary services, 8 showroom categories, 6 differentiators, and 4 process stages", async () => {
@@ -168,6 +171,8 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
 
     const verifiedClientApproved = {
       ...legacyUnconfirmed,
+      publicationStatus: "published" as const,
+      contentApprovalStatus: "approved" as const,
       sourceProvenance: {
         origin: "client-portfolio" as const,
         sourceUrl: null,
@@ -176,5 +181,11 @@ describe("Content Repositories (Phase 2A Business & Asset Integration)", () => {
       },
     };
     expect(isPublicVerifiedProject(verifiedClientApproved)).toBe(true);
+
+    const unapprovedContentProject = {
+      ...verifiedClientApproved,
+      contentApprovalStatus: "pending" as const,
+    };
+    expect(isPublicVerifiedProject(unapprovedContentProject)).toBe(false);
   });
 });

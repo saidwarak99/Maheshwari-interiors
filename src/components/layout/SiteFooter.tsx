@@ -17,77 +17,92 @@ export function SiteFooter({ business, navigation }: SiteFooterProps) {
       className="border-t border-[#F5F3EE]/12 bg-[var(--surface-bg)] text-[var(--surface-fg)]"
     >
       <div className="miw-container py-12 md:py-16 lg:py-20">
-        <div className="miw-grid items-start gap-y-8 md:gap-y-10">
-          <div className="col-span-4 space-y-4 md:col-span-8 md:space-y-6 lg:col-span-5">
-            <BrandMark variant="stacked" tone="light" className="max-w-[168px] md:max-w-[200px]" />
+        <div className="miw-grid items-start gap-y-10">
+          <div className="col-span-4 space-y-5 md:col-span-8 md:space-y-6 lg:col-span-5">
+            <BrandMark variant="stacked" tone="light" className="max-w-[184px] md:max-w-[216px]" />
             <p className="miw-measure text-sm leading-relaxed text-[var(--miw-mineral)]">
               {business.primaryTagline} {business.supportingHeadline}
             </p>
             <div className="border-l border-[var(--miw-border-dark)] pl-4 text-xs leading-relaxed text-[var(--miw-taupe)]">
               <p className="font-medium uppercase tracking-[0.12em] text-[var(--miw-ivory)]">
-                {business.brandName} · Formerly known as {business.formerBrandName}
+                {business.brandName} · Formerly {business.formerBrandName}
               </p>
-              <p className="mt-0.5 text-[var(--miw-mineral)]">
+              <p className="mt-1 text-[var(--miw-mineral)]">
                 {business.industry} · {business.serviceRegion}
               </p>
 
-              <ul className="mt-2.5 space-y-0.5">
+              <dl className="mt-3.5 space-y-2.5">
                 {phone.value ? (
-                  <li>
-                    <span className="text-[var(--miw-mineral)]">Phone: </span>
-                    <a
-                      href={phone.href ?? `tel:${phone.value.replace(/[^\d+]/g, "")}`}
-                      className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
-                    >
-                      {phone.value}
-                    </a>
-                    {secondaryPhone.value ? (
-                      <>
-                        <span className="mx-2 text-[var(--miw-taupe)]">/</span>
-                        <a
-                          href={
-                            secondaryPhone.href ??
-                            `tel:${secondaryPhone.value.replace(/[^\d+]/g, "")}`
-                          }
-                          className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
-                        >
-                          {secondaryPhone.value}
-                        </a>
-                      </>
-                    ) : null}
-                  </li>
+                  <div>
+                    <dt className="sr-only">Phone</dt>
+                    <dd className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--miw-taupe)]">
+                        Tel
+                      </span>
+                      <a
+                        href={phone.href ?? `tel:${phone.value.replace(/[^\d+]/g, "")}`}
+                        className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--miw-ivory)] underline underline-offset-4 md:min-h-[32px]"
+                      >
+                        {phone.value}
+                      </a>
+                      {secondaryPhone.value ? (
+                        <>
+                          <span className="text-[var(--miw-taupe)]">/</span>
+                          <a
+                            href={
+                              secondaryPhone.href ??
+                              `tel:${secondaryPhone.value.replace(/[^\d+]/g, "")}`
+                            }
+                            className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-[var(--miw-ivory)] underline underline-offset-4 md:min-h-[32px]"
+                          >
+                            {secondaryPhone.value}
+                          </a>
+                        </>
+                      ) : null}
+                    </dd>
+                  </div>
                 ) : null}
 
                 {email.value ? (
-                  <li>
-                    <span className="text-[var(--miw-mineral)]">Email: </span>
-                    <a
-                      href={email.href ?? `mailto:${email.value}`}
-                      className="inline-flex min-h-[44px] items-center text-[var(--miw-ivory)] underline underline-offset-4"
-                    >
-                      {email.value}
-                    </a>
-                  </li>
+                  <div>
+                    <dt className="sr-only">Email</dt>
+                    <dd className="flex flex-wrap items-center gap-x-2">
+                      <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--miw-taupe)]">
+                        Email
+                      </span>
+                      <a
+                        href={email.href ?? `mailto:${email.value}`}
+                        className="inline-flex min-h-[44px] items-center text-[13px] text-[var(--miw-ivory)] underline underline-offset-4 md:min-h-[32px]"
+                      >
+                        {email.value}
+                      </a>
+                    </dd>
+                  </div>
                 ) : null}
 
                 {officeAddress.value ? (
-                  <li className="pt-1 leading-relaxed text-[var(--miw-mineral)]">
-                    <span>{officeAddress.value}</span>
-                    {googleMapsUrl.value ? (
-                      <span className="ml-2">
-                        <a
-                          href={googleMapsUrl.value}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block whitespace-nowrap text-[var(--miw-ivory)] underline underline-offset-4"
-                        >
-                          Directions &rarr;
-                        </a>
-                      </span>
-                    ) : null}
-                  </li>
+                  <div className="pt-1">
+                    <dt className="text-[11px] uppercase tracking-[0.12em] text-[var(--miw-taupe)]">
+                      Studio
+                    </dt>
+                    <dd className="mt-1 leading-relaxed text-[var(--miw-mineral)]">
+                      <span>{officeAddress.value}</span>
+                      {googleMapsUrl.value ? (
+                        <span className="ml-2">
+                          <a
+                            href={googleMapsUrl.value}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block whitespace-nowrap text-[var(--miw-ivory)] underline underline-offset-4"
+                          >
+                            Directions &rarr;
+                          </a>
+                        </span>
+                      ) : null}
+                    </dd>
+                  </div>
                 ) : null}
-              </ul>
+              </dl>
             </div>
           </div>
 

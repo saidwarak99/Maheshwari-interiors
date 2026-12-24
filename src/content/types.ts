@@ -257,24 +257,39 @@ export interface PortfolioSourceProvenance {
   clientConfirmed: boolean;
 }
 
+export type ProjectPublicationStatus = "draft" | "published" | "archived";
+
+export type ProjectContentApprovalStatus = "pending" | "approved" | "rejected";
+
+export interface ProjectSeoMetadata {
+  title: string | null;
+  description: string | null;
+}
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
   summary: string;
+  shortDescription: string;
   category: ProjectCategory;
   featured: boolean;
   editorialNarrative: string[];
   rooms: ProjectRoom[];
   spatialChapters: ProjectSpatialChapter[];
   heroMediaId: string | null;
+  mobileCoverMediaId: string | null;
   galleryMediaIds: string[];
   mediaIds: string[];
   materialIds: string[];
+  imageCaptions: Record<string, string>;
   relatedProjectSlugs: string[];
   locationNote: string | null;
   verifiedMetadata: ProjectVerifiedMetadata;
   sourceProvenance: PortfolioSourceProvenance;
+  seo: ProjectSeoMetadata;
+  publicationStatus: ProjectPublicationStatus;
+  contentApprovalStatus: ProjectContentApprovalStatus;
   verified: boolean;
   published: boolean;
   status: VerificationStatus;

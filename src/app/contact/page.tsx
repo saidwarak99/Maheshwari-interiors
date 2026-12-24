@@ -72,7 +72,7 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
                   >
-                    WhatsApp Primary ({whatsapp.value}) &rarr;
+                    Chat with us on WhatsApp ({whatsapp.value}) &rarr;
                   </a>
                 ) : null}
 
@@ -83,7 +83,7 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
                   >
-                    WhatsApp Secondary ({secondaryWhatsapp.value}) &rarr;
+                    Alternative WhatsApp contact ({secondaryWhatsapp.value}) &rarr;
                   </a>
                 ) : null}
               </div>

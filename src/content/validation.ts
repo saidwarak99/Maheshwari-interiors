@@ -93,8 +93,11 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
 
   for (const project of bundle.projects) {
     if (
-      project.published &&
+      (project.published || project.publicationStatus === "published") &&
       (!project.verified ||
+        !project.published ||
+        project.publicationStatus !== "published" ||
+        project.contentApprovalStatus !== "approved" ||
         !project.sourceProvenance.clientConfirmed ||
         project.sourceProvenance.verificationState !== "verified-client-approved")
     ) {
@@ -107,6 +110,12 @@ export function validateContentBundle(bundle: ContentBundle): ValidationIssue[] 
       issues.push({
         scope: "projects",
         message: `Unknown heroMediaId "${project.heroMediaId}" on project "${project.slug}".`,
+      });
+    }
+    if (project.mobileCoverMediaId && !mediaIds.has(project.mobileCoverMediaId)) {
+      issues.push({
+        scope: "projects",
+        message: `Unknown mobileCoverMediaId "${project.mobileCoverMediaId}" on project "${project.slug}".`,
       });
     }
     for (const mId of project.galleryMediaIds) {

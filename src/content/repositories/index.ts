@@ -10,4 +10,8 @@ export type {
   TestimonialsRepository,
 } from "./contracts";
 
-export { isPublicVerifiedProject, localContentRepositories as contentRepo } from "./local";
+export {
+  isPublicVerifiedProject,
+  isStatApprovedForPublic,
+  localContentRepositories as contentRepo,
+} from "./local";

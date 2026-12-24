@@ -4,6 +4,7 @@ import { GALLERY_CHAPTER_CONTENT } from "@content/data/gallery";
 import { HOMEPAGE_ASSET_CONFIG } from "@content/data/homepageAssets";
 import { DETAILS_CHAPTER_CONTENT } from "@content/data/materials";
 import { MEDIA_ASSETS } from "@content/data/media";
+import { PORTFOLIO_TEST_FIXTURE_PROJECTS } from "@content/data/portfolioTestFixture";
 import { PROJECTS_DATA } from "@content/data/projects";
 import { ROOMS_CHAPTER_CONTENT } from "@content/data/rooms";
 import { LIVING_STUDIO_SCENES, SERVICES_DATA } from "@content/data/services";
@@ -193,5 +194,23 @@ describe("Local Content Integrity & Validation", () => {
     expect(projectIssues.some((m) => m.includes("published without verification"))).toBe(true);
     expect(projectIssues.some((m) => m.includes("Unknown heroMediaId"))).toBe(true);
     expect(projectIssues.some((m) => m.includes("Unknown roomCategoryId"))).toBe(true);
+  });
+
+  it("validates isolated Phase 3B test fixtures against content integrity while keeping them out of production PROJECTS_DATA", () => {
+    const issues = validateContentBundle({
+      media: MEDIA_ASSETS,
+      roomCategories: ROOM_CATEGORIES,
+      designStyles: DESIGN_STYLES,
+      materials: MATERIAL_SPECS,
+      projects: PORTFOLIO_TEST_FIXTURE_PROJECTS,
+      designs: DESIGNS_DATA,
+      services: SERVICES_DATA,
+      scenes: LIVING_STUDIO_SCENES,
+    });
+
+    expect(issues).toEqual([]);
+    const fixtureIds = new Set(PORTFOLIO_TEST_FIXTURE_PROJECTS.map((p) => p.id));
+    expect(PROJECTS_DATA.some((p) => fixtureIds.has(p.id))).toBe(false);
+    expect(PORTFOLIO_TEST_FIXTURE_PROJECTS.every((p) => !p.published && !p.verified)).toBe(true);
   });
 });

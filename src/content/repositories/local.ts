@@ -13,13 +13,15 @@ import { STUDIO_CHAPTER_CONTENT } from "../data/studio";
 import { DESIGN_STYLES, MATERIAL_SPECS, ROOM_CATEGORIES } from "../data/taxonomy";
 import { CLIENT_TESTIMONIALS_ARCHIVE } from "../data/testimonials";
 import { YOUR_SPACE_CHAPTER_CONTENT } from "../data/yourSpace";
-import type { HomepageChapterId, Project, ProjectCategory } from "../types";
+import type { BusinessInfo, HomepageChapterId, Project, ProjectCategory } from "../types";
 import type { ContentRepositories, DesignQuery } from "./contracts";
 
 export function isPublicVerifiedProject(project: Project): boolean {
   return (
     project.verified === true &&
     project.published === true &&
+    project.publicationStatus === "published" &&
+    project.contentApprovalStatus === "approved" &&
     project.sourceProvenance.clientConfirmed === true &&
     project.sourceProvenance.verificationState === "verified-client-approved"
   );
@@ -29,6 +31,10 @@ function normalize(value: string): string {
   return value.trim().toLowerCase();
 }
 
+export function isStatApprovedForPublic(stat: BusinessInfo["businessStats"][number]): boolean {
+  return stat.clientConfirmed === true && stat.status === "verified";
+}
+
 export const localContentRepositories: ContentRepositories = {
   business: {
     async getBusinessInfo() {
@@ -36,6 +42,9 @@ export const localContentRepositories: ContentRepositories = {
     },
     async getNavigation() {
       return NAVIGATION_CONFIG;
+    },
+    async listPublishedBusinessStats() {
+      return BUSINESS_INFO.businessStats.filter(isStatApprovedForPublic);
     },
   },
 
@@ -234,6 +243,9 @@ export const localContentRepositories: ContentRepositories = {
       return CLIENT_TESTIMONIALS_ARCHIVE.filter((t) => Boolean(t.published) && Boolean(t.clientConfirmed));
     },
     async listPendingPreviewTestimonials() {
+      if (process.env.NODE_ENV === "production") {
+        return [];
+      }
       return CLIENT_TESTIMONIALS_ARCHIVE;
     },
   },

@@ -47,7 +47,7 @@ describe("Phase 2I — Unified Homepage Integration & Layout Contracts", () => {
     expect(headerSrc).toContain('bg-[#DDD8CF]');
 
     expect(globalsSrc).toContain("scroll-padding-top");
-    expect(footerSrc).toContain("max-w-[168px]");
+    expect(footerSrc).toContain("max-w-[184px] md:max-w-[216px]");
     expect(footerSrc).toContain("min-[350px]:grid-cols-2");
   });
 

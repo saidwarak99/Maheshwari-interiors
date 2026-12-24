@@ -8,9 +8,10 @@ export const metadata = {
 };
 
 export default async function StudioPage() {
-  const [business, studio] = await Promise.all([
+  const [business, studio, publishedStats] = await Promise.all([
     contentRepo.business.getBusinessInfo(),
     contentRepo.studio.getStudioChapter(),
+    contentRepo.business.listPublishedBusinessStats(),
   ]);
 
   return (
@@ -38,20 +39,22 @@ export default async function StudioPage() {
           </blockquote>
         </div>
 
-        <div className="space-y-4 border-y border-[var(--surface-border)] py-8">
-          <p className="miw-eyebrow">Practice Footprint · Pending Final Confirmation</p>
-          <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-            {business.businessStats.map((stat) => (
-              <div key={stat.id}>
-                <dt className="text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)]">
-                  {stat.label}
-                </dt>
-                <dd className="mt-1 font-serif text-4xl text-[var(--surface-fg)]">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="text-xs text-[var(--surface-fg-muted)]">{studio.statsDisclosure}</p>
-        </div>
+        {publishedStats.length > 0 ? (
+          <div className="space-y-4 border-y border-[var(--surface-border)] py-8">
+            <p className="miw-eyebrow">Practice Footprint</p>
+            <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+              {publishedStats.map((stat) => (
+                <div key={stat.id}>
+                  <dt className="text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)]">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-1 font-serif text-4xl text-[var(--surface-fg)]">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs text-[var(--surface-fg-muted)]">{studio.statsDisclosure}</p>
+          </div>
+        ) : null}
 
         <div className="space-y-6">
           <EditorialHeading as="h2" scale="h2" eyebrow="Practice Values">

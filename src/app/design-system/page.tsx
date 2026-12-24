@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { BrandMark } from "@components/brand/BrandMark";
 import { contentRepo } from "@content/repositories";
 import {
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
 };
 
 export default async function DesignSystemPreviewPage() {
+  if (process.env.NODE_ENV === "production") {
+    notFound();
+  }
+
   const pendingTestimonials = await contentRepo.testimonials.listPendingPreviewTestimonials();
   const paletteEntries = Object.values(PALETTE);
   const contrastPairs = Object.values(SEMANTIC_TEXT_ACCESSIBILITY).map((pair) => ({

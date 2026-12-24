@@ -13,6 +13,8 @@ export const PROJECTS_DATA: Project[] = [
     title: "Development Placeholder Residence (Unverified)",
     summary:
       "Internal development schema fixture only. Excluded from public portfolio output until real client project photography and approvals are provided.",
+    shortDescription:
+      "Internal development schema fixture pending authentic client photography.",
     category: "residential",
     featured: false,
     editorialNarrative: [
@@ -43,9 +45,11 @@ export const PROJECTS_DATA: Project[] = [
       },
     ],
     heroMediaId: "media-placeholder-threshold",
+    mobileCoverMediaId: null,
     galleryMediaIds: ["media-placeholder-threshold"],
     mediaIds: ["media-placeholder-threshold"],
     materialIds: ["mat-limewash", "mat-charred-timber"],
+    imageCaptions: {},
     relatedProjectSlugs: [],
     locationNote: null,
     verifiedMetadata: {
@@ -62,6 +66,12 @@ export const PROJECTS_DATA: Project[] = [
       verificationState: "dev-placeholder-excluded",
       clientConfirmed: false,
     },
+    seo: {
+      title: null,
+      description: null,
+    },
+    publicationStatus: "draft",
+    contentApprovalStatus: "pending",
     verified: false,
     published: false,
     status: "placeholder-dev",
