@@ -17,8 +17,8 @@ export function useLivingStudioState() {
       setCapability(detectStudioCapability());
       if (typeof window !== "undefined") {
         const params = new URLSearchParams(window.location.search);
-        const isInspectQuery = params.get("inspect") === "1";
-        setAllowDevInspector(process.env.NODE_ENV !== "production" || isInspectQuery);
+        // Never expose dev-only controls on public production builds
+        setAllowDevInspector(process.env.NODE_ENV !== "production");
         setIsCleanCapture(params.get("capture") === "1");
       }
     });

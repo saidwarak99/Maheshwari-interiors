@@ -131,10 +131,10 @@ export function AtelierSection({ content, asset }: AtelierSectionProps) {
         const frame = portalFrameRef.current;
         if (!frame) return;
 
-        // Frame opens smoothly as chapter enters viewport center
+        // Doorway-inspired threshold mask expanding seamlessly into full pavilion width
         gsap.fromTo(
           frame,
-          { clipPath: "inset(4% 11% 4% 11%)", scale: 0.93 },
+          { clipPath: "inset(6% 24% 6% 24%)", scale: 0.94 },
           {
             clipPath: "inset(0% 0% 0% 0%)",
             scale: 1,
@@ -254,9 +254,9 @@ export function AtelierSection({ content, asset }: AtelierSectionProps) {
       data-chapter="atelier"
       data-surface="mineral"
       aria-labelledby="atelier-heading"
-      className="w-full border-t border-[#BEB7A9] bg-[#DDD8CF] py-16 text-[#151513] md:py-24 lg:py-28"
+      className="w-full border-t border-[#BEB7A9] bg-[#DDD8CF] py-14 text-[#151513] md:py-20 lg:py-24"
     >
-      <div className="miw-container space-y-8 md:space-y-12 lg:space-y-14">
+      <div className="miw-container space-y-7 md:space-y-10 lg:space-y-12">
         {/* Chapter Metadata & Divider */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#BEB7A9] pt-4">
           <p className="miw-eyebrow text-[#4A4841]">{content.chapterLabel}</p>
@@ -349,17 +349,14 @@ export function AtelierSection({ content, asset }: AtelierSectionProps) {
           </div>
         </div>
 
-        {/* Concise Status Caption & Prominent Living Studio Entry CTA */}
+        {/* Discreet Conceptual Visualization Disclosure & Living Studio Entry CTA */}
         <div
           ref={copyRowRef}
-          className="miw-grid items-center gap-y-5 border-t border-[#BEB7A9] pt-6 md:pt-8"
+          className="miw-grid items-center gap-y-4 border-t border-[#BEB7A9] pt-5 md:pt-7"
         >
-          <div className="col-span-4 space-y-1.5 md:col-span-5 lg:col-span-6">
-            <p className="text-xs font-medium leading-relaxed text-[#35332F]">
+          <div className="col-span-4 md:col-span-5 lg:col-span-6">
+            <p className="text-xs tracking-[0.06em] text-[#4A4841]">
               {content.previewStatusNote}
-            </p>
-            <p className="text-xs leading-relaxed text-[#4A4841]">
-              {content.imageCaption}
             </p>
           </div>
 

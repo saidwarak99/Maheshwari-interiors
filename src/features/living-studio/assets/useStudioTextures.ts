@@ -80,12 +80,12 @@ export function useStudioTextures(anisotropy = 4): StudioPbrSet {
 
   const configured = useMemo<StudioPbrSet>(() => {
     return {
-      travertine: configureSet(rawTravertine, 5.5, 4.0, anisotropy),
-      plaster: configureSet(rawPlaster, 3.0, 2.0, anisotropy),
+      travertine: configureSet(rawTravertine, 2.2, 2.2, anisotropy),
+      plaster: configureSet(rawPlaster, 1.8, 1.8, anisotropy),
       naturalOak: configureSet(rawOak, 2.0, 1.4, anisotropy),
       smokedWalnut: configureSet(rawWalnut, 1.8, 2.4, anisotropy),
-      oatmealLinen: configureSet(rawLinen, 3.5, 3.5, anisotropy),
-      rugLinen: configureSet(rawLinen, 6.0, 5.0, anisotropy),
+      oatmealLinen: configureSet(rawLinen, 3.2, 3.2, anisotropy),
+      rugLinen: configureSet(rawLinen, 6.5, 5.2, anisotropy),
     };
   }, [rawTravertine, rawPlaster, rawOak, rawWalnut, rawLinen, anisotropy]);
 

@@ -203,35 +203,43 @@ function SceneContent({
 
   return (
     <group ref={rootGroupRef}>
-      {/* Verified CC0 Poly Haven Daylight Interior HDRI IBL */}
-      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.58} />
+      {/* Calibrated CC0 Poly Haven Daylight Interior HDRI IBL (prevents washed-out blowout) */}
+      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.36} />
 
-      {/* Warm natural grazing daylight through North curtain glazing */}
+      {/* Crisp grazing warm daylight casting pergola & mullion shadows across honed stone */}
       <directionalLight
-        position={[-2.4, 4.6, -6.5]}
-        intensity={2.15}
-        color="#FFF5E6"
+        position={[-2.6, 4.4, -7.2]}
+        intensity={2.45}
+        color="#FFF1DC"
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-bias={-0.0004}
-        shadow-camera-left={-6.5}
-        shadow-camera-right={6.5}
-        shadow-camera-top={5.5}
-        shadow-camera-bottom={-5.5}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0003}
+        shadow-normalBias={0.02}
+        shadow-camera-left={-6.8}
+        shadow-camera-right={6.8}
+        shadow-camera-top={5.8}
+        shadow-camera-bottom={-5.8}
         shadow-camera-near={1.0}
-        shadow-camera-far={18.0}
+        shadow-camera-far={20.0}
       />
 
-      {/* Soft warm bounce fill preventing crushed shadows */}
-      <hemisphereLight args={["#F5F3EE", "#CEC5B4", 0.52]} />
+      {/* Restrained architectural bounce preserve natural light-to-shadow falloff */}
+      <hemisphereLight args={["#F5F2EB", "#9E9587", 0.34]} />
 
-      {/* Overhead dining pendant warm accent tracking synchronized Dining Ensemble */}
+      {/* Warm opal pendant downlight & indirect Zone 04 recessed glow */}
       <pointLight
         position={[diningPos[0], 1.98, diningPos[2]]}
-        intensity={1.0}
-        distance={4.8}
+        intensity={1.35}
+        distance={5.4}
         decay={2}
-        color="#FFE4BE"
+        color="#FFE0B2"
+      />
+      <pointLight
+        position={[5.15, 1.55, -0.45]}
+        intensity={0.55}
+        distance={3.6}
+        decay={2}
+        color="#FFD699"
       />
 
       <ArchitecturalShell

@@ -28,31 +28,67 @@ export function HotspotProjector({
   activeStopHotspotIds,
   pinsContainerRef,
 }: HotspotProjectorProps) {
-  const vec = useMemo(() => new THREE.Vector3(), []);
+  const mathRef = useRef<{
+    vec: THREE.Vector3;
+    dir: THREE.Vector3;
+    anchorVec: THREE.Vector3;
+    raycaster: THREE.Raycaster;
+  } | null>(null);
   const activeSet = useMemo(() => new Set(activeStopHotspotIds), [activeStopHotspotIds]);
   const lastCache = useRef<Record<string, string>>({});
 
-  useFrame(({ camera, size }) => {
+  useFrame(({ camera, size, scene }) => {
     const container = pinsContainerRef.current;
     if (!container) return;
+    if (!mathRef.current) {
+      mathRef.current = {
+        vec: new THREE.Vector3(),
+        dir: new THREE.Vector3(),
+        anchorVec: new THREE.Vector3(),
+        raycaster: new THREE.Raycaster(),
+      };
+    }
+    const { vec, dir, anchorVec, raycaster } = mathRef.current;
 
     for (const spot of hotspots) {
       const el = container.querySelector<HTMLElement>(`[data-hotspot-pin="${spot.id}"]`);
       if (!el) continue;
 
-      vec.set(spot.anchor[0], spot.anchor[1], spot.anchor[2]);
-      vec.project(camera);
+      anchorVec.set(spot.anchor[0], spot.anchor[1], spot.anchor[2]);
+      vec.copy(anchorVec).project(camera);
 
-      // Show only hotspots in front of camera, cleanly inside central safe zone (away from top/bottom HUD)
+      // Show only hotspots in front of camera cleanly inside central safe viewport
       const isInFront = vec.z >= -1 && vec.z <= 1;
       const x = (vec.x * 0.5 + 0.5) * size.width;
       const y = (-vec.y * 0.5 + 0.5) * size.height;
-      const inSafeViewport =
+      let inSafeViewport =
         isInFront &&
         x >= 36 &&
         x <= size.width - 36 &&
         y >= 84 &&
         y <= size.height - 108;
+
+      // Respect wall & solid furniture occlusion cleanly using targeted raycasting
+      if (inSafeViewport) {
+        dir.copy(anchorVec).sub(camera.position);
+        const targetDist = dir.length();
+        if (targetDist > 0.25) {
+          dir.normalize();
+          raycaster.set(camera.position, dir);
+          raycaster.far = targetDist - 0.12;
+          const hits = raycaster.intersectObjects(scene.children, true);
+          const occluded = hits.some((h) => {
+            const name = h.object.name || "";
+            if (name === "north-architectural-glass" || name === "composer-floor-drag-plane" || name.startsWith("selection-ring")) {
+              return false;
+            }
+            return h.distance < targetDist - 0.28;
+          });
+          if (occluded) {
+            inSafeViewport = false;
+          }
+        }
+      }
 
       const isFeaturedInStop = activeSet.has(spot.id);
       const nextDisplay = inSafeViewport ? "inline-flex" : "none";

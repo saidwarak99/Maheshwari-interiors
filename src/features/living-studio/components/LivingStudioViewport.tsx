@@ -335,7 +335,7 @@ export default function LivingStudioViewport({
   const handleCreated = useCallback(({ gl }: { gl: THREE.WebGLRenderer }) => {
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 0.96;
+    gl.toneMappingExposure = 0.88;
     setRendererInstance(gl);
   }, []);
 

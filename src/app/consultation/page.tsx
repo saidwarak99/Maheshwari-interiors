@@ -8,6 +8,7 @@ import {
   resolveConsultationSceneContext,
 } from "@features/consultation";
 import { CopyConsultationButton } from "@features/consultation/CopyConsultationButton";
+import { GUIDED_CAMERA_STOPS } from "@features/living-studio/config/sceneConfig";
 import { getPublicEnv } from "@lib/env";
 
 export const metadata = {
@@ -62,6 +63,12 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
       ) ?? null
     : null;
   const matchedSceneContext = resolveConsultationSceneContext(sceneToken, stopToken, scenes);
+  const matchedViewpointMedia = matchedSceneContext?.stop
+    ? GUIDED_CAMERA_STOPS.find((s) => s.id === matchedSceneContext.stop?.id)?.fallbackImageSrc ??
+      "/images/studio/atelier-studio-04-overview-1344w.webp"
+    : matchedSceneContext
+      ? "/images/studio/atelier-studio-04-overview-1344w.webp"
+      : null;
 
   const { publicSiteOrigin } = getPublicEnv();
   const consultationMessage = buildCatalogueConsultationMessage({
@@ -113,38 +120,45 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
             Collection focus: {matchedCollection.name}
           </p>
         ) : matchedSceneContext ? (
-          <div className="space-y-1 border-l-2 border-[#A49B8C] pl-4">
-            <p className="miw-eyebrow">Referenced Living Studio Viewpoint</p>
-            <p className="font-serif text-xl text-[var(--surface-fg)]">
-              {matchedSceneContext.stop
-                ? `${matchedSceneContext.stop.stepNumber ? `${matchedSceneContext.stop.stepNumber} · ` : ""}${matchedSceneContext.stop.label}`
-                : matchedSceneContext.scene.title}
-            </p>
-            <Link
-              href="/living-studio"
-              className="inline-block text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)] underline decoration-[#A49B8C] underline-offset-4 hover:text-[var(--surface-fg)]"
-            >
-              Return to Living Studio &rarr;
-            </Link>
+          <div className="flex flex-col gap-4 border-l-2 border-[#A49B8C] pl-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="miw-eyebrow">Referenced Living Studio Viewpoint</p>
+              <p className="font-serif text-xl text-[var(--surface-fg)]">
+                {matchedSceneContext.stop
+                  ? `${matchedSceneContext.stop.stepNumber ? `${matchedSceneContext.stop.stepNumber} · ` : ""}${matchedSceneContext.stop.label}`
+                  : matchedSceneContext.scene.title}
+              </p>
+              <Link
+                href="/living-studio"
+                className="inline-block text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)] underline decoration-[#A49B8C] underline-offset-4 hover:text-[var(--surface-fg)]"
+              >
+                Return to Living Studio &rarr;
+              </Link>
+            </div>
+            {matchedViewpointMedia ? (
+              <div className="w-full max-w-[180px] overflow-hidden border border-[var(--surface-border)] bg-[#201F1C]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={matchedViewpointMedia}
+                  alt={
+                    matchedSceneContext.stop
+                      ? `${matchedSceneContext.stop.label} conceptual reference thumbnail`
+                      : "Living Studio conceptual reference thumbnail"
+                  }
+                  width={360}
+                  height={202}
+                  className="aspect-[16/9] h-full w-full object-cover"
+                />
+              </div>
+            ) : null}
           </div>
         ) : null}
 
         <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">
-          Start a conversation with {business.brandName} about your residence, commercial space, or
-          workplace in {business.serviceRegion}. Opening WhatsApp or email prepares a draft message
-          in your chosen application for your review before sending&mdash;no enquiries are sent or
-          stored on a server automatically.
+          Share your spatial vision with {business.brandName} in {business.serviceRegion}.
+          Selecting WhatsApp or email prepares an editable draft for your review&mdash;no enquiries
+          are sent or stored automatically.
         </p>
-
-        <div className="space-y-4 border-y border-[var(--surface-border)] py-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="miw-eyebrow">Prepared Message Preview</p>
-            <CopyConsultationButton message={consultationMessage} />
-          </div>
-          <p className="break-words [overflow-wrap:anywhere] whitespace-pre-line font-sans text-sm leading-relaxed text-[var(--surface-fg)] md:text-base">
-            {consultationMessage}
-          </p>
-        </div>
 
         <div className="flex flex-wrap gap-4">
           {primaryWaHref && whatsapp.value ? (
@@ -183,6 +197,16 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
               Email ({email.value}) &rarr;
             </a>
           ) : null}
+        </div>
+
+        <div className="space-y-4 border-y border-[var(--surface-border)] py-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="miw-eyebrow">Prepared Message Preview</p>
+            <CopyConsultationButton message={consultationMessage} />
+          </div>
+          <p className="break-words [overflow-wrap:anywhere] whitespace-pre-line font-sans text-sm leading-relaxed text-[var(--surface-fg)] md:text-base">
+            {consultationMessage}
+          </p>
         </div>
 
         <div className="space-y-2 text-sm text-[var(--surface-fg-muted)]">
