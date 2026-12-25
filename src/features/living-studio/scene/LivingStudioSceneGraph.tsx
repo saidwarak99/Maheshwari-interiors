@@ -1,9 +1,10 @@
 "use client";
 
-import { ContactShadows, Environment } from "@react-three/drei";
+import { Environment } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { Suspense, useEffect, useRef, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
+import { HorizontalBlurShader, VerticalBlurShader } from "three-stdlib";
 import { HeroFurnitureEnsemble } from "../assets/HeroAssets";
 import { useStudioTextures } from "../assets/useStudioTextures";
 import {
@@ -55,6 +56,187 @@ export interface LivingStudioSceneGraphProps {
   onDraggingChange?: (dragging: boolean) => void;
   onUserInterrupt?: () => void;
   onTelemetry?: (stats: RenderTelemetry) => void;
+}
+
+interface ContactShadowBundle {
+  rt: THREE.WebGLRenderTarget;
+  rtBlur: THREE.WebGLRenderTarget;
+  planeGeo: THREE.PlaneGeometry;
+  blurMesh: THREE.Mesh;
+  depthMat: THREE.MeshDepthMaterial;
+  hBlurMat: THREE.ShaderMaterial;
+  vBlurMat: THREE.ShaderMaterial;
+}
+
+function executeContactShadowBake(
+  scene: THREE.Scene,
+  gl: THREE.WebGLRenderer,
+  cam: THREE.OrthographicCamera,
+  group: THREE.Group,
+  bundle: ContactShadowBundle,
+  blur: number
+) {
+  const prevBg = scene.background;
+  const prevMat = scene.overrideMaterial;
+
+  group.visible = false;
+  scene.background = null;
+  scene.overrideMaterial = bundle.depthMat;
+
+  gl.setRenderTarget(bundle.rt);
+  gl.render(scene, cam);
+
+  const runPass = (amount: number) => {
+    bundle.blurMesh.visible = true;
+    bundle.blurMesh.material = bundle.hBlurMat;
+    if (bundle.hBlurMat.uniforms.tDiffuse) {
+      bundle.hBlurMat.uniforms.tDiffuse.value = bundle.rt.texture;
+    }
+    if (bundle.hBlurMat.uniforms.h) {
+      bundle.hBlurMat.uniforms.h.value = amount / 256;
+    }
+    gl.setRenderTarget(bundle.rtBlur);
+    gl.render(bundle.blurMesh, cam);
+
+    bundle.blurMesh.material = bundle.vBlurMat;
+    if (bundle.vBlurMat.uniforms.tDiffuse) {
+      bundle.vBlurMat.uniforms.tDiffuse.value = bundle.rtBlur.texture;
+    }
+    if (bundle.vBlurMat.uniforms.v) {
+      bundle.vBlurMat.uniforms.v.value = amount / 256;
+    }
+    gl.setRenderTarget(bundle.rt);
+    gl.render(bundle.blurMesh, cam);
+    bundle.blurMesh.visible = false;
+  };
+
+  runPass(blur);
+  runPass(blur * 0.4);
+
+  gl.setRenderTarget(null);
+  group.visible = true;
+  scene.overrideMaterial = prevMat;
+  scene.background = prevBg;
+}
+
+/**
+ * Single-FBO debounced ContactShadows that preserves one WebGLRenderTarget pair across the
+ * lifetime of the scene and re-bakes once after furniture placement or reset settles.
+ */
+function DynamicContactShadows({
+  sceneRevision,
+  scale = [12, 9],
+  opacity = 0.38,
+  blur = 2.2,
+  far = 1.25,
+  resolution = 512,
+  color = "#231F19",
+  position = [0, 0.002, 0],
+}: {
+  sceneRevision: number;
+  scale?: [number, number];
+  opacity?: number;
+  blur?: number;
+  far?: number;
+  resolution?: number;
+  color?: string;
+  position?: [number, number, number];
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+  const shadowCamera = useRef<THREE.OrthographicCamera>(null);
+  const invalidate = useThree((s) => s.invalidate);
+
+  const bakePendingRef = useRef(true);
+  const lastSeqRef = useRef(sceneRevision);
+
+  const width = scale[0];
+  const height = scale[1];
+
+  const resources = useMemo<ContactShadowBundle>(() => {
+    const rt = new THREE.WebGLRenderTarget(resolution, resolution);
+    const rtBlur = new THREE.WebGLRenderTarget(resolution, resolution);
+    rt.texture.generateMipmaps = false;
+    rtBlur.texture.generateMipmaps = false;
+
+    const planeGeo = new THREE.PlaneGeometry(width, height).rotateX(Math.PI / 2);
+    const blurMesh = new THREE.Mesh(planeGeo);
+
+    const depthMat = new THREE.MeshDepthMaterial();
+    depthMat.depthTest = false;
+    depthMat.depthWrite = false;
+    depthMat.onBeforeCompile = (shader) => {
+      shader.uniforms = {
+        ...shader.uniforms,
+        ucolor: { value: new THREE.Color(color) },
+      };
+      shader.fragmentShader = shader.fragmentShader
+        .replace("void main() {", "uniform vec3 ucolor;\nvoid main() {")
+        .replace(
+          "vec4( vec3( 1.0 - fragCoordZ ), opacity );",
+          "vec4( ucolor * fragCoordZ * 2.0, ( 1.0 - fragCoordZ ) * 1.0 );"
+        );
+    };
+
+    const hBlurMat = new THREE.ShaderMaterial(HorizontalBlurShader);
+    const vBlurMat = new THREE.ShaderMaterial(VerticalBlurShader);
+    hBlurMat.depthTest = false;
+    vBlurMat.depthTest = false;
+
+    return { rt, rtBlur, planeGeo, blurMesh, depthMat, hBlurMat, vBlurMat };
+  }, [resolution, width, height, color]);
+
+  const bundleRef = useRef(resources);
+  useEffect(() => {
+    bundleRef.current = resources;
+  }, [resources]);
+
+  useEffect(() => {
+    return () => {
+      resources.rt.dispose();
+      resources.rtBlur.dispose();
+      resources.planeGeo.dispose();
+      resources.depthMat.dispose();
+      resources.hBlurMat.dispose();
+      resources.vBlurMat.dispose();
+    };
+  }, [resources]);
+
+  useEffect(() => {
+    if (lastSeqRef.current === sceneRevision) return;
+    lastSeqRef.current = sceneRevision;
+    const timer = window.setTimeout(() => {
+      bakePendingRef.current = true;
+      invalidate();
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [sceneRevision, invalidate]);
+
+  useFrame((state) => {
+    const cam = shadowCamera.current;
+    const group = groupRef.current;
+    if (!cam || !group || !bakePendingRef.current) return;
+
+    bakePendingRef.current = false;
+    executeContactShadowBake(state.scene, state.gl, cam, group, bundleRef.current, blur);
+    state.invalidate();
+  });
+
+  return (
+    <group ref={groupRef} rotation-x={Math.PI / 2} position={position}>
+      <mesh geometry={resources.planeGeo} scale={[1, -1, 1]} rotation={[-Math.PI / 2, 0, 0]}>
+        <meshBasicMaterial
+          transparent
+          map={resources.rt.texture}
+          opacity={opacity}
+          depthWrite={false}
+        />
+      </mesh>
+      <orthographicCamera
+        ref={shadowCamera}
+        args={[-width / 2, width / 2, height / 2, -height / 2, 0, far]}
+      />
+    </group>
+  );
 }
 
 function ShadowMapStabilizer({ sceneRevision }: { sceneRevision: number }) {
@@ -243,13 +425,13 @@ function SceneContent({
   return (
     <group ref={rootGroupRef}>
       {/* Calibrated CC0 Poly Haven Daylight Interior HDRI IBL */}
-      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.34} />
+      <Environment files={STUDIO_RUNTIME_ASSETS.environmentHdr} environmentIntensity={0.44} />
 
-      {/* Soft-edged architectural grazing daylight through courtyard pergola */}
+      {/* Warm grazing architectural daylight casting soft pergola & mullion relief */}
       <directionalLight
         position={[-2.6, 4.4, -7.2]}
-        intensity={2.35}
-        color="#FFF3E0"
+        intensity={2.75}
+        color="#FFF2DC"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-radius={3.5}
@@ -263,19 +445,18 @@ function SceneContent({
         shadow-camera-far={20.0}
       />
 
-      {/* Restrained architectural bounce preserving light-to-shadow depth */}
-      <hemisphereLight args={["#F5F2EB", "#9A9183", 0.34]} />
+      {/* Balanced warm ivory bounce preserving light-to-shadow spatial depth */}
+      <hemisphereLight args={["#FBF8F2", "#A99E8D", 0.44]} />
 
-      {/* Static single-frame ContactShadows grounding all furniture legs & plinths onto stone */}
-      <ContactShadows
-        key={`contact-${sceneRevision}`}
-        frames={1}
-        resolution={512}
-        opacity={0.34}
-        blur={2.4}
-        far={1.25}
+      {/* Zero-leak single-FBO debounced ContactShadows grounding all movable & fixed furniture */}
+      <DynamicContactShadows
+        sceneRevision={sceneRevision}
         scale={[12, 9]}
         position={[0, 0.002, 0]}
+        opacity={0.38}
+        blur={2.2}
+        far={1.25}
+        resolution={512}
         color="#231F19"
       />
 

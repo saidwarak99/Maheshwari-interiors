@@ -12,6 +12,37 @@ interface SculptOptions {
   tiltSlope?: number;
 }
 
+function smoothPositionNormals(geo: THREE.BufferGeometry) {
+  geo.computeVertexNormals();
+  const posAttr = geo.getAttribute("position");
+  const normAttr = geo.getAttribute("normal");
+  const accum = new Map<string, [number, number, number]>();
+
+  for (let i = 0; i < posAttr.count; i++) {
+    const key = `${posAttr.getX(i).toFixed(4)}_${posAttr.getY(i).toFixed(4)}_${posAttr.getZ(i).toFixed(4)}`;
+    const entry = accum.get(key);
+    const nx = normAttr.getX(i);
+    const ny = normAttr.getY(i);
+    const nz = normAttr.getZ(i);
+    if (entry) {
+      entry[0] += nx;
+      entry[1] += ny;
+      entry[2] += nz;
+    } else {
+      accum.set(key, [nx, ny, nz]);
+    }
+  }
+
+  for (let i = 0; i < posAttr.count; i++) {
+    const key = `${posAttr.getX(i).toFixed(4)}_${posAttr.getY(i).toFixed(4)}_${posAttr.getZ(i).toFixed(4)}`;
+    const sum = accum.get(key);
+    if (!sum) continue;
+    const len = Math.hypot(sum[0], sum[1], sum[2]) || 1;
+    normAttr.setXYZ(i, sum[0] / len, sum[1] / len, sum[2] / len);
+  }
+  normAttr.needsUpdate = true;
+}
+
 /**
  * Builds organically sculpted upholstery from segmented RoundedBoxGeometry with subtle
  * pillow crowning, edge pinching, and tailored natural cushion sag so geometry never reads like stiff blocks.
@@ -26,17 +57,14 @@ function buildSculptedCushion(
   const { crownHeight = 0.018, pinchEdge = 0.012, tiltSlope = 0 } = sculpt;
 
   const geo = new RoundedBoxGeometry(w, h, d, segs, radius);
-  const nonIndexed = geo.index ? geo.toNonIndexed() : geo;
-  if (geo !== nonIndexed) geo.dispose();
-
-  const posAttr = nonIndexed.getAttribute("position");
-  const normAttr = nonIndexed.getAttribute("normal");
-  const uvAttr = nonIndexed.getAttribute("uv");
+  const posAttr = geo.getAttribute("position");
+  const normAttr = geo.getAttribute("normal");
+  const uvAttr = geo.getAttribute("uv");
 
   const halfW = Math.max(0.01, w / 2);
   const halfH = Math.max(0.01, h / 2);
   const halfD = Math.max(0.01, d / 2);
-  const uvScale = 2.6;
+  const uvScale = 2.85;
 
   for (let i = 0; i < posAttr.count; i++) {
     let px = posAttr.getX(i);
@@ -79,7 +107,11 @@ function buildSculptedCushion(
 
   posAttr.needsUpdate = true;
   uvAttr.needsUpdate = true;
-  nonIndexed.computeVertexNormals();
+  // Weld split RoundedBoxGeometry face-seam vertex normals so curved bevels shade smooth without facets
+  smoothPositionNormals(geo);
+
+  const nonIndexed = geo.index ? geo.toNonIndexed() : geo;
+  if (geo !== nonIndexed) geo.dispose();
 
   const matrix = new THREE.Matrix4().compose(
     new THREE.Vector3(...position),
@@ -105,7 +137,7 @@ export function SculptedSofa({
   upholsteryColor = "#D8CFC3",
   bolsterColor = "#8E8A7A",
 }: SculptedSofaProps) {
-  const normalScale = useMemo(() => new THREE.Vector2(1.05, 1.05), []);
+  const normalScale = useMemo(() => new THREE.Vector2(1.24, 1.24), []);
 
   const { plinthGeo, upholsteryGeo, seamTrimGeo, accentBolsterGeo } = useMemo(() => {
     // Floating recessed smoked-walnut architectural rail + 4 tapered round feet resting flush at Y=0
@@ -268,7 +300,7 @@ export function SculptedSofa({
 
       {/* Tailored recessed deck piping reveal */}
       <mesh geometry={seamTrimGeo} receiveShadow>
-        <meshStandardMaterial color="#8A8277" roughness={0.95} envMapIntensity={0.2} />
+        <meshStandardMaterial color="#756E64" roughness={0.96} envMapIntensity={0.18} />
       </mesh>
 
       {/* Muted sage-taupe throw pillows */}

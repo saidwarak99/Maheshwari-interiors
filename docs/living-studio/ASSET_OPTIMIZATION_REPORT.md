@@ -1,6 +1,6 @@
-# Living Studio Asset Optimization Report — Phase 5D
+# Living Studio Asset Optimization Report — Phase 5E
 
-**Audit Date:** 2026-12-24  
+**Audit Date:** 2026-12-25  
 **Scope:** CC0 3D furniture & courtyard flora models, honed/vein-cut travertine & architectural PBR textures, HDRI IBL lighting map, Draco decoder hosting, `InstancedMesh` + `BufferGeometryUtils.mergeGeometries` draw-call reduction, static contact shadow baking, and rendered Atelier stills  
 **Manifest:** [LIVING_STUDIO_ASSET_MANIFEST.json](file:///C:/Users/sravy/OneDrive/Desktop/Interiors/docs/living-studio/LIVING_STUDIO_ASSET_MANIFEST.json)
 
@@ -11,9 +11,9 @@
 | Category | Raw Source Size | Runtime Format | Optimized Disk Size | Budget Compliance |
 | --- | --- | --- | --- | --- |
 | **9 CC0 3D Models (`2` instanced flora + `7` interior)** | `18,121,093` B (`~17.28 MB` across glTF+bin+JPGs) | Binary `.glb` (`Draco` + `WebP <=512px`) | **`795,868` B** (`~777.2 KB`) | **-95.6% reduction** |
-| **6 PBR Texture Sets (`18` Maps from `5` CC0 sources)** | `15,159,571` B (`~14.46 MB` raw JPG/ZIPs) | `WebP` (`1024px` wood/stone albedo; `512px` normal/roughness/plaster/linen) | **`397,354` B** (`~388.0 KB`) | **-97.4% reduction** |
+| **6 PBR Texture Sets (`18` Maps from `5` CC0 sources)** | `15,159,571` B (`~14.46 MB` raw JPG/ZIPs) | `WebP` (`1024px` wood/stone albedo; `512px` normal/roughness/plaster/linen/stone) | **`377,028` B** (`~368.2 KB`) | **-97.5% reduction** |
 | **1 Interior Daylight HDRI** | `1,636,636` B (`~1.56 MB`) | `1K` RGBE Radiance `.hdr` | **`1,636,636` B** (`~1.56 MB`) | Verified on disk |
-| **Total Scene Assets** | `34,917,300` B (`~33.30 MB`) | Runtime disk sum | **`2,829,858` B** (`~2.70 MB`) | **Well inside `< 3.8 MB` target** |
+| **Total Scene Assets** | `34,917,300` B (`~33.30 MB`) | Runtime disk sum | **`2,809,532` B** (`~2.68 MB`) | **Well inside `< 3.8 MB` target** |
 
 ---
 
@@ -38,11 +38,11 @@
 ## 3. Texture & Procedural Architecture Refinements
 
 - **Travertine Separation (`ambientCG Travertine001` — `3,515,593` B raw ZIP):**
-  - `travertine-honed-{color,normal,roughness}.webp` (**`20,746` B** combined): Desaturated pale alabaster staggered ashlar pavers (`4.6 × 3.4` repeat, `roughness: 0.96`).
-  - `travertine-wall-{color,normal,roughness}.webp` (**`44,280` B** combined): Warm vein-cut monolithic slabs (`1.5 × 1.5` repeat, `roughness: 0.92`) on Zone 04 feature wall and entrance jambs.
-- **Architectural Draw-Call Merging (`ArchitecturalShell.tsx`, `SculptedSofa.tsx`, `LivingStudioSceneGraph.tsx`):**
-  - `SculptedSofa.tsx`: Crowned vertex-sculpted cushion geometry (`RoundedBoxGeometry` deformed in normalized X/Z/edge pinch with `segs 4` seats / `3` backs), splayed walnut legs, and linen upholstery (`uvScale = 2.6`) merged cleanly into **3 draw calls**.
+  - `travertine-honed-{color,normal,roughness}.webp` (**`12,850` B** combined): Warmer alabaster staggered ashlar pavers (`4.2 × 3.1` repeat, `roughness: 0.95`) with subdued natural mineral veining.
+  - `travertine-wall-{color,normal,roughness}.webp` (**`31,850` B** combined): Warm mineral vein-cut monolithic slabs (`1.5 × 1.5` repeat, `roughness: 0.91`) on Zone 04 feature wall and entrance jambs.
+- **Architectural Draw-Call Merging & Zero-Leak Grounding (`ArchitecturalShell.tsx`, `SculptedSofa.tsx`, `LivingStudioSceneGraph.tsx`):**
+  - `SculptedSofa.tsx`: Crowned vertex-sculpted cushion geometry (`smoothPositionNormals` welding split corner seam normals, `uvScale = 2.85`, linen normal relief `1.24`) merged cleanly into **3 draw calls**.
   - `ArchitecturalShell.tsx`: Merged wall/floor `1.8cm` recessed shadow-gap skirting into `mergedNorthSillsGeo` and consolidated fluted walnut slats (`1` `InstancedMesh`) + curtain-wall mullions (`1` `InstancedMesh`) + linen artwork backing.
-  - `ContactShadows` (`frames={1}`, `512px`, `opacity: 0.34`, `blur: 2.4`) + `ShadowMapStabilizer` (bakes `2048px` directional shadow map for frames 1–4 then freezes `shadowMap.autoUpdate = false`).
+  - `DynamicContactShadows`: Single persistent `512px` RenderTarget pair (`rt` / `rtBlur`, disposed cleanly on unmount) with debounced `180ms` post-placement re-baking (`0` FBO/texture accumulation across edits) + `ShadowMapStabilizer` (bakes `2048px` directional shadow map for frames 1–4 then freezes `shadowMap.autoUpdate = false`).
 - **Homepage & Walkthrough Renders (`public/images/studio/atelier-studio-*.webp`):**
-  - Regenerated all 4 UI-free WebGL frames (`480w`, `768w`, `1080w`, `1344w`, **`570,232` B** across all 16 files; `35.3–77.0 KB` per `1344w` frame) so Homepage Chapter 05 showcases Phase 5D visuals with zero homepage WebGL/GLB requests.
+  - Regenerated all 4 UI-free WebGL frames (`480w`, `768w`, `1080w`, `1344w`, **`509,958` B** across all 16 files; `30.9–69.5 KB` per `1344w` frame) so Homepage Chapter 05 showcases Phase 5E visuals with zero homepage WebGL/GLB requests.

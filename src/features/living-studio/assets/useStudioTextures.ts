@@ -86,13 +86,13 @@ export function useStudioTextures(anisotropy = 4): StudioPbrSet {
 
   const configured = useMemo<StudioPbrSet>(() => {
     return {
-      // Honed ashlar stone slabs sized realistically (~1.25m per slab) across 11.5m x 8.5m
-      travertineFloor: configureSet(rawTravertineFloor, 4.6, 3.4, anisotropy),
+      // Honed ashlar stone slabs sized realistically (~1.35m per slab) across 11.5m x 8.5m
+      travertineFloor: configureSet(rawTravertineFloor, 4.2, 3.1, anisotropy),
       travertineWall: configureSet(rawTravertineWall, 1.5, 1.5, anisotropy),
       plaster: configureSet(rawPlaster, 1.8, 1.8, anisotropy),
       naturalOak: configureSet(rawOak, 2.0, 1.4, anisotropy),
       smokedWalnut: configureSet(rawWalnut, 1.8, 2.4, anisotropy),
-      oatmealLinen: configureSet(rawLinen, 3.2, 3.2, anisotropy),
+      oatmealLinen: configureSet(rawLinen, 3.6, 3.6, anisotropy),
       rugLinen: configureSet(rawLinen, 7.0, 5.5, anisotropy),
     };
   }, [

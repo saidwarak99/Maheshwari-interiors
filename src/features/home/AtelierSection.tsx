@@ -254,7 +254,7 @@ export function AtelierSection({ content, asset }: AtelierSectionProps) {
       data-chapter="atelier"
       data-surface="mineral"
       aria-labelledby="atelier-heading"
-      className="w-full border-t border-[#BEB7A9] bg-[#DDD8CF] py-14 text-[#151513] md:py-20 lg:py-24"
+      className="w-full scroll-mt-20 border-t border-[#BEB7A9] bg-[#DDD8CF] py-14 text-[#151513] md:py-20 lg:scroll-mt-24 lg:py-24"
     >
       <div className="miw-container space-y-7 md:space-y-10 lg:space-y-12">
         {/* Chapter Metadata & Divider */}

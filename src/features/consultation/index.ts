@@ -1,4 +1,10 @@
-import type { CameraStop, DesignItem, LivingStudioScene, Project } from "@content/types";
+import type {
+  CameraStop,
+  DesignItem,
+  LivingStudioScene,
+  Project,
+  SceneHotspot,
+} from "@content/types";
 
 /**
  * Consultation handoff helpers for Maheshwari Interiors.
@@ -86,8 +92,9 @@ export function resolveConsultationDesigns(
 export function resolveConsultationSceneContext(
   sceneToken: string,
   stopToken: string,
-  scenes: LivingStudioScene[]
-): { scene: LivingStudioScene; stop: CameraStop | null } | null {
+  scenes: LivingStudioScene[],
+  hotspotToken: string = ""
+): { scene: LivingStudioScene; stop: CameraStop | null; hotspot: SceneHotspot | null } | null {
   const cleanScene = sceneToken.trim().toLowerCase();
   if (!cleanScene) return null;
   const matchedScene = scenes.find(
@@ -99,19 +106,29 @@ export function resolveConsultationSceneContext(
   const matchedStop = cleanStop
     ? matchedScene.cameraStops.find((st) => st.id.toLowerCase() === cleanStop) ?? null
     : null;
-  return { scene: matchedScene, stop: matchedStop };
+
+  const cleanHotspot = hotspotToken.trim().toLowerCase();
+  const matchedHotspot = cleanHotspot
+    ? matchedScene.hotspots.find((h) => h.id.toLowerCase() === cleanHotspot) ?? null
+    : null;
+
+  return { scene: matchedScene, stop: matchedStop, hotspot: matchedHotspot };
 }
 
 /**
  * Builds a concise, human-readable consultation message for selected catalogue designs,
- * a verified project reference, or an active Living Studio architectural viewpoint.
+ * a verified project reference, or an active Living Studio architectural viewpoint/hotspot.
  * Includes absolute shareable URLs only when a verified non-localhost `publicOrigin` is supplied.
  */
 export function buildCatalogueConsultationMessage(options: {
   designs?: DesignItem[];
   project?: Project | null;
   collectionName?: string | null;
-  sceneContext?: { scene: LivingStudioScene; stop: CameraStop | null } | null;
+  sceneContext?: {
+    scene: LivingStudioScene;
+    stop: CameraStop | null;
+    hotspot?: SceneHotspot | null;
+  } | null;
   publicOrigin?: string | null;
 }): string {
   const {
@@ -130,8 +147,9 @@ export function buildCatalogueConsultationMessage(options: {
     const stopLabel = sceneContext.stop
       ? ` — ${sceneContext.stop.stepNumber ? `${sceneContext.stop.stepNumber}. ` : ""}${sceneContext.stop.label}`
       : "";
+    const hotspotLabel = sceneContext.hotspot ? ` (${sceneContext.hotspot.title})` : "";
     const sceneRef = base ? ` (${base}/living-studio)` : "";
-    return `Hello Maheshwari Interiors, I explored The Living Studio${stopLabel}${sceneRef} and would like to discuss a similar spatial direction and schedule a consultation.`;
+    return `Hello Maheshwari Interiors, I explored The Living Studio${stopLabel}${hotspotLabel}${sceneRef} and would like to discuss a similar spatial direction and schedule a consultation.`;
   }
 
   if (project) {

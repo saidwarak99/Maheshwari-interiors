@@ -95,7 +95,7 @@ function LoadingOverlay({
             onClick={onPhotographic}
             className="min-h-[44px] border border-[#F5F3EE] px-4 py-2 text-xs uppercase tracking-[0.12em] text-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#151513]"
           >
-            Photographic Tour Instead
+            Render Walkthrough Instead
           </button>
         </div>
       </div>
@@ -335,7 +335,7 @@ export default function LivingStudioViewport({
   const handleCreated = useCallback(({ gl }: { gl: THREE.WebGLRenderer }) => {
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 0.88;
+    gl.toneMappingExposure = 0.96;
     setRendererInstance(gl);
   }, []);
 
@@ -356,7 +356,7 @@ export default function LivingStudioViewport({
               Graphics context paused
             </h2>
             <p className="max-w-md text-sm text-[#DDD8CF]">
-              The browser released WebGL memory. You can continue immediately via the photographic architectural tour.
+              The browser released WebGL memory. You can continue immediately via the architectural render walkthrough.
             </p>
             <div className="flex gap-3">
               <button
@@ -364,7 +364,7 @@ export default function LivingStudioViewport({
                 onClick={() => onSwitchToPhotographic("Switched after WebGL context loss.")}
                 className="min-h-[44px] bg-[#F5F3EE] px-5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#151513]"
               >
-                Open Photographic Tour
+                Open Render Walkthrough
               </button>
               <button
                 type="button"

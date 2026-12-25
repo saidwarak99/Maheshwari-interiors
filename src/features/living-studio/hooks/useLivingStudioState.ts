@@ -13,7 +13,7 @@ export function useLivingStudioState() {
   const [isCleanCapture, setIsCleanCapture] = useState(false);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
+    const updateCapability = () => {
       setCapability(detectStudioCapability());
       if (typeof window !== "undefined") {
         const params = new URLSearchParams(window.location.search);
@@ -21,8 +21,14 @@ export function useLivingStudioState() {
         setAllowDevInspector(process.env.NODE_ENV !== "production");
         setIsCleanCapture(params.get("capture") === "1");
       }
-    });
-    return () => cancelAnimationFrame(raf);
+    };
+
+    const raf = requestAnimationFrame(updateCapability);
+    window.addEventListener("resize", updateCapability);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updateCapability);
+    };
   }, []);
 
   const enterWebglStudio = useCallback(() => {

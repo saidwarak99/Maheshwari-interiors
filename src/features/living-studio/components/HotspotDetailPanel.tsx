@@ -38,7 +38,7 @@ export function HotspotDetailPanel({
 
   const consultationHref = `/consultation?scene=atelier-residence-concept&stop=${encodeURIComponent(
     activeStop.id
-  )}`;
+  )}&hotspot=${encodeURIComponent(hotspot.id)}`;
 
   return (
     <aside

@@ -32,10 +32,10 @@ function createSkyHorizonTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 0, 256);
-    grad.addColorStop(0.0, "#C7D4DD");
-    grad.addColorStop(0.52, "#E1E5E4");
-    grad.addColorStop(0.86, "#EEE8DD");
-    grad.addColorStop(1.0, "#DFD8CA");
+    grad.addColorStop(0.0, "#C0D2DF");
+    grad.addColorStop(0.42, "#DCE4E6");
+    grad.addColorStop(0.78, "#EDE8DE");
+    grad.addColorStop(1.0, "#DFD6C7");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 4, 256);
   }
@@ -273,15 +273,15 @@ export function CourtyardExterior() {
       </mesh>
 
       <mesh geometry={courtyardStoneGeo} receiveShadow castShadow name="courtyard-limestone-terrace">
-        <meshStandardMaterial color="#DBD4C8" roughness={0.93} envMapIntensity={0.22} />
+        <meshStandardMaterial color="#DFD8CC" roughness={0.93} envMapIntensity={0.25} />
       </mesh>
 
       <mesh geometry={gardenCedarGeo} receiveShadow castShadow name="courtyard-cedar-screen">
-        <meshStandardMaterial color="#79604B" roughness={0.85} envMapIntensity={0.28} />
+        <meshStandardMaterial color="#7B614B" roughness={0.84} envMapIntensity={0.30} />
       </mesh>
 
       <mesh geometry={waterChannelGeo} receiveShadow name="courtyard-reflecting-basin">
-        <meshStandardMaterial color="#3F4749" roughness={0.14} metalness={0.22} envMapIntensity={0.85} />
+        <meshStandardMaterial color="#3C4649" roughness={0.12} metalness={0.26} envMapIntensity={0.92} />
       </mesh>
 
       <instancedMesh

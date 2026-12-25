@@ -72,7 +72,7 @@ export function StudioHud({
   const progressPct = ((activeStopIndex + 1) / Math.max(1, stops.length)) * 100;
   const consultationHref = `/consultation?scene=atelier-residence-concept&stop=${encodeURIComponent(
     activeStop.id
-  )}${customizedCount > 0 ? `&custom=${customizedCount}` : ""}`;
+  )}`;
 
   return (
     <>
@@ -417,7 +417,7 @@ export function StudioHud({
                 }}
                 className="min-h-[42px] flex-1 border border-[#35332F] px-2.5 text-[10px] uppercase tracking-[0.1em] text-[#DDD8CF]"
               >
-                Visual Tour
+                Render Tour
               </button>
             </div>
           </div>

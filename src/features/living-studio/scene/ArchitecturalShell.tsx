@@ -72,8 +72,8 @@ export function ArchitecturalShell({
   const slatsRef = useRef<THREE.InstancedMesh>(null);
   const mullionsRef = useRef<THREE.InstancedMesh>(null);
 
-  const travertineNormalScale = useMemo(() => new THREE.Vector2(0.32, 0.32), []);
-  const wallNormalScale = useMemo(() => new THREE.Vector2(0.45, 0.45), []);
+  const travertineNormalScale = useMemo(() => new THREE.Vector2(0.24, 0.24), []);
+  const wallNormalScale = useMemo(() => new THREE.Vector2(0.42, 0.42), []);
 
   const flutedWallSlats = useMemo(() => {
     const slats: number[] = [];
@@ -255,9 +255,9 @@ export function ArchitecturalShell({
           normalMap={textures.travertineFloor.normalMap}
           normalScale={travertineNormalScale}
           roughnessMap={textures.travertineFloor.roughnessMap}
-          roughness={0.93}
+          roughness={0.95}
           metalness={0.0}
-          envMapIntensity={0.20}
+          envMapIntensity={0.22}
         />
       </mesh>
 

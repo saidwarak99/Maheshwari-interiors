@@ -77,24 +77,44 @@ describe("Living Studio Phase 5B.2 — Experience, Assets & Isolation", () => {
     }
   });
 
-  it("resolves Living Studio consultation query params safely without exposing localhost URLs", () => {
-    const ctx = resolveConsultationSceneContext(
+  it("resolves Living Studio consultation query params cleanly from the canonical chapter source", () => {
+    const livingCtx = resolveConsultationSceneContext(
       "atelier-residence-concept",
-      "stop-details",
+      "stop-living",
       LIVING_STUDIO_SCENES
     );
-    expect(ctx).not.toBeNull();
-    expect(ctx?.stop?.label).toBe("Architectural Details");
+    expect(livingCtx).not.toBeNull();
+    expect(livingCtx?.stop?.label).toBe("Living Pavilion");
+
+    const hotspotCtx = resolveConsultationSceneContext(
+      "atelier-residence-concept",
+      "stop-details",
+      LIVING_STUDIO_SCENES,
+      "hotspot-walnut-joinery"
+    );
+    expect(hotspotCtx?.stop?.label).toBe("Architectural Craftsmanship");
+    expect(hotspotCtx?.hotspot?.title).toBe("Smoked Walnut & Fluted Joinery");
+
+    // Ensure repository chapter labels stay strictly synchronized with sceneConfig stops
+    expect(LIVING_STUDIO_SCENES[0]!.cameraStops.map((s) => s.label)).toEqual(
+      GUIDED_CAMERA_STOPS.map((s) => s.label)
+    );
 
     const msg = buildCatalogueConsultationMessage({
-      sceneContext: ctx,
+      sceneContext: hotspotCtx,
       publicOrigin: null,
     });
     expect(msg).toContain("The Living Studio");
-    expect(msg).toContain("Architectural Details");
+    expect(msg).toContain("Architectural Craftsmanship");
+    expect(msg).toContain("Smoked Walnut & Fluted Joinery");
     expect(msg).not.toMatch(/localhost|127\.0\.0\.1/i);
 
-    const invalid = resolveConsultationSceneContext("fake-scene", "stop-fake", LIVING_STUDIO_SCENES);
+    const invalid = resolveConsultationSceneContext(
+      "fake-scene",
+      "stop-fake",
+      LIVING_STUDIO_SCENES,
+      "fake-hotspot"
+    );
     expect(invalid).toBeNull();
   });
 

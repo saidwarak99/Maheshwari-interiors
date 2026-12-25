@@ -25,6 +25,7 @@ interface ConsultationPageProps {
     collection?: string;
     scene?: string;
     stop?: string;
+    hotspot?: string;
   }>;
 }
 
@@ -39,6 +40,8 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
     typeof resolvedParams.collection === "string" ? resolvedParams.collection.trim() : "";
   const sceneToken = typeof resolvedParams.scene === "string" ? resolvedParams.scene.trim() : "";
   const stopToken = typeof resolvedParams.stop === "string" ? resolvedParams.stop.trim() : "";
+  const hotspotToken =
+    typeof resolvedParams.hotspot === "string" ? resolvedParams.hotspot.trim() : "";
 
   const designTokens = [
     ...(singleDesignToken ? [singleDesignToken] : []),
@@ -62,13 +65,20 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           c.aliases.includes(collectionToken)
       ) ?? null
     : null;
-  const matchedSceneContext = resolveConsultationSceneContext(sceneToken, stopToken, scenes);
-  const matchedViewpointMedia = matchedSceneContext?.stop
-    ? GUIDED_CAMERA_STOPS.find((s) => s.id === matchedSceneContext.stop?.id)?.fallbackImageSrc ??
-      "/images/studio/atelier-studio-04-overview-1344w.webp"
-    : matchedSceneContext
-      ? "/images/studio/atelier-studio-04-overview-1344w.webp"
-      : null;
+  const matchedSceneContext = resolveConsultationSceneContext(
+    sceneToken,
+    stopToken,
+    scenes,
+    hotspotToken
+  );
+  const matchedViewpointMedia = matchedSceneContext?.hotspot?.photoSrc
+    ? matchedSceneContext.hotspot.photoSrc
+    : matchedSceneContext?.stop
+      ? GUIDED_CAMERA_STOPS.find((s) => s.id === matchedSceneContext.stop?.id)?.fallbackImageSrc ??
+        "/images/studio/atelier-studio-04-overview-1344w.webp"
+      : matchedSceneContext
+        ? "/images/studio/atelier-studio-04-overview-1344w.webp"
+        : null;
 
   const { publicSiteOrigin } = getPublicEnv();
   const consultationMessage = buildCatalogueConsultationMessage({
@@ -128,6 +138,11 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
                   ? `${matchedSceneContext.stop.stepNumber ? `${matchedSceneContext.stop.stepNumber} · ` : ""}${matchedSceneContext.stop.label}`
                   : matchedSceneContext.scene.title}
               </p>
+              {matchedSceneContext.hotspot ? (
+                <p className="text-xs font-medium tracking-[0.06em] text-[var(--surface-fg-muted)]">
+                  Detail focus: {matchedSceneContext.hotspot.title}
+                </p>
+              ) : null}
               <Link
                 href="/living-studio"
                 className="inline-block text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)] underline decoration-[#A49B8C] underline-offset-4 hover:text-[var(--surface-fg)]"
@@ -141,9 +156,10 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
                 <img
                   src={matchedViewpointMedia}
                   alt={
-                    matchedSceneContext.stop
+                    matchedSceneContext.hotspot?.photoAlt ??
+                    (matchedSceneContext.stop
                       ? `${matchedSceneContext.stop.label} conceptual reference thumbnail`
-                      : "Living Studio conceptual reference thumbnail"
+                      : "Living Studio conceptual reference thumbnail")
                   }
                   width={360}
                   height={202}
@@ -190,7 +206,9 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
                   ? `Consultation Enquiry (${matchedProject.title}) — ${business.brandName}`
                   : validatedDesigns.length > 0
                     ? `Showroom Consultation (${validatedDesigns.map((d) => d.title).join(", ")}) — ${business.brandName}`
-                    : `Design Consultation Enquiry — ${business.brandName}`
+                    : matchedSceneContext?.stop
+                      ? `Living Studio Enquiry (${matchedSceneContext.stop.label}${matchedSceneContext.hotspot ? ` — ${matchedSceneContext.hotspot.title}` : ""}) — ${business.brandName}`
+                      : `Design Consultation Enquiry — ${business.brandName}`
               )}&body=${encodeURIComponent(consultationMessage)}`}
               className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
             >

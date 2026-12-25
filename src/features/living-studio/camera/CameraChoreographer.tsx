@@ -49,7 +49,7 @@ export function CameraChoreographer({
 
   const animRef = useRef<{
     active: boolean;
-    elapsed: number;
+    startTimeMs: number;
     duration: number;
     startPos: THREE.Vector3;
     midPos: THREE.Vector3;
@@ -60,7 +60,7 @@ export function CameraChoreographer({
     endFov: number;
   }>({
     active: false,
-    elapsed: 0,
+    startTimeMs: 0,
     duration: 1.4,
     startPos: new THREE.Vector3(...INITIAL_STUDIO_CAMERA.position),
     midPos: new THREE.Vector3(...INITIAL_STUDIO_CAMERA.position),
@@ -121,7 +121,7 @@ export function CameraChoreographer({
 
     animRef.current = {
       active: true,
-      elapsed: 0,
+      startTimeMs: performance.now(),
       duration: activeStop.transitionSeconds,
       startPos,
       midPos: mid,
@@ -151,15 +151,15 @@ export function CameraChoreographer({
     invalidate();
   }, [devPreset, invalidate]);
 
-  useFrame((_, rawDelta) => {
+  useFrame(() => {
     const controls = controlsRef.current;
     if (!controls) return;
     const cam = controls.object;
     const anim = animRef.current;
 
     if (anim.active) {
-      anim.elapsed += Math.min(rawDelta, 0.25);
-      const rawT = Math.min(1, anim.elapsed / Math.max(0.2, anim.duration));
+      const elapsedSec = Math.max(0, (performance.now() - anim.startTimeMs) / 1000);
+      const rawT = Math.min(1, elapsedSec / Math.max(0.2, anim.duration));
       const t = easeInOutCubic(rawT);
 
       // Quadratic Bezier glide (P0 -> mid -> P2) preventing wall/furniture clipping

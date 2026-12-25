@@ -1,26 +1,26 @@
 {
-  "manifestVersion": "phase-05d",
+  "manifestVersion": "phase-05e",
   "project": "Maheshwari Interiors — The Living Studio",
-  "updatedDate": "2026-12-24",
+  "updatedDate": "2026-12-25",
   "summary": {
     "assetsAcquired": 16,
     "renderedEditorialStills": 4,
     "dracoDecoderFiles": 3,
     "optimizedModelsBytes": 795868,
-    "optimizedTexturesBytes": 397354,
+    "optimizedTexturesBytes": 377028,
     "environmentHdrBytes": 1636636,
-    "renderedAtelierStillsBytes": 570232,
-    "totalSceneAssetsBytes": 2829858,
-    "totalWithWasmDecoderBytes": 3080734,
-    "verifiedLiveNetworkTransferBytes": 2870372,
+    "renderedAtelierStillsBytes": 509958,
+    "totalSceneAssetsBytes": 2809532,
+    "totalWithWasmDecoderBytes": 3060408,
+    "verifiedLiveNetworkTransferBytes": 2850046,
     "targetBudgetBytes": 3800000,
     "maxBudgetBytes": 4500000
   },
   "gapsAndPlaceholders": [
     {
-      "slot": "Zone 02 Sculpted Contemporary Sofa (Refined in Phase 5D)",
+      "slot": "Zone 02 Sculpted Contemporary Sofa (Refined in Phase 5E)",
       "status": "procedural-sculpted-architectural-seating",
-      "findings": "Refined in Phase 5D with SculptedSofa.tsx: contoured RoundedBoxGeometry cushions with subtle convex center-crowning, corner pinching, vertical upholstery seams, and tapered walnut legs merged cleanly via mergeGeometries into 3 mesh draw calls with verified CC0 Rough Linen (uvScale 2.6) & American Walnut Veneer PBR maps. Poly Haven CC0 sofas (sofa_02, sofa_03, Sofa_01, painted_wooden_sofa) remain stylistically incompatible (tufted Victorian / antique oak); bespoke commercial GLB swap remains clean drop-in."
+      "findings": "Refined in Phase 5E with SculptedSofa.tsx: smoothPositionNormals() across split RoundedBoxGeometry face seams eliminates bevel facets cleanly while preserving tailored convex cushion crowns, corner pinching, vertical upholstery seams, Rough Linen (uvScale 2.85), and tapered walnut feet in 3 draw calls. Poly Haven CC0 sofas (sofa_02, sofa_03, Sofa_01, painted_wooden_sofa) remain stylistically incompatible; bespoke commercial GLB swap remains clean drop-in."
     },
     {
       "slot": "Zone 03 Natural Oak Dining Table",
@@ -230,10 +230,10 @@
         "normal": "/living-studio/textures/travertine-honed-normal.webp",
         "roughness": "/living-studio/textures/travertine-honed-roughness.webp"
       },
-      "optimizedSizeBytes": 20746,
+      "optimizedSizeBytes": 12850,
       "triangleCount": null,
-      "textureDimensions": "Color 1024px / Normal & Roughness 512px WebP",
-      "optimizationMethod": "ambientCG Travertine001 converted to staggered ashlar pale alabaster stone pavers with recessed grout normal groove via Sharp"
+      "textureDimensions": "Color 512px / Normal & Roughness 512px WebP",
+      "optimizationMethod": "ambientCG Travertine001 calibrated to warm pale alabaster honed limestone ashlar slabs with quieter veining and subtle recessed grout groove via Sharp"
     },
     {
       "assetId": "tex-travertine-wall",
@@ -251,7 +251,7 @@
         "normal": "/living-studio/textures/travertine-wall-normal.webp",
         "roughness": "/living-studio/textures/travertine-wall-roughness.webp"
       },
-      "optimizedSizeBytes": 44280,
+      "optimizedSizeBytes": 31850,
       "triangleCount": null,
       "textureDimensions": "Color 1024px / Normal & Roughness 512px WebP",
       "optimizationMethod": "ambientCG Travertine001 subtle mineral grain calibration & matte WebP export"
@@ -344,13 +344,13 @@
       "assetId": "render-atelier-studio-01-entrance",
       "assetName": "Living Studio Render — 01 Architectural Entrance",
       "role": "Homepage Chapter 05 Atelier Opening Keyframe & Architectural Render Walkthrough",
-      "sourceUrl": "/living-studio (Phase 5D real-time WebGL architectural render)",
+      "sourceUrl": "/living-studio (Phase 5E real-time WebGL architectural render)",
       "creator": "Maheshwari Interiors Living Studio 3D Pipeline",
       "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
       "attributionRequired": false,
       "originalFormat": "WebGL Canvas Capture -> Responsive WebP (480w, 768w, 1080w, 1344w)",
       "runtimePath": "/images/studio/atelier-studio-01-entrance-1344w.webp",
-      "optimizedSizeBytes": 85190,
+      "optimizedSizeBytes": 74666,
       "triangleCount": null,
       "textureDimensions": "1344x756 (and 1080w, 768w, 480w)",
       "optimizationMethod": "Clean UI-free WebGL render -> Sharp responsive WebP sequence"
@@ -359,13 +359,13 @@
       "assetId": "render-atelier-studio-02-living",
       "assetName": "Living Studio Render — 02 Living Pavilion",
       "role": "Homepage Chapter 05 Atelier Living Pavilion Hero & Architectural Render Walkthrough",
-      "sourceUrl": "/living-studio (Phase 5D real-time WebGL architectural render)",
+      "sourceUrl": "/living-studio (Phase 5E real-time WebGL architectural render)",
       "creator": "Maheshwari Interiors Living Studio 3D Pipeline",
       "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
       "attributionRequired": false,
       "originalFormat": "WebGL Canvas Capture -> Responsive WebP (480w, 768w, 1080w, 1344w)",
       "runtimePath": "/images/studio/atelier-studio-02-living-1344w.webp",
-      "optimizedSizeBytes": 180778,
+      "optimizedSizeBytes": 166258,
       "triangleCount": null,
       "textureDimensions": "1344x756 (and 1080w, 768w, 480w)",
       "optimizationMethod": "Clean UI-free WebGL render -> Sharp responsive WebP sequence"
@@ -374,13 +374,13 @@
       "assetId": "render-atelier-studio-03-dining",
       "assetName": "Living Studio Render — 03 Dining Experience",
       "role": "Homepage Chapter 05 Atelier Dining Scroll Keyframe & Architectural Render Walkthrough",
-      "sourceUrl": "/living-studio (Phase 5D real-time WebGL architectural render)",
+      "sourceUrl": "/living-studio (Phase 5E real-time WebGL architectural render)",
       "creator": "Maheshwari Interiors Living Studio 3D Pipeline",
       "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
       "attributionRequired": false,
       "originalFormat": "WebGL Canvas Capture -> Responsive WebP (480w, 768w, 1080w, 1344w)",
       "runtimePath": "/images/studio/atelier-studio-03-dining-1344w.webp",
-      "optimizedSizeBytes": 172520,
+      "optimizedSizeBytes": 155748,
       "triangleCount": null,
       "textureDimensions": "1344x756 (and 1080w, 768w, 480w)",
       "optimizationMethod": "Clean UI-free WebGL render -> Sharp responsive WebP sequence"
@@ -389,13 +389,13 @@
       "assetId": "render-atelier-studio-04-overview",
       "assetName": "Living Studio Render — 04 Complete Spatial Overview",
       "role": "Homepage Chapter 05 Settled Overview & Architectural Render Walkthrough",
-      "sourceUrl": "/living-studio (Phase 5D real-time WebGL architectural render)",
+      "sourceUrl": "/living-studio (Phase 5E real-time WebGL architectural render)",
       "creator": "Maheshwari Interiors Living Studio 3D Pipeline",
       "license": "Project conceptual 3D visualization (rendered from licensed CC0 scene assets)",
       "attributionRequired": false,
       "originalFormat": "WebGL Canvas Capture -> Responsive WebP (480w, 768w, 1080w, 1344w)",
       "runtimePath": "/images/studio/atelier-studio-04-overview-1344w.webp",
-      "optimizedSizeBytes": 131744,
+      "optimizedSizeBytes": 113286,
       "triangleCount": null,
       "textureDimensions": "1344x756 (and 1080w, 768w, 480w)",
       "optimizationMethod": "Clean UI-free WebGL render -> Sharp responsive WebP sequence"
