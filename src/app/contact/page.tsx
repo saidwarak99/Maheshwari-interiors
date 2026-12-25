@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import { contentRepo } from "@content/repositories";
 import { ActionLink, EditorialHeading, Grid, Section } from "@design-system/index";
 import { buildQuickWhatsAppUrl } from "@features/consultation";
 
-export const metadata = {
-  title: "Contact",
+export const metadata: Metadata = {
+  title: "Contact — Let's Imagine Together",
   description:
     "Contact Maheshwari Interiors in Hyderabad. Book a free consultation via WhatsApp, phone, or email, or visit our Hyderguda, Attapur studio.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default async function ContactPage() {
@@ -40,27 +45,44 @@ export default async function ContactPage() {
 
   return (
     <Section surface="ivory" spacing="spacious">
-      <div className="space-y-12">
-        <div className="max-w-3xl space-y-5">
-          <EditorialHeading
-            as="h1"
-            scale="h1"
-            eyebrow={`${business.brandName} · ${business.serviceRegion}`}
-          >
-            Get in Touch
-          </EditorialHeading>
-          <p className="font-serif text-2xl text-[var(--surface-fg)]">
-            Book a free consultation for your residential, commercial or workspace project.
-          </p>
-          <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">
-            Connect directly with Maheshwari Interiors (formerly known as {business.formerBrandName})
-            by WhatsApp, telephone, or email to schedule an introductory discussion about your space.
-          </p>
+      <div className="space-y-12 lg:space-y-16">
+        <div className="miw-grid items-end gap-y-8 border-b border-[var(--surface-border)] pb-10">
+          <div className="col-span-4 space-y-5 md:col-span-8 lg:col-span-7">
+            <EditorialHeading
+              as="h1"
+              scale="h1"
+              eyebrow={`${business.brandName} · ${business.serviceRegion}`}
+            >
+              Let&apos;s imagine <span className="italic">together.</span>
+            </EditorialHeading>
+            <p className="miw-measure text-base leading-relaxed text-[var(--surface-fg-muted)]">
+              Connect directly with Maheshwari Interiors (formerly known as{" "}
+              {business.formerBrandName}) by WhatsApp, telephone, or email to begin a complimentary
+              consultation for your residential, commercial, or workplace project.
+            </p>
+          </div>
+
+          <figure className="col-span-4 space-y-2 md:col-span-8 lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[var(--surface-border)] bg-[var(--surface-elevated)]">
+              <Image
+                src="/images/materials/detail-honed-travertine-plaster.webp"
+                alt="Honed travertine stone bench against warm mineral limewash plaster walls in daylight"
+                width={680}
+                height={510}
+                priority
+                sizes="(max-width: 1023px) 92vw, 38vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="text-xs text-[var(--surface-fg-muted)]">
+              Conceptual material study — Maheshwari Interiors, Hyderabad.
+            </figcaption>
+          </figure>
         </div>
 
-        <Grid className="gap-y-8 border-t border-[var(--surface-border)] pt-10">
-          {/* Direct WhatsApp & Telephone */}
-          <div className="col-span-4 space-y-6 md:col-span-4 lg:col-span-6">
+        <Grid className="gap-y-10">
+          {/* Direct WhatsApp, Telephone & Email */}
+          <div className="col-span-4 space-y-6 md:col-span-8 lg:col-span-6">
             <div className="space-y-4">
               <p className="miw-eyebrow">Direct Consultation Channels</p>
 
@@ -72,7 +94,7 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
                   >
-                    Chat with us on WhatsApp ({whatsapp.value}) &rarr;
+                    WhatsApp ({whatsapp.value}) &rarr;
                   </a>
                 ) : null}
 
@@ -83,7 +105,7 @@ export default async function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
                   >
-                    Alternative WhatsApp contact ({secondaryWhatsapp.value}) &rarr;
+                    Alternative WhatsApp ({secondaryWhatsapp.value}) &rarr;
                   </a>
                 ) : null}
               </div>
@@ -137,11 +159,11 @@ export default async function ContactPage() {
             </dl>
           </div>
 
-          {/* Office Address & Directions */}
-          <div className="col-span-4 space-y-6 md:col-span-4 lg:col-span-5 lg:col-start-8">
+          {/* Office Address & Consultation Pathway */}
+          <div className="col-span-4 space-y-6 md:col-span-8 lg:col-span-5 lg:col-start-8">
             <div className="space-y-4 border border-[var(--surface-border)] bg-[var(--surface-elevated)] p-6 md:p-8">
               <p className="miw-eyebrow">Studio Address</p>
-              <p className="font-serif text-xl text-[var(--surface-fg)]">{business.brandName}</p>
+              <p className="font-serif text-2xl text-[var(--surface-fg)]">{business.brandName}</p>
               {officeAddress.value ? (
                 <p className="text-sm leading-relaxed text-[var(--surface-fg-muted)]">
                   {officeAddress.value}
@@ -185,8 +207,8 @@ export default async function ContactPage() {
               <ActionLink href="/consultation" variant="primary">
                 Book a free consultation
               </ActionLink>
-              <ActionLink href="/" variant="secondary">
-                Return Home
+              <ActionLink href="/services" variant="secondary">
+                Explore services
               </ActionLink>
             </div>
           </div>
