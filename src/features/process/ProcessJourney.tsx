@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { ProcessStage } from "@content/types";
+import { useMotionContext } from "@features/motion";
 import { ensureGsapRegistered, gsap, ScrollTrigger, useGSAP } from "@features/motion/gsapSetup";
 import { MOTION_EASING, MOTION_MEDIA_QUERIES } from "@features/motion/tokens";
 import { cn } from "@lib/cn";
@@ -88,6 +89,12 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
   const progressRailRef = useRef<HTMLDivElement>(null);
   const diagramSvgRef = useRef<SVGSVGElement>(null);
   const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const { scrollToTarget } = useMotionContext();
+
+  const jumpToStage = (stageId: string, idx: number) => {
+    setActiveStageIdx(idx);
+    scrollToTarget(`stage-anchor-${stageId}`, { offset: -108 });
+  };
 
   useGSAP(
     () => {
@@ -265,6 +272,32 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
             Every stage builds calmly on the one before.
           </h2>
 
+          {/* Accessible stage navigation strip */}
+          <nav aria-label="Jump to process stage" className="flex flex-wrap gap-2.5 border-y border-[#BEB7A9] py-3">
+            {stages.map((stage, idx) => {
+              const meta = STAGE_EDITORIAL_MAPPING[stage.id];
+              const isCurrent = idx === activeStageIdx;
+              return (
+                <button
+                  key={`nav-${stage.id}`}
+                  type="button"
+                  data-process-stage-nav={stage.id}
+                  aria-current={isCurrent ? "step" : undefined}
+                  onClick={() => jumpToStage(stage.id, idx)}
+                  className={cn(
+                    "inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] tabular-nums transition-colors duration-200",
+                    isCurrent
+                      ? "border-[#151513] bg-[#151513] text-[#F5F3EE]"
+                      : "border-[#BEB7A9] bg-transparent text-[#35332F] hover:border-[#151513] hover:text-[#151513]"
+                  )}
+                >
+                  <span>{stage.stepNumber}</span>
+                  <span>{meta?.journeyLabel ?? stage.title}</span>
+                </button>
+              );
+            })}
+          </nav>
+
           {/* Timeline Wrapper with Scroll-Linked Vertical Rail */}
           <div ref={timelineWrapRef} className="relative lg:pl-12">
             {/* Static background guide rail */}
@@ -294,9 +327,10 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
                 return (
                   <li
                     key={stage.id}
+                    id={`stage-anchor-${stage.id}`}
                     data-process-stage={stage.id}
                     data-active={isCurrent ? "true" : "false"}
-                    className="relative grid grid-cols-1 gap-6 border-t border-[#BEB7A9] pt-8 lg:grid-cols-12 lg:items-center lg:gap-10"
+                    className="relative scroll-mt-28 grid grid-cols-1 gap-6 border-t border-[#BEB7A9] pt-8 lg:grid-cols-12 lg:items-center lg:gap-10"
                   >
                     {/* Node dot on desktop timeline */}
                     <span

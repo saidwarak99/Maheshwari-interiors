@@ -38,7 +38,7 @@ export function GalleryLightboxModal({
   const activeItem = isOpen ? items[safeIndex] : null;
 
   const handleClose = useCallback(() => {
-    setScrollLocked(false);
+    setScrollLocked(false, "gallery-lightbox");
     onClose();
   }, [onClose, setScrollLocked]);
 
@@ -72,9 +72,9 @@ export function GalleryLightboxModal({
   // Synchronize background scroll lock while lightbox dialog is open
   useEffect(() => {
     if (!isOpen) return undefined;
-    setScrollLocked(true);
+    setScrollLocked(true, "gallery-lightbox");
     return () => {
-      setScrollLocked(false);
+      setScrollLocked(false, "gallery-lightbox");
     };
   }, [isOpen, setScrollLocked]);
 

@@ -324,7 +324,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
               <li
                 key={item.id}
                 data-studio-reveal
-                className="group space-y-3 border-b border-[#CFC8BC] py-8 transition-colors hover:border-[#151513]"
+                className="group relative space-y-3 border-b border-[#CFC8BC] py-8 transition-colors after:absolute after:bottom-[-1px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#151513] after:transition-transform after:duration-300 hover:after:scale-x-100 focus-within:after:scale-x-100"
               >
                 <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-[#57554E] tabular-nums">
                   <span className="transition-colors group-hover:text-[#151513]">{item.number}</span>
@@ -373,7 +373,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
           <div ref={practiceLineRef} aria-hidden="true" className="h-px w-full bg-[#A49B8C]/60" />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12 lg:gap-8">
-            <figure data-studio-reveal className="space-y-2.5 md:col-span-5">
+            <figure data-studio-reveal className="group space-y-2.5 md:col-span-5">
               <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#55524B] bg-[#201F1C]">
                 <Image
                   src="/images/materials/material-02-timber-joinery-864w.webp"
@@ -381,7 +381,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
                   width={864}
                   height={1152}
                   sizes="(max-width: 1023px) 92vw, 38vw"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
               <figcaption className="text-xs text-[#DDD8CF]">
@@ -390,7 +390,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
             </figure>
 
             <div className="flex flex-col justify-between gap-6 md:col-span-7">
-              <figure data-studio-reveal className="space-y-2.5">
+              <figure data-studio-reveal className="group space-y-2.5">
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#55524B] bg-[#201F1C]">
                   <Image
                     src="/images/materials/material-01-natural-stone-1152w.webp"
@@ -398,7 +398,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
                     width={1152}
                     height={864}
                     sizes="(max-width: 1023px) 92vw, 52vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="text-xs text-[#DDD8CF]">
@@ -406,7 +406,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
                 </figcaption>
               </figure>
 
-              <figure data-studio-reveal className="space-y-2.5">
+              <figure data-studio-reveal className="group space-y-2.5">
                 <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#55524B] bg-[#201F1C]">
                   <Image
                     src="/images/materials/detail-honed-travertine-plaster.webp"
@@ -414,7 +414,7 @@ export function StudioExperience({ business }: StudioExperienceProps) {
                     width={680}
                     height={510}
                     sizes="(max-width: 1023px) 92vw, 52vw"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="text-xs text-[#DDD8CF]">

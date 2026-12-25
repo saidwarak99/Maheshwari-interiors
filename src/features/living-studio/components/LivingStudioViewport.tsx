@@ -149,13 +149,13 @@ export default function LivingStudioViewport({
       : null;
 
   useEffect(() => {
-    setScrollLocked(true);
+    setScrollLocked(true, "living-studio");
     const raf = requestAnimationFrame(() => {
       setFullscreenSupported(Boolean(typeof document !== "undefined" && document.fullscreenEnabled));
     });
     return () => {
       cancelAnimationFrame(raf);
-      setScrollLocked(false);
+      setScrollLocked(false, "living-studio");
     };
   }, [setScrollLocked]);
 

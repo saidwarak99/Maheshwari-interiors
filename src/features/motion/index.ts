@@ -1,6 +1,8 @@
 export * from "./tokens";
 export * from "./useReducedMotion";
+export * from "./scrollManager";
 export * from "./MotionProvider";
+export * from "./RouteTransition";
 export * from "./RevealMask";
 
 /**

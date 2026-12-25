@@ -56,7 +56,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDesktopPinned, setIsDesktopPinned] = useState(false);
 
-  const { isReducedMotion: reducedMotion } = useMotionContext();
+  const { isReducedMotion: reducedMotion, scrollToTarget } = useMotionContext();
 
   const updateProgressBar = useCallback((progress: number) => {
     const bar = progressBarRef.current;
@@ -290,7 +290,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
         measureStops();
         const stop = studyStopsRef.current[clampedIndex] ?? 0;
         const targetY = computePinnedScrollTargetY(trigger.start, trigger.end, stop);
-        window.scrollTo({ top: targetY, behavior: "smooth" });
+        scrollToTarget(targetY);
         return;
       }
 
@@ -314,7 +314,7 @@ export function GallerySection({ content, studies }: GallerySectionProps) {
       setActiveIndex(clampedIndex);
       updateProgressBar(computeGalleryProgress(left, maxScroll));
     },
-    [isDesktopPinned, measureStops, reducedMotion, studies.length, updateProgressBar]
+    [isDesktopPinned, measureStops, reducedMotion, scrollToTarget, studies.length, updateProgressBar]
   );
 
   const activeStudy = studies[activeIndex] ?? studies[0];

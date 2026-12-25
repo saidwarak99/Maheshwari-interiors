@@ -92,9 +92,10 @@ export default async function ContactPage() {
                     href={primaryWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
+                    className="group inline-flex min-h-[44px] max-w-full items-center gap-2 border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-5 py-2.5 text-left text-xs font-medium uppercase leading-snug tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)]"
                   >
-                    WhatsApp ({whatsapp.value}) &rarr;
+                    <span>WhatsApp ({whatsapp.value})</span>
+                    <span aria-hidden="true" className="shrink-0 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
                   </a>
                 ) : null}
 
@@ -103,9 +104,10 @@ export default async function ContactPage() {
                     href={secondaryWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center border border-[var(--surface-border)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
+                    className="group inline-flex min-h-[44px] max-w-full items-center gap-2 border border-[var(--surface-border)] px-5 py-2.5 text-left text-xs font-medium uppercase leading-snug tracking-[0.14em] text-[var(--surface-fg)] transition-colors hover:border-[var(--miw-ink)]"
                   >
-                    Alternative WhatsApp ({secondaryWhatsapp.value}) &rarr;
+                    <span>Alt. WhatsApp ({secondaryWhatsapp.value})</span>
+                    <span aria-hidden="true" className="shrink-0 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
                   </a>
                 ) : null}
               </div>
@@ -118,7 +120,7 @@ export default async function ContactPage() {
                   <dd className="mt-1">
                     <a
                       href={phone.href ?? `tel:${phone.value.replace(/[^\d+]/g, "")}`}
-                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-4 transition-colors duration-200 hover:decoration-[var(--surface-fg)]"
                     >
                       {phone.value}
                     </a>
@@ -135,7 +137,7 @@ export default async function ContactPage() {
                         secondaryPhone.href ??
                         `tel:${secondaryPhone.value.replace(/[^\d+]/g, "")}`
                       }
-                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-4 transition-colors duration-200 hover:decoration-[var(--surface-fg)]"
                     >
                       {secondaryPhone.value}
                     </a>
@@ -149,7 +151,7 @@ export default async function ContactPage() {
                   <dd className="mt-1">
                     <a
                       href={email.href ?? `mailto:${email.value}`}
-                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline underline-offset-4"
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-4 transition-colors duration-200 hover:decoration-[var(--surface-fg)]"
                     >
                       {email.value}
                     </a>
@@ -176,9 +178,10 @@ export default async function ContactPage() {
                     href={googleMapsUrl.value}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-8 hover:decoration-[var(--surface-fg)]"
+                    className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--surface-fg)] underline decoration-[#A49B8C] underline-offset-8 transition-colors hover:decoration-[var(--surface-fg)]"
                   >
-                    Get directions &rarr;
+                    <span>Get directions</span>
+                    <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
                   </a>
                 </div>
               ) : null}

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { contentRepo } from "@content/repositories";
 import { SiteFooter } from "@components/layout/SiteFooter";
 import { SiteHeader } from "@components/layout/SiteHeader";
-import { MotionProvider } from "@features/motion";
+import { MotionProvider, RouteTransition } from "@features/motion";
 import { getPublicEnv } from "@lib/env";
 import "./globals.css";
 
@@ -99,7 +99,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${instrumentSerif.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <script
           type="application/ld+json"
@@ -111,7 +111,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionProvider>
           <SiteHeader navigation={navigation} />
           <main id="main-content" className="flex-1">
-            {children}
+            <RouteTransition>{children}</RouteTransition>
           </main>
           <SiteFooter business={business} navigation={navigation} />
         </MotionProvider>

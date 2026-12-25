@@ -242,3 +242,44 @@ body {
 .miw-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Restrained architectural route transition (disabled under prefers-reduced-motion) */
+@keyframes miw-curtain-lift {
+  0% {
+    transform: scaleY(1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes miw-route-content-settle {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.miw-route-curtain {
+  transform-origin: top center;
+  animation: miw-curtain-lift 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.miw-route-content-enter {
+  animation: miw-route-content-settle 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miw-route-curtain,
+  .miw-route-content-enter {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

@@ -25,9 +25,13 @@ export function BeyondAesthetics({ content }: BeyondAestheticsProps) {
   const drawingCardRef = useRef<HTMLDivElement>(null);
   const studioPhotoWrapRef = useRef<HTMLDivElement>(null);
 
-  const [focusedZone, setFocusedZone] = useState<BeyondAestheticsPrinciple["blueprintZone"] | null>(
+  const [hoveredZone, setHoveredZone] = useState<BeyondAestheticsPrinciple["blueprintZone"] | null>(
     null
   );
+  const [selectedZone, setSelectedZone] = useState<BeyondAestheticsPrinciple["blueprintZone"] | null>(
+    null
+  );
+  const focusedZone = hoveredZone ?? selectedZone;
 
   useGSAP(
     () => {
@@ -213,7 +217,7 @@ export function BeyondAesthetics({ content }: BeyondAestheticsProps) {
             >
               <div className="flex items-center justify-between gap-2 border-b border-[#CFC8BC] pb-3 text-[11px] uppercase tracking-[0.15em] text-[#57554E]">
                 <span>{content.drawingTitle}</span>
-                <span className="tabular-nums">SCALE 1:50</span>
+                <span>CONCEPTUAL PLAN</span>
               </div>
 
               {/* Original SVG Architectural Plan & Interior Elevation */}
@@ -486,12 +490,13 @@ export function BeyondAesthetics({ content }: BeyondAestheticsProps) {
             <ol className="divide-y divide-[#CFC8BC] border-y border-[#CFC8BC]">
               {content.principles.map((principle) => {
                 const isActive = focusedZone === principle.blueprintZone;
+                const isPinned = selectedZone === principle.blueprintZone;
                 return (
                   <li
                     key={principle.id}
                     data-principle-item={principle.id}
-                    onMouseEnter={() => setFocusedZone(principle.blueprintZone)}
-                    onMouseLeave={() => setFocusedZone(null)}
+                    onMouseEnter={() => setHoveredZone(principle.blueprintZone)}
+                    onMouseLeave={() => setHoveredZone(null)}
                     className={cn(
                       "py-6 transition-colors lg:py-8",
                       isActive ? "bg-[#ECE8E0]/55 px-3 -mx-3" : ""
@@ -500,11 +505,11 @@ export function BeyondAesthetics({ content }: BeyondAestheticsProps) {
                     <button
                       type="button"
                       onClick={() =>
-                        setFocusedZone((prev) =>
+                        setSelectedZone((prev) =>
                           prev === principle.blueprintZone ? null : principle.blueprintZone
                         )
                       }
-                      aria-pressed={isActive}
+                      aria-pressed={isPinned}
                       className="group block w-full text-left"
                     >
                       <div className="flex items-center justify-between gap-4">
@@ -514,11 +519,13 @@ export function BeyondAesthetics({ content }: BeyondAestheticsProps) {
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "text-xs uppercase tracking-[0.14em] transition-opacity",
-                            isActive ? "text-[#151513] opacity-100" : "text-[#57554E] opacity-0 group-hover:opacity-75"
+                            "text-[11px] uppercase tracking-[0.14em] transition-all duration-200",
+                            isActive
+                              ? "text-[#151513] opacity-100 underline underline-offset-4"
+                              : "text-[#57554E] opacity-65 group-hover:text-[#151513] group-hover:opacity-100 group-focus-visible:opacity-100"
                           )}
                         >
-                          Locate on plan
+                          {isActive ? "Active on plan" : "Locate on plan"}
                         </span>
                       </div>
                       <h3 className="mt-2 font-serif text-2xl font-normal text-[#151513] lg:text-[1.85rem]">

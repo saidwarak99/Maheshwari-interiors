@@ -38,7 +38,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   const closeMenu = useCallback(
     (restoreFocus = false) => {
       setMenuOpen(false);
-      setScrollLocked(false);
+      setScrollLocked(false, "site-header-drawer");
       if (restoreFocus) {
         requestAnimationFrame(() => {
           toggleButtonRef.current?.focus();
@@ -51,10 +51,19 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   const toggleMenu = useCallback(() => {
     setMenuOpen((prev) => {
       const next = !prev;
-      setScrollLocked(next);
+      setScrollLocked(next, "site-header-drawer");
       return next;
     });
   }, [setScrollLocked]);
+
+  // Close mobile drawer cleanly on route change (e.g., browser Back/Forward)
+  useEffect(() => {
+    setScrollLocked(false, "site-header-drawer");
+    const rafId = requestAnimationFrame(() => {
+      setMenuOpen(false);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname, setScrollLocked]);
 
   // Track surface transitions: Ink Entrance -> early Ivory veil -> Philosophy Ivory -> Charcoal Gallery -> Ivory Rooms
   useEffect(() => {
