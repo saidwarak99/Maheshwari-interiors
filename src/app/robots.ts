@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { getPublicEnv } from "@lib/env";
 
 export default function robots(): MetadataRoute.Robots {
-  const { indexable, siteUrl } = getPublicEnv();
-  if (!indexable) {
+  const { indexable, publicSiteOrigin } = getPublicEnv();
+  // Require both explicit indexable flag and a non-localhost public origin
+  if (!indexable || !publicSiteOrigin) {
     return {
       rules: {
         userAgent: "*",
@@ -18,6 +19,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/design-system"],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${publicSiteOrigin}/sitemap.xml`,
   };
 }
