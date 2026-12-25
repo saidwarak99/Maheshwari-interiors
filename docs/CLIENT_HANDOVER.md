@@ -1,11 +1,14 @@
 # CLIENT HANDOVER — MAHESHWARI INTERIORS
 
-**Status:** Preview deployment **pending hosting authentication / repository setup** *(do not treat as live or production-approved yet)*  
-**Verified Local Checkpoint:** `5c8b3a4` — `fix: resolve route scroll restoration and refine final motion experiences`  
-**Preview Website URL:** `[PENDING — assigned upon Vercel preview deployment]`  
+**Status:** **Live non-indexable client-review deployment verified** *(not yet production-approved for search indexing or commercial launch)*  
+**Verified App Checkpoint:** `5c8b3a4` — `fix: resolve route scroll restoration and refine final motion experiences`  
+**Deployed GitHub Commit:** `7f9eda8` (`saidwarak99/Maheshwari-interiors`, branch `main`)  
+**Live Non-Indexable URL:** `https://maheshwari-interiors.vercel.app`  
+**Protected Unique Deployment URL:** `https://maheshwari-interiors-p8vat0998-sais-projects-458ae870.vercel.app` *(Vercel SSO Deployment Protection active)*  
+**Deployment ID:** `dpl_3m2F1rRrqMcwJnZR4bdyzeYTAG9o` (`READY`, Node `26.x`, Edge `bom1` / `iad1`)  
 **Production Domain:** `[PENDING CLIENT CONFIRMATION]`  
-**Hosting Provider (Preferred):** Vercel (Next.js) — subject to client/owner commercial plan terms  
-**Repository Remote:** None configured yet (local Git repository only; private GitHub repository recommended upon owner approval)
+**Hosting Provider:** Vercel (`sais-projects-458ae870/maheshwari-interiors`) — **Hobby plan** *(non-commercial evaluation only; upgrade to Vercel Pro or commercial hosting before public commercial launch)*  
+**Repository Remote:** `https://github.com/saidwarak99/Maheshwari-interiors.git` (`main`)
 
 ---
 
@@ -32,7 +35,10 @@
 - Restrained non-blocking architectural route transitions (`ivory` / `ink`, disabled under `prefers-reduced-motion`).
 - Production security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `poweredByHeader: false`).
 - Origin-safe `robots.txt` (`Disallow: /` unless both `NEXT_PUBLIC_INDEXABLE=true` and a verified non-localhost `NEXT_PUBLIC_SITE_URL` are set).
+- `NEXT_PUBLIC_SITE_URL=https://maheshwari-interiors.vercel.app` (verified live in canonical URLs & `sitemap.xml`; zero `localhost` URLs remain).
+- `NEXT_PUBLIC_INDEXABLE=false` (verified live: `/robots.txt` returns `Disallow: /` and HTML emits `<meta name="robots" content="noindex, nofollow">`).
 - `19/19` automated test files (`88/88` tests) passing, `npm audit --omit=dev` clean (**0 vulnerabilities**).
+- Live Playwright check verified: `17/17` valid routes `200`, `3/3` blocked/invalid routes `404`, HSTS + security headers active, fonts (`manrope`, `instrumentSerif`) loaded, CLS `0.0011`, cold remote lab LCP `3600 ms`, scroll reset `0` on desktop & mobile drawer, Back/Forward restoration, consultation links (`wa.me` + `mailto:`), `0` console/page/failed/premature-3D errors.
 
 ---
 
