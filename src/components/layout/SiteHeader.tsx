@@ -201,14 +201,14 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.06em] transition-colors",
+                    "relative inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.06em] transition-colors after:absolute after:bottom-2.5 after:left-0 after:h-px after:w-full after:origin-left after:transition-transform after:duration-200",
                     isDarkSurface
                       ? active
-                        ? "text-[#F5F3EE] underline underline-offset-8 decoration-1"
-                        : "text-[#F5F3EE]/88 hover:text-[#F5F3EE]"
+                        ? "text-[#F5F3EE] after:scale-x-100 after:bg-[#F5F3EE]"
+                        : "text-[#F5F3EE]/88 after:scale-x-0 after:bg-[#F5F3EE] hover:text-[#F5F3EE] hover:after:scale-x-100"
                       : active
-                        ? "text-[var(--miw-ink)] underline underline-offset-8 decoration-1"
-                        : "text-[var(--surface-fg-muted)] hover:text-[var(--miw-ink)]"
+                        ? "text-[var(--miw-ink)] after:scale-x-100 after:bg-[var(--miw-ink)]"
+                        : "text-[var(--surface-fg-muted)] after:scale-x-0 after:bg-[var(--miw-ink)] hover:text-[var(--miw-ink)] hover:after:scale-x-100"
                   )}
                 >
                   {item.label}
@@ -285,33 +285,49 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
 
           <nav aria-label="Full navigation" className="miw-container py-10">
             <ul className="space-y-4">
-              {navigation.primary.map((item, idx) => (
-                <li key={item.id} className="border-b border-[var(--surface-border)] pb-4">
-                  <Link
-                    ref={idx === 0 ? firstMenuLinkRef : undefined}
-                    href={item.href}
-                    onClick={() => closeMenu(false)}
-                    className="flex items-baseline justify-between gap-4 py-1 text-2xl font-serif text-[var(--miw-ivory)]"
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-xs font-sans tracking-[0.16em] text-[var(--miw-taupe)]">
-                      {item.number}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-              {navigation.secondary.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={item.href}
-                    onClick={() => closeMenu(false)}
-                    className="inline-flex min-h-[44px] items-center text-sm tracking-[0.06em] text-[var(--miw-mineral)] hover:text-[var(--miw-ivory)]"
-                  >
-                    <span className="mr-3 text-xs text-[var(--miw-taupe)]">{item.number}</span>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {navigation.primary.map((item, idx) => {
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.id} className="border-b border-[var(--surface-border)] pb-4">
+                    <Link
+                      ref={idx === 0 ? firstMenuLinkRef : undefined}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => closeMenu(false)}
+                      className={cn(
+                        "flex items-baseline justify-between gap-4 py-1 text-2xl font-serif text-[var(--miw-ivory)]",
+                        active ? "italic underline decoration-[#A49B8C] underline-offset-8" : ""
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-xs font-sans tracking-[0.16em] text-[var(--miw-taupe)]">
+                        {item.number}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+              {navigation.secondary.map((item) => {
+                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => closeMenu(false)}
+                      className={cn(
+                        "inline-flex min-h-[44px] items-center text-sm tracking-[0.06em] hover:text-[var(--miw-ivory)]",
+                        active
+                          ? "text-[var(--miw-ivory)] underline underline-offset-4"
+                          : "text-[var(--miw-mineral)]"
+                      )}
+                    >
+                      <span className="mr-3 text-xs text-[var(--miw-taupe)]">{item.number}</span>
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="mt-8">

@@ -217,16 +217,22 @@ export function StudioExperience({ business }: StudioExperienceProps) {
                 ref={heroImageWrapRef}
                 className="relative aspect-[4/3] w-full overflow-hidden border border-[#CFC8BC] bg-[#DDD8CF]"
               >
-                <Image
-                  src="/images/studio/studio-practice-worktable-1152w.webp"
-                  alt="Minimalist architectural design studio worktable with unrolled floor plans, natural travertine and walnut samples, linen swatches, and brass scale ruler"
-                  width={1152}
-                  height={864}
-                  priority
-                  sizes="(max-width: 1023px) 92vw, 56vw"
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: "50% 54%" }}
-                />
+                <picture className="block h-full w-full">
+                  <source
+                    srcSet="/images/studio/studio-practice-worktable-480w.webp 480w, /images/studio/studio-practice-worktable-768w.webp 768w, /images/studio/studio-practice-worktable-1152w.webp 1152w"
+                    sizes="(max-width: 1023px) 92vw, 56vw"
+                  />
+                  <img
+                    src="/images/studio/studio-practice-worktable-1152w.webp"
+                    alt="Minimalist architectural design studio worktable with unrolled floor plans, natural travertine and walnut samples, linen swatches, and brass scale ruler"
+                    width={1152}
+                    height={864}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "50% 54%" }}
+                  />
+                </picture>
               </div>
               <figcaption className="text-xs text-[#57554E]">
                 Conceptual architectural studio study — illustrative visual reference.
@@ -318,10 +324,10 @@ export function StudioExperience({ business }: StudioExperienceProps) {
               <li
                 key={item.id}
                 data-studio-reveal
-                className="space-y-3 border-b border-[#CFC8BC] py-8"
+                className="group space-y-3 border-b border-[#CFC8BC] py-8 transition-colors hover:border-[#151513]"
               >
                 <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-[#57554E] tabular-nums">
-                  <span>{item.number}</span>
+                  <span className="transition-colors group-hover:text-[#151513]">{item.number}</span>
                   <span>{item.label}</span>
                 </div>
                 <h3 className="font-serif text-2xl font-normal text-[#151513]">{item.title}</h3>

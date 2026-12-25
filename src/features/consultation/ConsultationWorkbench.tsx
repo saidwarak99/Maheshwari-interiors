@@ -126,7 +126,7 @@ export function ConsultationWorkbench({
               aria-invalid={Boolean(validationErrors.name)}
               aria-describedby={validationErrors.name ? "err-name" : undefined}
               className={cn(
-                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)]",
+                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)] transition-colors focus:border-[#151513] focus:outline-none focus:ring-1 focus:ring-[#151513]",
                 validationErrors.name ? "border-red-700" : "border-[var(--surface-border)]"
               )}
             />
@@ -152,7 +152,7 @@ export function ConsultationWorkbench({
               aria-invalid={Boolean(validationErrors.contact)}
               aria-describedby={validationErrors.contact ? "err-contact" : undefined}
               className={cn(
-                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)]",
+                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)] transition-colors focus:border-[#151513] focus:outline-none focus:ring-1 focus:ring-[#151513]",
                 validationErrors.contact ? "border-red-700" : "border-[var(--surface-border)]"
               )}
             />
@@ -180,7 +180,7 @@ export function ConsultationWorkbench({
               aria-invalid={Boolean(validationErrors.location)}
               aria-describedby={validationErrors.location ? "err-location" : undefined}
               className={cn(
-                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)]",
+                "min-h-[44px] w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)] transition-colors focus:border-[#151513] focus:outline-none focus:ring-1 focus:ring-[#151513]",
                 validationErrors.location ? "border-red-700" : "border-[var(--surface-border)]"
               )}
             />
@@ -213,9 +213,14 @@ export function ConsultationWorkbench({
         </div>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="block text-xs font-medium uppercase tracking-[0.12em] text-[var(--surface-fg-muted)]">
-            Project Notes
-          </span>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--surface-fg-muted)]">
+              Project Notes
+            </span>
+            <span className="text-[11px] tabular-nums text-[var(--surface-fg-muted)]">
+              {requirements.trim().length > 0 ? `${requirements.trim().length} chars` : "Optional"}
+            </span>
+          </div>
           <textarea
             rows={4}
             value={requirements}
@@ -227,7 +232,7 @@ export function ConsultationWorkbench({
             aria-invalid={Boolean(validationErrors.requirements)}
             aria-describedby={validationErrors.requirements ? "err-req" : undefined}
             className={cn(
-              "w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)]",
+              "w-full border bg-[var(--surface-bg)] px-3.5 py-2.5 text-sm text-[var(--surface-fg)] transition-colors focus:border-[#151513] focus:outline-none focus:ring-1 focus:ring-[#151513]",
               validationErrors.requirements ? "border-red-700" : "border-[var(--surface-border)]"
             )}
           />
@@ -278,9 +283,14 @@ export function ConsultationWorkbench({
                 href={primaryWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full items-center justify-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)] sm:w-auto sm:justify-start"
+                className="group inline-flex min-h-[44px] w-full items-center justify-center border border-[var(--miw-ink)] bg-[var(--miw-ink)] px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-[var(--miw-ivory)] transition-colors hover:bg-transparent hover:text-[var(--miw-ink)] sm:w-auto sm:justify-start"
               >
-                Open WhatsApp Draft ({primaryWhatsapp}) &rarr;
+                <span className="inline-flex items-center gap-2">
+                  <span>Open WhatsApp Draft ({primaryWhatsapp})</span>
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </span>
               </a>
             ) : null}
 

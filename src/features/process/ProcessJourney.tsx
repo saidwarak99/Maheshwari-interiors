@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { ProcessStage } from "@content/types";
-import { ensureGsapRegistered, gsap, useGSAP } from "@features/motion/gsapSetup";
+import { ensureGsapRegistered, gsap, ScrollTrigger, useGSAP } from "@features/motion/gsapSetup";
 import { MOTION_EASING, MOTION_MEDIA_QUERIES } from "@features/motion/tokens";
+import { cn } from "@lib/cn";
 
 export interface ProcessJourneyProps {
   stages: ProcessStage[];
@@ -86,6 +87,7 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
   const timelineWrapRef = useRef<HTMLDivElement>(null);
   const progressRailRef = useRef<HTMLDivElement>(null);
   const diagramSvgRef = useRef<SVGSVGElement>(null);
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
 
   useGSAP(
     () => {
@@ -125,6 +127,20 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
             }
           );
         }
+
+        // Track active stage node progression along the scroll timeline
+        const stageEls = Array.from(
+          timelineWrapRef.current?.querySelectorAll<HTMLElement>("[data-process-stage]") ?? []
+        );
+        stageEls.forEach((el, idx) => {
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 62%",
+            end: "bottom 42%",
+            onEnter: () => setActiveStageIdx(idx),
+            onEnterBack: () => setActiveStageIdx(idx),
+          });
+        });
 
         // Lightweight SVG architectural linework draw
         if (diagramSvgRef.current) {
@@ -205,16 +221,22 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
 
             <div className="col-span-4 md:col-span-8 lg:col-span-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#CFC8BC] bg-[#DDD8CF]">
-                <Image
-                  src="/images/studio/studio-practice-worktable-1152w.webp"
-                  alt="Design studio table with unrolled architectural floor plans, stone samples, and timber finishes"
-                  width={1152}
-                  height={864}
-                  priority
-                  sizes="(max-width: 1023px) 92vw, 40vw"
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: "50% 54%" }}
-                />
+                <picture className="block h-full w-full">
+                  <source
+                    srcSet="/images/studio/studio-practice-worktable-480w.webp 480w, /images/studio/studio-practice-worktable-768w.webp 768w, /images/studio/studio-practice-worktable-1152w.webp 1152w"
+                    sizes="(max-width: 1023px) 92vw, 40vw"
+                  />
+                  <img
+                    src="/images/studio/studio-practice-worktable-1152w.webp"
+                    alt="Design studio table with unrolled architectural floor plans, stone samples, and timber finishes"
+                    width={1152}
+                    height={864}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "50% 54%" }}
+                  />
+                </picture>
               </div>
             </div>
           </div>
@@ -258,7 +280,9 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
             />
 
             <ol className="space-y-12 lg:space-y-16">
-              {stages.map((stage) => {
+              {stages.map((stage, idx) => {
+                const isReached = idx <= activeStageIdx;
+                const isCurrent = idx === activeStageIdx;
                 const meta = STAGE_EDITORIAL_MAPPING[stage.id] ?? {
                   journeyLabel: stage.title,
                   activities: stage.summary,
@@ -271,17 +295,28 @@ export function ProcessJourney({ stages, brandName }: ProcessJourneyProps) {
                   <li
                     key={stage.id}
                     data-process-stage={stage.id}
+                    data-active={isCurrent ? "true" : "false"}
                     className="relative grid grid-cols-1 gap-6 border-t border-[#BEB7A9] pt-8 lg:grid-cols-12 lg:items-center lg:gap-10"
                   >
                     {/* Node dot on desktop timeline */}
                     <span
                       aria-hidden="true"
-                      className="hidden lg:block lg:absolute lg:-left-[39px] lg:top-10 lg:h-2.5 lg:w-2.5 lg:border lg:border-[#151513] lg:bg-[#DDD8CF]"
+                      className={cn(
+                        "hidden transition-colors duration-300 lg:block lg:absolute lg:-left-[39px] lg:top-10 lg:h-2.5 lg:w-2.5 lg:border lg:border-[#151513]",
+                        isReached ? "lg:bg-[#151513]" : "lg:bg-[#DDD8CF]"
+                      )}
                     />
 
                     <div className="space-y-4 lg:col-span-6">
                       <div className="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-[#4A4841] tabular-nums">
-                        <span className="border border-[#BEB7A9] bg-[#F5F3EE]/60 px-2.5 py-1 text-[#151513]">
+                        <span
+                          className={cn(
+                            "border px-2.5 py-1 transition-colors duration-300",
+                            isCurrent
+                              ? "border-[#151513] bg-[#151513] text-[#F5F3EE]"
+                              : "border-[#BEB7A9] bg-[#F5F3EE]/60 text-[#151513]"
+                          )}
+                        >
                           Stage {stage.stepNumber} &middot; {meta.journeyLabel}
                         </span>
                         <span>{stage.title}</span>

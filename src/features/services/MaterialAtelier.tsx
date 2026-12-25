@@ -312,10 +312,33 @@ export function MaterialAtelier({ content }: MaterialAtelierProps) {
                 );
               })}
             </div>
+
+            {/* Mobile-only jump link so users immediately discover updated sample inspection desk */}
+            <div className="mt-6 flex items-center justify-between gap-3 border border-[#BEB7A9] bg-[#F5F3EE]/70 px-4 py-3 lg:hidden">
+              <div className="flex items-center gap-2.5 text-xs text-[#151513]">
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 shrink-0 border border-[#35332F]/40"
+                  style={{ backgroundColor: activeCategory.swatchHex }}
+                />
+                <span className="font-medium">
+                  {activeCategory.indexNumber} · {activeCategory.name}
+                </span>
+              </div>
+              <a
+                href="#material-inspection-desk"
+                className="inline-flex min-h-[44px] shrink-0 items-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#151513] underline underline-offset-4"
+              >
+                Inspect &darr;
+              </a>
+            </div>
           </div>
 
           {/* Right: Sticky Material Inspection Desk */}
-          <div className="col-span-4 md:col-span-8 lg:col-span-5 lg:pl-8">
+          <div
+            id="material-inspection-desk"
+            className="col-span-4 scroll-mt-20 md:col-span-8 lg:col-span-5 lg:pl-8"
+          >
             <div className="space-y-5 border border-[#BEB7A9] bg-[#F5F3EE]/65 p-5 sm:p-6 lg:sticky lg:top-28">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#CFC8BC] pb-3.5">
                 <div className="flex items-center gap-3">
