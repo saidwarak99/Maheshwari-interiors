@@ -1,0 +1,13 @@
+# Keep Vercel uploads lean and exclude non-runtime artifacts/staging files
+docs
+assets-source
+tests
+.git
+.next
+node_modules
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+.env
+.env*.local
