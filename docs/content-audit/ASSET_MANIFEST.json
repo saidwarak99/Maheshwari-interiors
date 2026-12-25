@@ -1516,6 +1516,144 @@
       "mobileVariants": [
         { "label": "576w", "path": "public/images/catalogue/showroom-tv-cabinets-02-ivory-walnut-mobile-576w.webp", "width": 576, "height": 720, "bytes": 26224 }
       ]
+    },
+    {
+      "id": "service-commercial-hero",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-commercial-hero.jpg",
+      "rawSha256": "49f61d5e360f18b156d7b4eaf5805e878e15b06dfb008a4bf779823b8c89b8d3",
+      "originalDimensions": { "width": 1344, "height": 756 },
+      "originalBytes": 689580,
+      "intendedUsage": "Phase 6B Commercial Interiors — Spaces That Speak hero",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-commercial-hero-480w.webp", "width": 480, "height": 270, "bytes": 17012 },
+        { "label": "768w", "path": "public/images/services/service-commercial-hero-768w.webp", "width": 768, "height": 432, "bytes": 35910 },
+        { "label": "1080w", "path": "public/images/services/service-commercial-hero-1080w.webp", "width": 1080, "height": 608, "bytes": 61802 },
+        { "label": "1344w", "path": "public/images/services/service-commercial-hero-1344w.webp", "width": 1344, "height": 756, "bytes": 89724 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/services/service-commercial-hero-mobile-576w.webp", "width": 576, "height": 720, "bytes": 35670 }
+      ]
+    },
+    {
+      "id": "service-commercial-restaurant",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-commercial-restaurant.jpg",
+      "rawSha256": "a6d0956b10df501deacc2d8ae4afa43731d83bb8320d7b062464c1e0f3d004f3",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 613608,
+      "intendedUsage": "Phase 6B Commercial Interiors — Restaurant environment study",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-commercial-restaurant-480w.webp", "width": 480, "height": 360, "bytes": 17976 },
+        { "label": "768w", "path": "public/images/services/service-commercial-restaurant-768w.webp", "width": 768, "height": 576, "bytes": 38170 },
+        { "label": "1152w", "path": "public/images/services/service-commercial-restaurant-1152w.webp", "width": 1152, "height": 864, "bytes": 76718 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "service-commercial-retail",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-commercial-retail.jpg",
+      "rawSha256": "2465a2f05047e0c50dc379e1259fd48ee4202c5f61f525c7565df86967c2b5eb",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 541492,
+      "intendedUsage": "Phase 6B Commercial Interiors — Retail flagship gallery study",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-commercial-retail-480w.webp", "width": 480, "height": 360, "bytes": 11816 },
+        { "label": "768w", "path": "public/images/services/service-commercial-retail-768w.webp", "width": 768, "height": 576, "bytes": 23514 },
+        { "label": "1152w", "path": "public/images/services/service-commercial-retail-1152w.webp", "width": 1152, "height": 864, "bytes": 46706 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "service-workplace-hero",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-workplace-hero.jpg",
+      "rawSha256": "27218c12e11ba50f5761969a32a15a64a0b2a15c5f4f6056f581cbcdca3f6552",
+      "originalDimensions": { "width": 1344, "height": 756 },
+      "originalBytes": 722319,
+      "intendedUsage": "Phase 6B Workplace Interiors — Designed Around People hero",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-workplace-hero-480w.webp", "width": 480, "height": 270, "bytes": 18520 },
+        { "label": "768w", "path": "public/images/services/service-workplace-hero-768w.webp", "width": 768, "height": 432, "bytes": 39906 },
+        { "label": "1080w", "path": "public/images/services/service-workplace-hero-1080w.webp", "width": 1080, "height": 608, "bytes": 72450 },
+        { "label": "1344w", "path": "public/images/services/service-workplace-hero-1344w.webp", "width": 1344, "height": 756, "bytes": 109276 }
+      ],
+      "mobileVariants": [
+        { "label": "576w", "path": "public/images/services/service-workplace-hero-mobile-576w.webp", "width": 576, "height": 720, "bytes": 49366 }
+      ]
+    },
+    {
+      "id": "service-workplace-conference",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-workplace-conference.jpg",
+      "rawSha256": "33ca06f6559613efd7a3b8926b732a5ad54e3d54fe1ad8cb0f197735ce76dd05",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 602207,
+      "intendedUsage": "Phase 6B Workplace Interiors — Conference hall study",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-workplace-conference-480w.webp", "width": 480, "height": 360, "bytes": 14630 },
+        { "label": "768w", "path": "public/images/services/service-workplace-conference-768w.webp", "width": 768, "height": 576, "bytes": 30660 },
+        { "label": "1152w", "path": "public/images/services/service-workplace-conference-1152w.webp", "width": 1152, "height": 864, "bytes": 62370 }
+      ],
+      "mobileVariants": []
+    },
+    {
+      "id": "service-workplace-collaborative",
+      "chapterId": "services-phase6b",
+      "originalSource": "Generated via Antigravity Nano Banana (Phase 6B conceptual architectural reference)",
+      "authorOrCreator": "Antigravity image-generator (conceptual architectural reference)",
+      "license": "Project conceptual placeholder — replace with verified client photography prior to production launch",
+      "attributionRequired": false,
+      "mediaKind": "conceptual-reference",
+      "provenance": "ai-conceptual-placeholder",
+      "replacementStatus": "temporary-awaiting-client-photography",
+      "rawArchivePath": "assets-source/services-6b/service-workplace-collaborative.jpg",
+      "rawSha256": "8b4cc62aa82658842321af2e83b372688cd0b9722731359aada6f114ccaa3c7b",
+      "originalDimensions": { "width": 1152, "height": 864 },
+      "originalBytes": 586962,
+      "intendedUsage": "Phase 6B Workplace Interiors — Collaborative lounge and reception study",
+      "variants": [
+        { "label": "480w", "path": "public/images/services/service-workplace-collaborative-480w.webp", "width": 480, "height": 360, "bytes": 14490 },
+        { "label": "768w", "path": "public/images/services/service-workplace-collaborative-768w.webp", "width": 768, "height": 576, "bytes": 31138 },
+        { "label": "1152w", "path": "public/images/services/service-workplace-collaborative-1152w.webp", "width": 1152, "height": 864, "bytes": 63016 }
+      ],
+      "mobileVariants": []
     }
   ]
 }

@@ -19,9 +19,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacy",
   ];
 
-  const [publishedProjects, publishedDesigns] = await Promise.all([
+  const [publishedProjects, publishedDesigns, services] = await Promise.all([
     contentRepo.portfolio.listPublishedProjects(),
     contentRepo.catalogue.listDesigns(),
+    contentRepo.services.listServices(),
   ]);
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
@@ -42,5 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: design.featured ? 0.8 : 0.7,
   }));
 
-  return [...staticEntries, ...projectEntries, ...designEntries];
+  const serviceEntries: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...projectEntries, ...designEntries];
 }

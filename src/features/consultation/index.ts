@@ -196,7 +196,8 @@ export function buildCatalogueConsultationMessage(options: {
 
   if (service) {
     const serviceRef = base ? ` (${base}/services/${service.slug})` : "";
-    return `Hello Maheshwari Interiors, I would like to discuss a ${service.title} project${serviceRef} and schedule a free consultation.`;
+    const article = /^[aeiou]/i.test(service.title) ? "an" : "a";
+    return `Hello Maheshwari Interiors, I would like to discuss ${article} ${service.title} project${serviceRef} and schedule a free consultation.`;
   }
 
   return DEFAULT_CONSULTATION_MESSAGE;
