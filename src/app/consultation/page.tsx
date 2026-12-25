@@ -6,6 +6,7 @@ import {
   buildQuickWhatsAppUrl,
   resolveConsultationDesigns,
   resolveConsultationSceneContext,
+  resolveConsultationService,
 } from "@features/consultation";
 import { CopyConsultationButton } from "@features/consultation/CopyConsultationButton";
 import { GUIDED_CAMERA_STOPS } from "@features/living-studio/config/sceneConfig";
@@ -23,6 +24,7 @@ interface ConsultationPageProps {
     design?: string;
     designs?: string;
     collection?: string;
+    service?: string;
     scene?: string;
     stop?: string;
     hotspot?: string;
@@ -38,6 +40,8 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
     typeof resolvedParams.designs === "string" ? resolvedParams.designs.trim() : "";
   const collectionToken =
     typeof resolvedParams.collection === "string" ? resolvedParams.collection.trim() : "";
+  const serviceToken =
+    typeof resolvedParams.service === "string" ? resolvedParams.service.trim() : "";
   const sceneToken = typeof resolvedParams.scene === "string" ? resolvedParams.scene.trim() : "";
   const stopToken = typeof resolvedParams.stop === "string" ? resolvedParams.stop.trim() : "";
   const hotspotToken =
@@ -48,13 +52,17 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
     ...(multiDesignParam ? multiDesignParam.split(",") : []),
   ];
 
-  const [business, matchedProject, publishedDesigns, collections, scenes] = await Promise.all([
-    contentRepo.business.getBusinessInfo(),
-    projectSlug ? contentRepo.portfolio.getPublishedProjectBySlug(projectSlug) : Promise.resolve(null),
-    designTokens.length > 0 ? contentRepo.catalogue.listDesigns() : Promise.resolve([]),
-    collectionToken ? contentRepo.catalogue.listRoomCategories() : Promise.resolve([]),
-    sceneToken ? contentRepo.scenes.listScenes() : Promise.resolve([]),
-  ]);
+  const [business, matchedProject, publishedDesigns, collections, services, scenes] =
+    await Promise.all([
+      contentRepo.business.getBusinessInfo(),
+      projectSlug
+        ? contentRepo.portfolio.getPublishedProjectBySlug(projectSlug)
+        : Promise.resolve(null),
+      designTokens.length > 0 ? contentRepo.catalogue.listDesigns() : Promise.resolve([]),
+      collectionToken ? contentRepo.catalogue.listRoomCategories() : Promise.resolve([]),
+      serviceToken ? contentRepo.services.listServices() : Promise.resolve([]),
+      sceneToken ? contentRepo.scenes.listScenes() : Promise.resolve([]),
+    ]);
 
   const validatedDesigns = resolveConsultationDesigns(designTokens, publishedDesigns);
   const matchedCollection = collectionToken
@@ -64,6 +72,9 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           c.id === collectionToken ||
           c.aliases.includes(collectionToken)
       ) ?? null
+    : null;
+  const matchedService = serviceToken
+    ? resolveConsultationService(serviceToken, services)
     : null;
   const matchedSceneContext = resolveConsultationSceneContext(
     sceneToken,
@@ -85,6 +96,7 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
     designs: validatedDesigns,
     project: matchedProject,
     collectionName: matchedCollection?.name ?? null,
+    service: matchedService,
     sceneContext: matchedSceneContext,
     publicOrigin: publicSiteOrigin,
   });
@@ -129,6 +141,19 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
           <p className="border-l-2 border-[#A49B8C] pl-4 font-serif text-xl italic text-[var(--surface-fg)]">
             Collection focus: {matchedCollection.name}
           </p>
+        ) : matchedService ? (
+          <div className="space-y-1.5 border-l-2 border-[#A49B8C] pl-4">
+            <p className="miw-eyebrow">Service Discipline</p>
+            <p className="font-serif text-xl italic text-[var(--surface-fg)]">
+              {matchedService.title}
+            </p>
+            <Link
+              href={`/services/${matchedService.slug}`}
+              className="inline-block text-xs uppercase tracking-[0.12em] text-[var(--surface-fg-muted)] underline decoration-[#A49B8C] underline-offset-4 hover:text-[var(--surface-fg)]"
+            >
+              Review {matchedService.title} scope &rarr;
+            </Link>
+          </div>
         ) : matchedSceneContext ? (
           <div className="flex flex-col gap-4 border-l-2 border-[#A49B8C] pl-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
@@ -206,7 +231,9 @@ export default async function ConsultationPage({ searchParams }: ConsultationPag
                   ? `Consultation Enquiry (${matchedProject.title}) — ${business.brandName}`
                   : validatedDesigns.length > 0
                     ? `Showroom Consultation (${validatedDesigns.map((d) => d.title).join(", ")}) — ${business.brandName}`
-                    : matchedSceneContext?.stop
+                    : matchedService
+                      ? `${matchedService.title} Consultation — ${business.brandName}`
+                      : matchedSceneContext?.stop
                       ? `Living Studio Enquiry (${matchedSceneContext.stop.label}${matchedSceneContext.hotspot ? ` — ${matchedSceneContext.hotspot.title}` : ""}) — ${business.brandName}`
                       : `Design Consultation Enquiry — ${business.brandName}`
               )}&body=${encodeURIComponent(consultationMessage)}`}

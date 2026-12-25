@@ -54,6 +54,28 @@
     ],
     "note": "No new images generated in Phase 3B; completed client portfolio remains empty until authentic client photography passes PROJECT_PHOTOGRAPHY_INTAKE.md verification."
   },
+  "phase6aServicesNotes": {
+    "auditedDate": "2026-12-25",
+    "newMediaGenerated": 0,
+    "livingStudioAssetsImportedOnServices": 0,
+    "reusedManifestAssets": [
+      "hero-c-light-material",
+      "gallery-01-living-pavilion",
+      "gallery-05-hospitality-lounge",
+      "gallery-04-workspace",
+      "material-01-natural-stone",
+      "material-02-timber-joinery",
+      "material-03-tactile-fabrics",
+      "material-04-architectural-finishes",
+      "detail-fluted-bronze-glass",
+      "detail-honed-travertine-plaster",
+      "detail-smoked-fluted-oak",
+      "detail-recessed-plinth-lighting",
+      "studio-practice-worktable",
+      "your-space-twilight-sanctuary"
+    ],
+    "note": "Phase 6A (/services) reuses existing verified conceptual WebP assets from public/images/ with zero /living-studio/ runtime requests and zero Three.js dependencies."
+  },
   "assets": [
     {
       "id": "hero-a-threshold",

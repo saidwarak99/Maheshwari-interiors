@@ -4,6 +4,7 @@ import type {
   LivingStudioScene,
   Project,
   SceneHotspot,
+  ServiceItem,
 } from "@content/types";
 
 /**
@@ -115,15 +116,29 @@ export function resolveConsultationSceneContext(
   return { scene: matchedScene, stop: matchedStop, hotspot: matchedHotspot };
 }
 
+export function resolveConsultationService(
+  serviceToken: string,
+  services: ServiceItem[]
+): ServiceItem | null {
+  const clean = serviceToken.trim().toLowerCase();
+  if (!clean || services.length === 0) return null;
+  return (
+    services.find(
+      (s) => s.slug.toLowerCase() === clean || s.id.toLowerCase() === clean
+    ) ?? null
+  );
+}
+
 /**
  * Builds a concise, human-readable consultation message for selected catalogue designs,
- * a verified project reference, or an active Living Studio architectural viewpoint/hotspot.
+ * a verified project reference, an active Living Studio viewpoint/hotspot, or a service discipline.
  * Includes absolute shareable URLs only when a verified non-localhost `publicOrigin` is supplied.
  */
 export function buildCatalogueConsultationMessage(options: {
   designs?: DesignItem[];
   project?: Project | null;
   collectionName?: string | null;
+  service?: ServiceItem | null;
   sceneContext?: {
     scene: LivingStudioScene;
     stop: CameraStop | null;
@@ -135,6 +150,7 @@ export function buildCatalogueConsultationMessage(options: {
     designs = [],
     project = null,
     collectionName = null,
+    service = null,
     sceneContext = null,
     publicOrigin = null,
   } = options;
@@ -176,6 +192,11 @@ export function buildCatalogueConsultationMessage(options: {
 
   if (collectionName && collectionName.trim().length > 0) {
     return `Hello Maheshwari Interiors, I would like to discuss a custom "${collectionName.trim()}" requirement and schedule a consultation.`;
+  }
+
+  if (service) {
+    const serviceRef = base ? ` (${base}/services/${service.slug})` : "";
+    return `Hello Maheshwari Interiors, I would like to discuss a ${service.title} project${serviceRef} and schedule a free consultation.`;
   }
 
   return DEFAULT_CONSULTATION_MESSAGE;
